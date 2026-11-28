@@ -672,11 +672,12 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup #inline-popup-content,
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup .inline-popup-content { width: 100% !important; height: 100% !important; }
   #inline-popup .switch-popup-wrapper h2 { font: 700 20px/28px var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; padding-left: 20px !important; }
-  /* Search and Create a Funnel on one full-width row */
-  #inline-popup :has(> .search-funnel-search-wrapper) { display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px !important; float: none !important; }
-  #inline-popup .search-funnel-search-wrapper { flex: 1 1 auto !important; width: auto !important; min-width: 0; margin: 0 !important; float: none !important; }
+  /* Search and Create a Funnel on one full-width row: the button floats right, the search fills the rest */
+  #inline-popup .cpanel-popup-slide > .col20.flex-none.mb-15:has(a.middle-button) { float: right !important; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
+  #inline-popup .cpanel-popup-slide > .search-funnel-search-wrapper { float: none !important; width: auto !important; overflow: hidden !important; padding: 0 8px 0 16px !important; margin: 0 0 15px !important; }
+  #inline-popup .search-funnel-search-wrapper > .col20 { width: 100% !important; float: none !important; }
   #inline-popup .search-funnel-search-wrapper .funnel-search-wrapper { width: 100% !important; margin: 0 !important; height: 36px !important; border-radius: 999px !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
-  #inline-popup :has(> .search-funnel-search-wrapper) > a.middle-button { flex: none !important; margin: 0 !important; float: none !important; }
+  #inline-popup .cpanel-popup-slide > .funnels-list-inner-wrapper { clear: both !important; }
   /* Funnel rows: one icon per action. eko adds a second, misplaced icon with ::before; the row's own icons stay */
   #inline-popup .funnel-controls a.preview-icon::before,
   #inline-popup .funnel-controls a.more-options::before { display: none !important; content: none !important; }
