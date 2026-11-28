@@ -96,6 +96,14 @@ body.cpanel-background a.crm-option:has(svg) { padding-right: 32px !important; p
 body.cpanel-background .top-background h2.crm-title i.fa-circle { font-size: 5px !important; color: var(--nomi-ink-faint) !important; vertical-align: middle; }
 body.cpanel-background .filter-nav a.small-button.with-icon.blue { background: transparent !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 34px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; justify-content: center; box-shadow: none !important; margin-left: 12px; }
 body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(--nomi-ink) !important; }
+@media (min-width: 992px) {
+  body.cpanel-background.light-theme .filter-nav { width: 232px !important; min-width: 232px !important; flex: 0 0 232px !important; box-sizing: border-box; }
+  body.cpanel-background .top-background .text-wrapper { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; float: none !important; }
+  body.cpanel-background .top-background .text-wrapper > .flex-centered { flex: 1 1 auto; min-width: 0; }
+  body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue { margin-left: 0 !important; float: none !important; order: 2; }
+  body.cpanel-background .top-background .text-wrapper > .f-right.flex-centered { order: 3; float: none !important; }
+  body.cpanel-background .account-settings table { display: block; overflow-x: auto; max-width: 100%; }
+}
 
 /* ===== NOMI component: black left sidebar (desktop) =====
    Turns Simvoly's top action bar into the mockup's sidebar. Below 992px the original top bar stays. */
