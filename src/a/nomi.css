@@ -295,7 +295,8 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .nomi-foot a.nomi-foot__item.is-on { background: var(--nomi-highlight); color: var(--nomi-ink) !important; font-weight: 600; }
   body.cpanel-background .nomi-foot .nomi-ms { font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; font-weight: 400; }
   body.cpanel-background .nomi-foot a.is-on .nomi-ms { color: var(--nomi-ink); }
-  body.cpanel-background .nomi-foot__user { display: flex; align-items: center; gap: 10px; padding: 14px 12px 0; margin-top: 8px; border-top: 1px solid var(--nomi-ink-border); }
+  body.cpanel-background .nomi-foot__user { display: flex; align-items: center; gap: 10px; padding: 14px 12px 0; margin-top: 8px; border-top: 1px solid var(--nomi-ink-border); text-decoration: none !important; cursor: pointer; }
+  body.cpanel-background .nomi-foot__user:hover .nomi-foot__name { text-decoration: underline; text-underline-offset: 3px; }
   body.cpanel-background #action-bar .nomi-foot__avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--nomi-cream) !important; color: var(--nomi-ink) !important; font: 700 12px/1 var(--nomi-font-sans); }
 
   /* Tools menu (eko's own dropdown) as the first footer row */
@@ -699,6 +700,20 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   #inline-popup a.blue-text * { color: var(--nomi-ink-muted) !important; fill: var(--nomi-ink-muted) !important; }
   #inline-popup a.blue-text:hover { border-color: var(--nomi-ink) !important; }
 
+  /* Funnel details (opened from a funnel row): eko builds this view 1100px wide, so give it room again */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup) { width: min(1100px, calc(100vw - 248px)) !important; max-width: calc(100vw - 248px) !important; }
+  /* Its section switcher (steps, stats, products, orders...): a light rail with visible icons */
+  #inline-popup .funnels-popup ul.engage-main-nav { flex: none !important; width: 64px !important; padding: 16px 0 !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; gap: 6px; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav li { margin: 0 !important; padding: 0 !important; background: transparent !important; position: relative; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link { display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: 0 !important; border-radius: 10px !important; background: transparent !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link span { color: var(--nomi-ink-muted) !important; font-size: 22px !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover { background: var(--nomi-chip) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover span { color: var(--nomi-ink) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link,
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: var(--nomi-highlight) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link span,
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active span { color: var(--nomi-signal) !important; }
+
   /* One button system everywhere: pills, 36px, Archivo 600 14px. Violet = main action, outline = everything else */
   body.cpanel-background a.middle-button,
   body.cpanel-background button.middle-button { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; height: 36px !important; min-height: 0 !important; line-height: 1 !important; padding: 0 18px !important; border-radius: 999px !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; box-sizing: border-box; }
@@ -710,6 +725,13 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background a.middle-button.blue:hover,
   body.cpanel-background button.middle-button.blue:hover { background: var(--nomi-signal-press) !important; color: var(--nomi-on-signal) !important; border-color: var(--nomi-signal-press) !important; }
   body.cpanel-background a.middle-button.blue::before { display: none !important; }
+  /* Gray = secondary: white outline pill */
+  body.cpanel-background a.middle-button.gray { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; }
+  body.cpanel-background a.middle-button.gray * { color: var(--nomi-ink) !important; }
+  body.cpanel-background a.middle-button.gray:hover { border-color: var(--nomi-ink) !important; }
+  /* Funnel details header: the Options button is icon only (three dots) */
+  #inline-popup .funnels-header a.middle-button.gray:has(.material-icons-outlined) { width: 36px !important; padding: 0 !important; font-size: 0 !important; gap: 0; }
+  #inline-popup .funnels-header a.middle-button.gray:has(.material-icons-outlined) .material-icons-outlined { margin: 0 !important; font-size: 20px !important; }
   body.cpanel-background a.small-button { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; font: 600 13px/1 var(--nomi-font-sans) !important; text-transform: none !important; box-shadow: none !important; }
 }
 

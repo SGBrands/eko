@@ -58,7 +58,8 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background .nomi-foot a.nomi-foot__item.is-on { background: var(--nomi-highlight); color: var(--nomi-ink) !important; font-weight: 600; }
   body.cpanel-background .nomi-foot .nomi-ms { font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; font-weight: 400; }
   body.cpanel-background .nomi-foot a.is-on .nomi-ms { color: var(--nomi-ink); }
-  body.cpanel-background .nomi-foot__user { display: flex; align-items: center; gap: 10px; padding: 14px 12px 0; margin-top: 8px; border-top: 1px solid #2a2826; }
+  body.cpanel-background .nomi-foot__user { display: flex; align-items: center; gap: 10px; padding: 14px 12px 0; margin-top: 8px; border-top: 1px solid #2a2826; text-decoration: none !important; cursor: pointer; }
+  body.cpanel-background .nomi-foot__user:hover .nomi-foot__name { text-decoration: underline; text-underline-offset: 3px; }
   body.cpanel-background #action-bar .nomi-foot__avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--nomi-cream) !important; color: var(--nomi-ink) !important; font: 700 12px/1 var(--nomi-font-sans); }
 
   /* Tools menu (eko's own dropdown) as the first footer row */

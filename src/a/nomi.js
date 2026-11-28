@@ -102,7 +102,9 @@
     f.appendChild(settings); f.appendChild(help);
     var full = personName() || (window.userName ? String(window.userName).trim() : '');
     if (full) {
-      var u = el('div', 'nomi-foot__user');
+      var u = el('a', 'nomi-foot__user');
+      u.href = '/me/settings';
+      u.title = 'Account settings';
       var parts = full.split(/\s+/);
       var initials = (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
       u.appendChild(el('span', 'nomi-foot__avatar', initials));
