@@ -320,6 +320,40 @@
     });
   }
 
+  /* Builder top bar: path, live address, Preview */
+  function builderLane() {
+    if (!document.body.classList.contains('nomi-compact')) return;
+    var lane = document.querySelector('.builder-action-lane');
+    if (!lane) return;
+    var left = lane.querySelector(':scope > .flex-1');
+    if (left && !left.querySelector('.nomi-lane-path')) {
+      var path = el('span', 'nomi-lane-path');
+      path.appendChild(el('b', null, brand()));
+      path.appendChild(document.createTextNode(' / Websites & funnels'));
+      left.insertBefore(path, left.firstChild);
+    }
+    var mode = document.getElementById('editorModeToggle');
+    if (mode && !lane.querySelector('.nomi-lane-url')) {
+      var url = el('a', 'nomi-lane-url');
+      url.href = siteUrl();
+      url.target = '_blank';
+      url.rel = 'noopener';
+      url.title = 'Open the live site';
+      url.appendChild(icon('lock'));
+      url.appendChild(document.createTextNode(siteUrl().replace(/^https?:\/\//, '')));
+      mode.parentNode.insertBefore(url, mode.nextSibling);
+    }
+    var prev = document.getElementById('previewButtonSmall');
+    if (prev && !lane.querySelector('.nomi-lane-preview')) {
+      var b = el('button', 'nomi-lane-preview');
+      b.type = 'button';
+      b.appendChild(icon('visibility'));
+      b.appendChild(document.createTextNode('Preview'));
+      b.addEventListener('click', function () { var p = document.getElementById('previewButtonSmall'); if (p) p.click(); });
+      lane.appendChild(b);
+    }
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -330,6 +364,7 @@
     topStrip();
     dashboard();
     contacts();
+    builderLane();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;
