@@ -466,6 +466,12 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
 }
 @media (max-width: 991px) { .nomi-tabs { display: none !important; } }
 
+/* Footer items: current page state wins over the sidebar's link reset */
+@media (min-width: 992px) {
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__item.is-on { background: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; font-weight: 600; }
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__item.is-on .nomi-ms { color: var(--nomi-ink) !important; }
+}
+
 /* ---------- components-builder.css ---------- */
 /* ===== NOMI: Page builder, matching the approved mockup (Builder.dc.html / Page_builder.pdf) =====
    body.nomi-compact is set by nomi.js on /me/website. Desktop only. */

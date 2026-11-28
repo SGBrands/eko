@@ -237,3 +237,9 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background .nomi-tabs a.is-on { background: var(--nomi-ink); color: var(--nomi-cream) !important; }
 }
 @media (max-width: 991px) { .nomi-tabs { display: none !important; } }
+
+/* Footer items: current page state wins over the sidebar's link reset */
+@media (min-width: 992px) {
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__item.is-on { background: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; font-weight: 600; }
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__item.is-on .nomi-ms { color: var(--nomi-ink) !important; }
+}

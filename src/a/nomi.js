@@ -419,6 +419,15 @@
     inner.insertBefore(nav, inner.firstChild);
   }
 
+  /* Settings pages: eko keeps Home marked as the current page; mark Settings instead */
+  function navState() {
+    var onSettings = /^\/me\/settings/.test(location.pathname);
+    var home = document.getElementById('dashBtn');
+    if (onSettings && home && home.classList.contains('active')) home.classList.remove('active');
+    var s = document.querySelector('#action-bar .nomi-foot a.nomi-foot__item[href="/me/settings"]');
+    if (s) s.classList.toggle('is-on', onSettings);
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -431,6 +440,7 @@
     contacts();
     settingsTabs();
     builderLane();
+    navState();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;
