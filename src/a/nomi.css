@@ -608,6 +608,17 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact .nomi-lane-path { max-width: 160px; }
 }
 
+/* ===== Builder tool palette and clipboard (Nov 28) ===== */
+@media (min-width: 992px) {
+  /* Two palette buttons had no icon (eko hides the icon text and draws icons with ::before) */
+  body.cpanel-background.nomi-compact #globalStyling i::before,
+  body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { font-family: "Material Icons Outlined"; font-size: 24px; line-height: 52px; display: block; font-feature-settings: "liga"; }
+  body.cpanel-background.nomi-compact #globalStyling i::before { content: "palette"; }
+  body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { content: "tune"; }
+  /* Clipboard bubble: opens beside the palette so the whole panel is on screen */
+  html body.cpanel-background.nomi-compact .clipboard-wrapper.open { top: 72px !important; bottom: auto !important; left: 150px !important; }
+}
+
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
   /* Top bars are white */
