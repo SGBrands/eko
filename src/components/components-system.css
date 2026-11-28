@@ -1,0 +1,57 @@
+/* ===== System pass (Steph, Nov 28, 6:52 PM) =====
+   One sidebar width, one header height, one button shape. Loaded last so it wins. */
+html:root:root { --nomi-side: 196px; --nomi-head: 48px; --nomi-radius-btn: 10px; --nomi-radius-btn-inner: 8px; }
+
+@media (min-width: 992px) {
+  /* ---------- Sidebar: as narrow as the longest label allows ---------- */
+  html body.cpanel-background:not(.nomi-compact) #action-bar { width: var(--nomi-side) !important; min-width: var(--nomi-side) !important; padding: 0 8px 12px !important; }
+  /* Logo row is exactly the header height, so it lines up with the white top bar */
+  html body.cpanel-background:not(.nomi-compact) #action-bar .top-bar-logo-wrapper { height: var(--nomi-head) !important; min-height: var(--nomi-head) !important; margin: 0 0 8px !important; padding: 0 6px !important; display: flex !important; align-items: center !important; box-sizing: border-box !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .top-bar-logo { max-height: 26px !important; margin: 0 !important; }
+  /* Project switcher card */
+  html body.cpanel-background:not(.nomi-compact) #action-bar .switch-funnel-site { min-height: 44px !important; padding: 7px 30px 7px 7px !important; margin-bottom: 8px !important; border-radius: var(--nomi-radius-btn) !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw { gap: 8px !important; min-width: 0; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__tile { width: 28px !important; height: 28px !important; border-radius: 8px !important; font-size: 13px !important; flex: none; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__text { min-width: 0; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__name { font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__sub { font-size: 11px !important; white-space: nowrap; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__icon { right: 6px !important; }
+  /* Rows: 36px, 14px labels */
+  html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site),
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot a.nomi-foot__item,
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > #tools { height: 36px !important; padding: 0 10px !important; gap: 10px !important; border-radius: var(--nomi-radius-btn) !important; font-size: 14px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site) > span::before,
+  html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site)::after,
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > #tools > span { font-size: 14px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-nav-group { padding: 14px 10px 6px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { left: calc(var(--nomi-side) + 8px) !important; }
+
+  /* ---------- Footer button: Access NOMI-U ---------- */
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; margin-top: 10px; padding: 0 10px; border-radius: var(--nomi-radius-btn); background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; font: 600 14px/1 var(--nomi-font-sans); text-decoration: none !important; white-space: nowrap; box-sizing: border-box; }
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:hover { background: var(--nomi-signal-press) !important; }
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta * { color: var(--nomi-on-signal) !important; }
+  html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta .nomi-ms { display: none; font-size: 20px; }
+  html body.cpanel-background.nomi-compact #action-bar .nomi-foot a.nomi-foot__cta { width: 40px; padding: 0; margin: 8px auto 0; }
+  html body.cpanel-background.nomi-compact #action-bar .nomi-foot a.nomi-foot__cta .nomi-ms { display: block; }
+  html body.cpanel-background.nomi-compact #action-bar .nomi-foot a.nomi-foot__cta .nomi-foot__cta-label { display: none; }
+  html body.cpanel-background #action-bar .nomi-foot .nomi-foot__user { display: none !important; }
+
+  /* ---------- One header height on every page (same as the editor's top bar) ---------- */
+  html body.cpanel-background .nomi-top { height: var(--nomi-head) !important; min-height: var(--nomi-head) !important; padding: 0 24px !important; flex-wrap: nowrap !important; gap: 12px !important; }
+  html body.cpanel-background .nomi-top .nomi-top__search { height: 32px !important; }
+  html body.cpanel-background .nomi-top .nomi-top__results { top: 38px !important; }
+  html body.cpanel-background .nomi-top .nomi-pill { height: 32px !important; padding: 0 14px !important; font-size: 14px !important; }
+  html body.cpanel-background .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { height: calc(100vh - var(--nomi-head)) !important; }
+  html body.cpanel-background .working-area-wrapper.nomi-has-top > :not(.nomi-top):not(.working-area-wrapper-inner) { max-height: calc(100vh - var(--nomi-head)) !important; }
+  /* Side panel title row (My Websites & Funnels and other panels) */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup .switch-popup-wrapper h2 { height: var(--nomi-head) !important; line-height: var(--nomi-head) !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 18px !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
+
+  /* ---------- Buttons: one shape everywhere ---------- */
+  body.cpanel-background a.middle-button, body.cpanel-background button.middle-button,
+  body.cpanel-background a.small-button, body.cpanel-background a.big-button,
+  body.cpanel-background a.blue-text.small-button, body.cpanel-background .custom-dropdown-button,
+  body.cpanel-background input[type="submit"], body.cpanel-background input[type="button"],
+  body.cpanel-background .nomi-pill, body.cpanel-background .nomi-top__search,
+  body.cpanel-background a.crm-option, body.cpanel-background a.filter-option,
+  body.cpanel-background .funnel-search-wrapper { border-radius: var(--nomi-radius-btn) !important; }
+}

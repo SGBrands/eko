@@ -3,7 +3,7 @@
   var DESKTOP = '(min-width: 992px)';
   var SECTIONS = [
     { name: 'Home', href: '/me/dashboard', icon: 'space_dashboard', match: /^\/me\/dashboard/ },
-    { name: 'Websites & funnels', href: '/me/website', icon: 'web', match: /^\/me\/website/ },
+    { name: 'Editor', href: '/me/website', icon: 'web', match: /^\/me\/website/ },
     { name: 'Store', href: '/me/store/', icon: 'storefront', match: /^\/me\/store/ },
     { name: 'Appointments', href: '/me/crm/bookings', icon: 'event_available', match: /^\/me\/crm\/bookings/ },
     { name: 'Email & automations', href: '/me/crm/marketing', icon: 'mail', match: /^\/me\/crm\/marketing/ },
@@ -71,7 +71,21 @@
     sw.appendChild(box);
   }
 
-  /* Sidebar: footer with Settings, Help and the signed-in person */
+  /* Sidebar footer button to the member area (TCW Tribe on the test account, NOMI-U on eko) */
+  function nomiU(f) {
+    if (f.querySelector('.nomi-foot__cta')) return;
+    var tribe = document.getElementById('tcwTribeMenu');
+    if (!tribe || !tribe.href) return;
+    var a = el('a', 'nomi-foot__cta');
+    a.href = tribe.href;
+    if (tribe.target) { a.target = tribe.target; a.rel = 'noopener'; }
+    a.title = 'Access NOMI-U';
+    a.appendChild(icon('school'));
+    a.appendChild(el('span', 'nomi-foot__cta-label', 'Access NOMI-U \u2192'));
+    f.appendChild(a);
+  }
+
+  /* Sidebar: footer with Tools, Settings, Help and the NOMI-U button */
   function foot() {
     var bar = document.getElementById('action-bar');
     if (!bar) return;
@@ -80,6 +94,7 @@
       /* eko's Tools menu can appear after the footer was built: move it in */
       var lateTools = bar.querySelector('.tools-wrapper:not(.nomi-foot .tools-wrapper)');
       if (lateTools) existingFoot.insertBefore(lateTools, existingFoot.firstChild);
+      nomiU(existingFoot);
       return;
     }
     var f = el('div', 'nomi-foot');
@@ -100,18 +115,7 @@
     var tools = document.querySelector('#action-bar .tools-wrapper');
     if (tools) f.appendChild(tools);
     f.appendChild(settings); f.appendChild(help);
-    var full = personName() || (window.userName ? String(window.userName).trim() : '');
-    if (full) {
-      var u = el('a', 'nomi-foot__user');
-      u.href = '/me/settings';
-      u.title = 'Account settings';
-      var parts = full.split(/\s+/);
-      var initials = (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
-      u.appendChild(el('span', 'nomi-foot__avatar', initials));
-      var shortName = personName() && parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1].charAt(0) + '.' : full;
-      u.appendChild(el('span', 'nomi-foot__name', shortName));
-      f.appendChild(u);
-    }
+    nomiU(f);
     bar.appendChild(f);
   }
 

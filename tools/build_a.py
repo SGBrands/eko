@@ -1,7 +1,7 @@
 import re
 import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'components'))
-parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css','components-panels.css']
+parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css','components-panels.css','components-system.css']
 src = open('../a/tokens.css').read() + '\n'
 def scope_shell(text):
     # The plum sidebar and top strip are for every page except the editor (body.nomi-compact),
@@ -79,5 +79,17 @@ src += '''
 }
 '''
 src='\n'.join(l for l in src.split('\n') if 'nomi-welcome' not in l)
+# One sidebar width and header height, set in components-system.css
+src = src.replace('248px', 'var(--nomi-side)').replace('calc(100vh - 58px)', 'calc(100vh - var(--nomi-head))')
+# Buttons are semi-round everywhere (Steph, Nov 28): pills become 10px; items inside a segmented control 8px
+inner = ('seg li a', 'nomi-tabs a', 'upper-navigation li a', 'editor-mode-btn', 'viewport-buttons li a')
+lines = []
+for l in src.split('\n'):
+    if '999px' in l or ('viewport-buttons li a' in l and '50%' in l):
+        r = 'var(--nomi-radius-btn-inner)' if any(k in l for k in inner) else 'var(--nomi-radius-btn)'
+        l = l.replace('border-radius: 999px', 'border-radius: ' + r).replace('--nomi-radius-pill: 999px', '--nomi-radius-pill: 10px')
+        if 'viewport-buttons li a' in l: l = l.replace('border-radius: 50%', 'border-radius: ' + r)
+    lines.append(l)
+src = '\n'.join(lines)
 open('../a/nomi.css','w').write(src)
 print(len(src))
