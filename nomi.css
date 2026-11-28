@@ -1,7 +1,8 @@
 /* nomi.css: NOMI theme for the eko (Simvoly white-label) admin.
    Base: ekobuilder-tcwlook.css as of 2026-09-05, with every hard-coded color mapped to a NOMI token.
-   Tokens live in the block at the END of this file. Change colors there, not inline. */
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap");
+   Tokens live in the block at the END of this file. Change colors there, not inline.
+   Fonts: no imports here. Archivo is loaded by Simvoly itself once the Platform skin font is set to Archivo.
+   Load nomi.min.css in the panel; edit nomi.css. */
 
 :root {
 	/* global font before change is Figtree */
@@ -14807,17 +14808,13 @@ body.cpanel-background > div.cpanel-popup.full-height-popup:has(#sidebarVideoPla
   --globalPink: var(--nomi-coral);
   --globalBg: var(--nomi-paper);
   --ekodgray: var(--nomi-ink);
-  --globalFont: var(--nomi-font-sans);
 }
 
 /* ===== NOMI foundation: type ===== */
-/* The app uses Archivo. Set the Platform skin font to Archivo in the management panel too (Styling & Branding > Platform skin > Navigation bar > Font family). */
-/* Swell is reserved for the logo and the marketing website; it is not used in the app. */
-body.cpanel-background *:not(i):not(.material-icons):not(.material-icons-outlined):not(.material-icons-round):not(.fa):not(.fas):not(.far):not(.fab):not([class*="icon"]) {
-  font-family: var(--nomi-font-sans) !important;
-}
-/* Section titles in the left menus (Contacts, E-Commerce, Community...) were hard-coded to Roboto */
+/* App font = Archivo, set in the management panel (Platform skin > Navigation bar > Font family). No font CSS needed here. */
+/* Left-menu section titles (Contacts, E-Commerce, Community...) are hard-coded to Roboto by Simvoly */
 body.cpanel-background .filter-nav h3 {
+  font-family: var(--globalFont) !important;
   font-weight: 800 !important;
   letter-spacing: -0.3px !important;
 }
