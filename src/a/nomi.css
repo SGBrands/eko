@@ -677,6 +677,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .search-funnel-search-wrapper { grid-column: 1; grid-row: 1; float: none !important; width: auto !important; padding: 0 0 0 16px !important; margin: 0 0 15px !important; }
   #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 { grid-column: 2; grid-row: 1; float: none !important; display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
   #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 > * { float: none !important; position: static !important; margin: 0 !important; width: auto !important; }
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 > .none-soft { display: none !important; }
   #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > :not(.search-funnel-search-wrapper):not(.col20.flex-none.mb-15) { grid-column: 1 / -1; }
   #inline-popup .search-funnel-search-wrapper > .col20 { width: 100% !important; float: none !important; }
   #inline-popup .search-funnel-search-wrapper .funnel-search-wrapper { width: 100% !important; margin: 0 !important; height: 36px !important; border-radius: 999px !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
