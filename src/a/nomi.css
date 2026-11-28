@@ -706,19 +706,26 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   #inline-popup a.blue-text * { color: var(--nomi-ink-muted) !important; fill: var(--nomi-ink-muted) !important; }
   #inline-popup a.blue-text:hover { border-color: var(--nomi-ink) !important; }
 
-  /* Funnel details (opened from a funnel row): eko builds this view 1100px wide, so give it room again */
-  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup) { width: min(1100px, calc(100vw - 248px)) !important; max-width: calc(100vw - 248px) !important; }
-  /* Its section switcher (steps, stats, products, orders...): a light rail with visible icons */
-  #inline-popup .funnels-popup ul.engage-main-nav { flex: none !important; width: 64px !important; padding: 16px 0 !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; gap: 6px; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; }
+  /* Funnel details (opened from a funnel row): it takes the whole area right of the sidebar, like the editor */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup) { width: calc(100vw - 248px) !important; max-width: calc(100vw - 248px) !important; }
+  /* Funnel details follow the editor layout: sand canvas, a floating white icon palette, and a white panel card */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup),
+  #inline-popup .funnels-popup,
+  #inline-popup .funnels-popup .inline-popup-content,
+  #inline-popup .funnels-popup .cpanel-popup-title { background: var(--nomi-canvas) !important; box-shadow: none; }
+  #inline-popup .funnels-popup .inline-popup-content > .flex-row { display: flex !important; align-items: stretch !important; gap: 16px; height: 100% !important; padding: 16px !important; box-sizing: border-box !important; background: var(--nomi-canvas) !important; }
+  /* Palette: same card, size and states as the editor's tool palette */
+  #inline-popup .funnels-popup ul.engage-main-nav { flex: none !important; align-self: flex-start !important; width: 52px !important; height: auto !important; padding: 6px 0 !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; gap: 4px; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 14px !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .06) !important; box-sizing: border-box; }
   #inline-popup .funnels-popup ul.engage-main-nav li { margin: 0 !important; padding: 0 !important; background: transparent !important; position: relative; }
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link { display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: 0 !important; border-radius: 10px !important; background: transparent !important; }
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link span { color: var(--nomi-ink-muted) !important; font-size: 22px !important; }
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover { background: var(--nomi-chip) !important; }
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover span { color: var(--nomi-ink) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link span { color: var(--nomi-ink) !important; font-size: 22px !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover { background: var(--nomi-line-soft) !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link,
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: var(--nomi-highlight) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: #e2d7ee !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link span,
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active span { color: var(--nomi-signal) !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active span { color: var(--nomi-ink) !important; }
+  /* Panel: white card like the editor's Pages & Popups panel */
+  #inline-popup .funnels-popup .inline-popup-content > .flex-row > :not(ul.engage-main-nav) { flex: 1 1 0 !important; min-width: 0 !important; min-height: 0 !important; height: auto !important; overflow: auto !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 14px !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .06) !important; box-sizing: border-box; }
 
   /* One button system everywhere: pills, 36px, Archivo 600 14px. Violet = main action, outline = everything else */
   body.cpanel-background a.middle-button,
