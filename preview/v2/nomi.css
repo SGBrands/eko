@@ -113,6 +113,9 @@
 @media (max-width: 991px) { .nomi-top, .nomi-rail-foot { display: none !important; } }
 /* ===== NOMI page: Page builder (/me/website), matching the approved mockup =====
    body.nomi-builder is set by nomi.js. Desktop only. */
+/* Selected element outline: periwinkle, as in the mockup */
+:root:root, html:root:root { --widgetshadow: 0 0 0 2px #7c88f5; --widgetcolor: #7c88f5; }
+
 @media (min-width: 992px) {
   /* Top bar: white, 58px */
   html body.cpanel-background.nomi-builder .working-area-wrapper .builder-action-lane { height: 58px !important; min-height: 58px !important; padding: 0 140px 0 18px !important; gap: 12px; background: var(--nomi-paper) !important; border-bottom: 1px solid var(--nomi-line) !important; box-shadow: none !important; box-sizing: border-box; color: var(--nomi-ink) !important; }
@@ -128,7 +131,7 @@
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons { width: auto !important; margin: 0 !important; flex: none; }
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons ul { display: flex !important; gap: 2px; padding: 3px !important; margin: 0 !important; border-radius: 999px; background: var(--nomi-chip) !important; }
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li { margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; float: none !important; }
-  body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li a { display: grid !important; place-items: center; width: 32px !important; height: 32px !important; padding: 0 !important; border-radius: 50% !important; background: transparent !important; position: static !important; }
+  body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li a { opacity: 1 !important; display: grid !important; place-items: center; width: 32px !important; height: 32px !important; padding: 0 !important; border-radius: 50% !important; background: transparent !important; position: static !important; }
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li a::before,
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
   body.cpanel-background.nomi-builder .builder-action-lane .viewport-buttons li a svg { display: block !important; position: static !important; width: 20px !important; height: 20px !important; opacity: 1 !important; filter: none !important; }
