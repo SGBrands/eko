@@ -579,6 +579,9 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li { filter: none !important; }
   /* Save/Publish group must not cover the top bar (it was stretching across the whole bar and blocking clicks) */
   body.cpanel-background.nomi-compact #action-bar .page-changes-controls { left: auto !important; width: auto !important; }
+  /* Store and Community have their own fixed side menus: move them to the right of the sidebar */
+  body.cpanel-background:not(.nomi-compact) .store-navigation,
+  body.cpanel-background:not(.nomi-compact) .lms-navigation { left: 248px !important; top: 0 !important; height: 100vh !important; }
   /* Builder top bar is white, like the other pages */
   html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-paper) !important; }
   /* Children of violet buttons stay white */
