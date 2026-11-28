@@ -74,7 +74,14 @@
   /* Sidebar: footer with Settings, Help and the signed-in person */
   function foot() {
     var bar = document.getElementById('action-bar');
-    if (!bar || bar.querySelector('.nomi-foot')) return;
+    if (!bar) return;
+    var existingFoot = bar.querySelector('.nomi-foot');
+    if (existingFoot) {
+      /* eko's Tools menu can appear after the footer was built: move it in */
+      var lateTools = bar.querySelector('.tools-wrapper:not(.nomi-foot .tools-wrapper)');
+      if (lateTools) existingFoot.insertBefore(lateTools, existingFoot.firstChild);
+      return;
+    }
     var f = el('div', 'nomi-foot');
     var settings = el('a', 'nomi-foot__item');
     settings.href = '/me/settings';
