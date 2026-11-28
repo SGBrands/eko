@@ -14825,3 +14825,19 @@ body.cpanel-background .filter-nav h3 {
 body.cpanel-background .viewport-buttons ul li { filter: none; }
 .viewport-buttons a[data-size]::before { color: var(--nomi-on-ink-muted) !important; }
 .viewport-buttons a.active::before { color: var(--nomi-cream) !important; }
+
+/* Top bar (black via the panel): the active tab is a highlighter stroke with ink text */
+.logo-navs-wrapper .top-bar-nav-item.top-bar-nav-item.active:not(.switch-funnel-site) { background-color: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; border-radius: 10px; }
+.logo-navs-wrapper .top-bar-nav-item.top-bar-nav-item.active:not(.switch-funnel-site) * { color: var(--nomi-ink) !important; }
+.logo-navs-wrapper .top-bar-nav-item.top-bar-nav-item.active:not(.switch-funnel-site) svg,
+.logo-navs-wrapper .top-bar-nav-item.top-bar-nav-item.active:not(.switch-funnel-site) svg * { stroke: var(--nomi-ink) !important; opacity: 1 !important; }
+
+/* Section menus (black when Builder navigation = Dark): readable items, active item highlighted */
+body.dark-theme .filter-nav li,
+body.dark-theme .filter-nav li a,
+body.dark-theme .filter-nav li a * { color: var(--nomi-on-ink-muted) !important; }
+body.dark-theme .filter-nav li.active,
+body.dark-theme .filter-nav li.active a,
+body.dark-theme .filter-nav li.active a * { color: var(--nomi-ink) !important; }
+body.dark-theme .filter-nav li.active { background: var(--nomi-highlight) !important; border-radius: 12px; }
+body.dark-theme .filter-nav h3 { color: var(--nomi-cream) !important; }
