@@ -303,7 +303,9 @@
         tags.classList.add('nomi-tags');
         if (list.length) {
           tags.textContent = '';
-          list.forEach(function (s) { tags.appendChild(el('span', 'nomi-tag', s)); });
+          list.slice(0, 2).forEach(function (s) { tags.appendChild(el('span', 'nomi-tag', s)); });
+          if (list.length > 2) { var more = el('span', 'nomi-tag', '+' + (list.length - 2)); more.title = list.slice(2).join(', '); tags.appendChild(more); }
+          tags.title = list.join(', ');
         }
       }
     });
