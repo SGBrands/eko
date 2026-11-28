@@ -90,6 +90,8 @@
       if (window.gist && window.gist.chat) window.gist.chat('open');
       else { var b = document.querySelector('.dash-help-button'); if (b) b.click(); }
     });
+    var tools = document.querySelector('#action-bar .tools-wrapper');
+    if (tools) f.appendChild(tools);
     f.appendChild(settings); f.appendChild(help);
     var full = personName() || (window.userName ? String(window.userName).trim() : '');
     if (full) {
@@ -242,6 +244,7 @@
     if (row && seg && seg.parentNode !== row) {
       var h1 = row.querySelector('h1');
       seg.classList.add('nomi-seg');
+      seg.classList.remove('col20', 'f-left');
       row.insertBefore(seg, h1 ? h1.nextSibling : row.firstChild);
     }
     var anl = document.querySelector('.anl');

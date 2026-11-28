@@ -242,9 +242,9 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background #action-bar #lmsBtn > span::before { content: "Community" !important; }
   body.cpanel-background #action-bar #dashBtn { font-size: 0 !important; }
   body.cpanel-background #action-bar #dashBtn > * { display: none !important; }
-  body.cpanel-background #action-bar #dashBtn::after { content: "Home" !important; display: inline !important; font-size: 15px !important; }
-  body.cpanel-background #action-bar a.top-bar-nav-item:not(#dashBtn) > span { font-size: 0 !important; }
-  body.cpanel-background #action-bar a.top-bar-nav-item:not(#dashBtn) > span::before { font-size: 15px !important; display: inline !important; }
+  body.cpanel-background #action-bar #dashBtn::after { content: "Home" !important; display: block !important; font-size: 15px !important; width: auto !important; flex: 1 1 auto !important; position: static !important; color: inherit !important; }
+  body.cpanel-background #action-bar .main-platform-nav > a.top-bar-nav-item:not(#dashBtn) > span { font-size: 0 !important; }
+  body.cpanel-background #action-bar .main-platform-nav > a.top-bar-nav-item:not(#dashBtn) > span::before { font-size: 15px !important; display: inline !important; }
   body.cpanel-background #action-bar #dashBtn.active::after { font-weight: 600; }
 
   /* Old bottom tools are builder-only; elsewhere the mockup footer replaces them */
@@ -258,7 +258,18 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background .nomi-foot .nomi-ms { font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; font-weight: 400; }
   body.cpanel-background .nomi-foot a.is-on .nomi-ms { color: var(--nomi-ink); }
   body.cpanel-background .nomi-foot__user { display: flex; align-items: center; gap: 10px; padding: 14px 12px 0; margin-top: 8px; border-top: 1px solid #2a2826; }
-  body.cpanel-background .nomi-foot__avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--nomi-cream); color: var(--nomi-ink); font: 700 12px/1 var(--nomi-font-sans); }
+  body.cpanel-background #action-bar .nomi-foot__avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--nomi-cream) !important; color: var(--nomi-ink) !important; font: 700 12px/1 var(--nomi-font-sans); }
+
+  /* Tools menu (eko's own dropdown) as the first footer row */
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper { display: block !important; position: relative; width: 100% !important; height: auto !important; float: none !important; margin: 0 !important; }
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper > #tools { display: flex !important; align-items: center; gap: 12px; width: 100% !important; height: 40px !important; padding: 0 12px !important; margin: 0 !important; border-radius: 12px !important; color: var(--nomi-cream) !important; font: 500 15px/1 var(--nomi-font-sans) !important; cursor: pointer; box-sizing: border-box; background: transparent !important; }
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper > #tools:hover { background: #1f1d1b !important; }
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper > #tools::before { content: "build"; font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; font-weight: 400; }
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper > #tools > span { font-size: 15px !important; color: var(--nomi-cream) !important; }
+  body.cpanel-background #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { position: fixed !important; left: 256px !important; right: auto !important; top: auto !important; bottom: 96px !important; z-index: 1000 !important; }
+  body.cpanel-background.nomi-compact #action-bar .nomi-foot .tools-wrapper > #tools { width: 44px !important; padding: 0 !important; justify-content: center; margin: 0 auto !important; }
+  body.cpanel-background.nomi-compact #action-bar .nomi-foot .tools-wrapper > #tools > span { display: none !important; }
+  body.cpanel-background.nomi-compact #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { left: 80px !important; }
   body.cpanel-background .nomi-foot__name { font: 400 14px/18px var(--nomi-font-sans); color: var(--nomi-cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.cpanel-background.nomi-compact .nomi-foot { align-items: center; }
   body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item { width: 44px; justify-content: center; padding: 0; font-size: 0; gap: 0; }
