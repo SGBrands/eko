@@ -14841,3 +14841,23 @@ body.dark-theme .filter-nav li.active a,
 body.dark-theme .filter-nav li.active a * { color: var(--nomi-ink) !important; }
 body.dark-theme .filter-nav li.active { background: var(--nomi-highlight) !important; border-radius: 12px; }
 body.dark-theme .filter-nav h3 { color: var(--nomi-cream) !important; }
+
+/* ===== Nov 28 fixes (Steph's screenshot): beige top bar, device spacing, Domain Settings button ===== */
+/* Top bar: beige */
+body.cpanel-background #action-bar, body.cpanel-background #action-bar .logo-navs-wrapper, body.cpanel-background #action-bar .top-bar-logo-wrapper { background: #fdf6e4 !important; }
+/* Publish icon was white on the top bar */
+body.cpanel-background #action-bar a.publish-btn, body.cpanel-background #action-bar a.publish-btn .material-icons { color: #000 !important; }
+/* Device switch: tight group */
+body.cpanel-background .builder-action-lane .viewport-buttons ul { display: flex !important; align-items: center; gap: 4px; margin: 0 !important; padding: 0 !important; }
+body.cpanel-background .builder-action-lane .viewport-buttons ul li { margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; float: none !important; }
+body.cpanel-background .builder-action-lane .viewport-buttons ul li a { display: grid !important; place-items: center; width: 36px !important; height: 32px !important; padding: 0 !important; border-radius: 8px; position: relative; }
+body.cpanel-background .builder-action-lane .viewport-buttons ul li a:hover { background: rgba(255,255,255,.12) !important; }
+body.cpanel-background .builder-action-lane .viewport-buttons ul li a svg { position: static !important; width: 22px !important; height: 22px !important; margin: 0 !important; }
+/* Domain Settings: same pill as SEO, one line */
+body.cpanel-background .builder-action-lane a.connect-domain { display: inline-flex !important; align-items: center; gap: 6px; height: auto !important; width: auto !important; padding: 7px 14px !important; margin: 0 8px 0 0 !important; border-radius: 30px !important; background: rgba(255,255,255,.18) !important; border: 0 !important; color: #fff !important; white-space: nowrap !important; box-shadow: none !important; }
+body.cpanel-background .builder-action-lane a.connect-domain::before { order: 2; font-size: 12px !important; line-height: 15px !important; color: #fff !important; font-weight: 400 !important; white-space: nowrap !important; position: static !important; }
+body.cpanel-background .builder-action-lane a.connect-domain svg { order: 1; position: static !important; width: 15px !important; height: 15px !important; margin: 0 !important; }
+body.cpanel-background .builder-action-lane a.connect-domain svg, body.cpanel-background .builder-action-lane a.connect-domain svg * { fill: #fff !important; }
+body.cpanel-background .builder-action-lane a.connect-domain:hover { background: rgba(255,255,255,.28) !important; }
+body.cpanel-background .builder-action-lane .action-domain, body.cpanel-background .builder-action-lane .action-domain-wrapper { background: transparent !important; border: 0 !important; padding: 0 !important; }
+body.cpanel-background .builder-action-lane .action-domain-wrapper { width: auto !important; margin-right: 8px !important; }
