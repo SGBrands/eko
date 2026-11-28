@@ -270,7 +270,7 @@
   /* Contacts */
   var RENAME = {
     'All Contacts': 'All contacts', 'Created last 7 days': 'Added last 7 days', 'Created last 30 days': 'Added last 30 days',
-    'All Members': 'All members', 'Add Group': 'New group', 'Add Contact': 'Add contact', 'Add Filter': 'Add filter', 'Add Member': 'Add member'
+    'All Members': 'All members', 'Add Group': 'New group', 'New Group': 'New group', 'Add Contact': 'Add contact', 'Add Filter': 'Add filter', 'Add Member': 'Add member'
   };
   function renameIn(root) {
     if (!root) return;
