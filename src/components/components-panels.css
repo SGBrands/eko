@@ -5,10 +5,14 @@
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup #inline-popup-content,
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup .inline-popup-content { width: 100% !important; height: 100% !important; }
   #inline-popup .switch-popup-wrapper h2 { font: 700 20px/28px var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; padding-left: 20px !important; }
-  /* Search and Create a Funnel on one full-width row: the button floats right, the search fills the rest */
-  #inline-popup .cpanel-popup-slide > .col20.flex-none.mb-15:has(a.middle-button) { float: right !important; display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
-  #inline-popup .cpanel-popup-slide > .col20.flex-none.mb-15:has(a.middle-button) > * { float: none !important; position: static !important; margin: 0 !important; }
-  #inline-popup .cpanel-popup-slide > .col20.flex-none.mb-15:has(a.middle-button) > .none-soft { display: none !important; }
+  /* Search and Create a Funnel on one full-width row (eko lays this slide out as a grid) */
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; }
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .search-funnel-search-wrapper { grid-column: 1; grid-row: 1; float: none !important; width: auto !important; padding: 0 0 0 16px !important; margin: 0 0 15px !important; }
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 { grid-column: 2; grid-row: 1; float: none !important; display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 > * { float: none !important; position: static !important; margin: 0 !important; width: auto !important; }
+  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > :not(.search-funnel-search-wrapper):not(.col20.flex-none.mb-15) { grid-column: 1 / -1; }
+  #inline-popup .search-funnel-search-wrapper > .col20 { width: 100% !important; float: none !important; }
+  #inline-popup .search-funnel-search-wrapper .funnel-search-wrapper { width: 100% !important; margin: 0 !important; height: 36px !important; border-radius: 999px !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
   /* eko sizes this panel's slides at 600px with inline styles; at 420px, remap the slide positions */
   html body.cpanel-background:not(.nomi-compact) #inline-popup .cpanel-popup-slide { width: 420px !important; }
   html body.cpanel-background:not(.nomi-compact) #inline-popup .cpanel-popup-slider { width: 840px !important; }
