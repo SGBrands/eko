@@ -17,8 +17,7 @@ def scope_shell(text):
 
 for p in parts:
     text = open(p).read()
-    if p in ('components-sidebar.css', 'components-mockup.css'):
-        text = scope_shell(text)
+    # scope_shell() is kept for reference: it was used for the eko-layout editor experiment (Nov 28), now retired.
     src += f'\n/* ---------- {p} ---------- */\n' + text
 hexmap = {'#1f1d1b':'var(--nomi-ink-hover)','#3a3734':'var(--nomi-ink-border)','#2a2826':'var(--nomi-ink-border)','#efece7':'var(--nomi-line-soft)','#ebe6dc':'var(--nomi-chip)'}
 src = src.replace('html:root:root { --nomi-canvas: #fdf6e4; }', '')

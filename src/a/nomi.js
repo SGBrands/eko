@@ -414,17 +414,10 @@
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
-    if (document.body.classList.contains('nomi-compact')) {
-      /* Editor: eko's own top menu stays. Put Tools back in it if the sidebar footer took it. */
-      var t = document.querySelector('#action-bar .nomi-foot .tools-wrapper');
-      var nav = document.querySelector('#action-bar .main-platform-nav');
-      if (t && nav) nav.parentNode.insertBefore(t, nav.nextSibling);
-    } else {
-      group('Build', 'webBtn');
-      group('Grow', 'engageBtn');
-      switcher();
-      foot();
-    }
+    group('Build', 'webBtn');
+    group('Grow', 'engageBtn');
+    switcher();
+    foot();
     topStrip();
     dashboard();
     contacts();
