@@ -349,7 +349,7 @@
     if (left && !left.querySelector('.nomi-lane-path')) {
       var path = el('span', 'nomi-lane-path');
       path.appendChild(el('b', null, brand()));
-      path.appendChild(document.createTextNode(' / Websites & funnels'));
+      path.appendChild(document.createTextNode(' / Editor'));
       left.insertBefore(path, left.firstChild);
     }
     var mode = document.getElementById('editorModeToggle');
@@ -375,6 +375,12 @@
       d.title = 'Domain settings';
       d.addEventListener('click', function () { var c = document.querySelector('.builder-action-lane a.connect-domain'); if (c) c.click(); });
       lane.appendChild(d);
+    }
+    /* Keep just enough room on the right for the Save / Publish group (it changes width when there are unsaved changes) */
+    var pc = document.querySelector('#action-bar .page-changes-controls');
+    if (pc) {
+      var pad = Math.max(pc.getBoundingClientRect().width, 60) + 22 + 'px';
+      if (lane.style.getPropertyValue('padding-right') !== pad) lane.style.setProperty('padding-right', pad, 'important');
     }
     var prev = document.getElementById('previewButtonSmall');
     if (prev && !lane.querySelector('.nomi-lane-preview')) {
