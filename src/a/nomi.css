@@ -575,6 +575,10 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
   body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { display: block !important; opacity: 1 !important; filter: none !important; }
   body.cpanel-background.nomi-compact .nomi-top { display: none !important; }
+  /* eko brightens the active device with a filter on its li; remove it */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li { filter: none !important; }
+  /* Save/Publish group must not cover the top bar (it was stretching across the whole bar and blocking clicks) */
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls { left: auto !important; width: auto !important; }
   /* Builder top bar is white, like the other pages */
   html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-paper) !important; }
   /* Children of violet buttons stay white */
