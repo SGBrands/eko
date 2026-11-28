@@ -347,6 +347,15 @@
     lane.querySelectorAll(':scope > .justify-flex-end > *').forEach(function (x) {
       if (/ai assistant/i.test(x.textContent) && !x.classList.contains('nomi-hide')) x.classList.add('nomi-hide');
     });
+    var dom = lane.querySelector('a.connect-domain');
+    if (dom && !lane.querySelector('.nomi-lane-domain')) {
+      var d = el('button', 'nomi-lane-domain');
+      d.type = 'button';
+      d.appendChild(icon('language'));
+      d.appendChild(document.createTextNode('Domain settings'));
+      d.addEventListener('click', function () { var c = document.querySelector('.builder-action-lane a.connect-domain'); if (c) c.click(); });
+      lane.appendChild(d);
+    }
     var prev = document.getElementById('previewButtonSmall');
     if (prev && !lane.querySelector('.nomi-lane-preview')) {
       var b = el('button', 'nomi-lane-preview');

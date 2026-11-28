@@ -452,11 +452,14 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item { font-size: 0 !important; }
   body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item .nomi-ms { font-size: 20px !important; }
   body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper { overflow: hidden; }
-  body.cpanel-background.nomi-compact #action-bar .top-bar-logo { max-width: 44px !important; height: auto !important; object-fit: contain; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo { width: 44px !important; height: 40px !important; max-width: 44px !important; max-height: 40px !important; object-fit: contain; }
 
   /* Top bar */
   html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-canvas) !important; }
-  body.cpanel-background.nomi-compact .builder-action-lane .nomi-hide { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.nomi-hide.nomi-hide, body.cpanel-background.nomi-compact .builder-action-lane > .action-domain-wrapper { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .nomi-lane-domain { order: 3; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::before, body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { display: block !important; opacity: 1 !important; }
   body.cpanel-background.nomi-compact .working-area-wrapper { margin-left: 0 !important; }
   body.cpanel-background.nomi-compact .builder-action-lane { height: 58px !important; min-height: 58px !important; padding: 0 140px 0 18px !important; gap: 12px; background: var(--nomi-canvas) !important; border-bottom: 1px solid var(--nomi-line) !important; box-shadow: none !important; box-sizing: border-box; color: var(--nomi-ink) !important; }
   body.cpanel-background.nomi-compact .builder-action-lane > .flex-1:first-child { order: 1; gap: 12px; flex: 1 1 auto !important; min-width: 0; }
@@ -484,17 +487,17 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn.active { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
 
   /* Live address pill */
-  body.cpanel-background.nomi-compact .nomi-lane-url { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 999px; background: #ebe6dc; color: var(--nomi-ink) !important; font: 500 13px/1 var(--nomi-font-mono); text-decoration: none !important; white-space: nowrap; margin-left: 40px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  body.cpanel-background.nomi-compact .nomi-lane-url { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 999px; background: #ebe6dc; color: var(--nomi-ink) !important; font: 500 13px/1 var(--nomi-font-mono); text-decoration: none !important; white-space: nowrap; margin-left: auto; margin-right: auto; overflow: hidden; text-overflow: ellipsis; min-width: 120px; flex: 0 1 auto; }
   body.cpanel-background.nomi-compact .nomi-lane-url .nomi-ms { font-size: 16px; color: var(--nomi-success); }
 
   /* SEO, Domain settings, Preview as outline pills */
   body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn,
   body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain,
-  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px; height: 40px !important; width: auto !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; border: 1px solid var(--nomi-line) !important; background: var(--nomi-paper) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; cursor: pointer; text-decoration: none !important; position: static !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview, body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px; height: 40px !important; width: auto !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; border: 1px solid var(--nomi-line) !important; background: var(--nomi-paper) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; cursor: pointer; text-decoration: none !important; position: static !important; }
   body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview { border-color: var(--nomi-ink) !important; background: transparent !important; }
   body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn:hover,
   body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain:hover,
-  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview:hover { border-color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview:hover, body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain:hover { border-color: var(--nomi-ink) !important; }
   body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn span { font: 600 14px/1 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
   body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn svg { display: none !important; }
   body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn::before { content: "travel_explore"; font-family: "Material Icons Outlined"; font-size: 18px; font-weight: 400; font-feature-settings: "liga"; }
