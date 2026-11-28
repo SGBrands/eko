@@ -1,6 +1,8 @@
 import re
+import os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'components'))
 parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css']
-src = open('/home/claude/eko/src/a/tokens.css').read() + '\n'
+src = open('../a/tokens.css').read() + '\n'
 for p in parts:
     src += f'\n/* ---------- {p} ---------- */\n' + open(p).read()
 hexmap = {'#1f1d1b':'var(--nomi-ink-hover)','#3a3734':'var(--nomi-ink-border)','#2a2826':'var(--nomi-ink-border)','#efece7':'var(--nomi-line-soft)','#ebe6dc':'var(--nomi-chip)'}
@@ -64,5 +66,5 @@ src += '''
 }
 '''
 src='\n'.join(l for l in src.split('\n') if 'nomi-welcome' not in l)
-open('/home/claude/eko/src/a/nomi.css','w').write(src)
+open('../a/nomi.css','w').write(src)
 print(len(src))

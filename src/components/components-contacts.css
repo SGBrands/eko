@@ -1,0 +1,58 @@
+
+/* ===== NOMI component: Contacts / list pages (from the approved mockup) ===== */
+/* Section menu (Contacts, Store, Email...): light column, mono group labels, highlighter on the active item */
+body.cpanel-background.light-theme .filter-nav { background: var(--nomi-paper) !important; border-right: 1px solid var(--nomi-line) !important; }
+body.cpanel-background .filter-nav > h3 { font-family: var(--globalFont) !important; font-weight: 800 !important; font-size: 24px !important; line-height: 28px !important; letter-spacing: -.4px !important; color: var(--nomi-ink) !important; }
+body.cpanel-background .filter-nav .collapse-submenu-title { font: 500 11px/16px var(--nomi-font-mono) !important; letter-spacing: .8px !important; text-transform: uppercase !important; color: var(--nomi-ink-muted) !important; }
+body.cpanel-background.light-theme .filter-nav ul li { list-style: none !important; }
+body.cpanel-background.light-theme .filter-nav ul li::before, body.cpanel-background.light-theme .filter-nav ul li::marker { content: none !important; display: none !important; }
+body.cpanel-background.light-theme .filter-nav ul li > a { display: flex !important; align-items: center; justify-content: space-between; min-height: 36px; padding: 0 12px !important; border-radius: 10px !important; color: var(--nomi-ink) !important; }
+body.cpanel-background.light-theme .filter-nav ul li > a:hover { background: #efece7 !important; }
+body.cpanel-background.light-theme .filter-nav ul li.active > a { background: var(--nomi-highlight) !important; font-weight: 600 !important; }
+body.cpanel-background.light-theme .filter-nav ul li > a > span:last-child:not(:first-child) { font: 500 12px var(--nomi-font-mono) !important; color: var(--nomi-ink-muted) !important; }
+
+/* Page header: no grey band; big title, count in mono */
+body.cpanel-background .top-background-wrapper.wide-top-background { background: transparent !important; }
+body.cpanel-background .top-background h2.crm-title.crm-title-bigger { font-family: var(--globalFont) !important; font-weight: 800 !important; font-size: 34px !important; letter-spacing: -.8px !important; color: var(--nomi-ink) !important; }
+body.cpanel-background .top-background h2.crm-title:not(.crm-title-bigger) { font: 500 13px var(--nomi-font-mono) !important; color: var(--nomi-ink-muted) !important; }
+
+/* Primary action: NOMI yellow pill with an ink border */
+body.cpanel-background .top-background a.middle-button.blue { background: var(--nomi-signal) !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 40px !important; padding: 0 20px !important; font-weight: 600 !important; display: inline-flex !important; align-items: center; box-shadow: none !important; }
+body.cpanel-background .top-background a.middle-button.blue:hover { background: var(--nomi-signal-press) !important; }
+body.cpanel-background .top-background a.middle-button.blue * { color: var(--nomi-ink) !important; }
+
+/* Secondary options (Tag, More, Columns): white pills */
+body.cpanel-background a.crm-option { height: 34px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; gap: 6px; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 999px !important; color: var(--nomi-ink) !important; font-size: 13px !important; box-shadow: none !important; }
+body.cpanel-background a.crm-option:hover { border-color: var(--nomi-ink) !important; }
+body.cpanel-background a.crm-option * { color: var(--nomi-ink) !important; }
+
+/* Add filter: dashed, quiet */
+body.cpanel-background a.filter-option.add-filter { background: transparent !important; color: var(--nomi-ink-muted) !important; border: 1px dashed var(--nomi-ink-faint) !important; border-radius: 999px !important; height: 32px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; font-size: 13px !important; box-shadow: none !important; }
+body.cpanel-background a.filter-option.add-filter:hover { border-color: var(--nomi-ink) !important; color: var(--nomi-ink) !important; }
+
+/* Tables */
+body.cpanel-background .account-settings table { background: var(--nomi-paper) !important; }
+body.cpanel-background .account-settings thead th, body.cpanel-background .account-settings thead th a { font: 500 11px/16px var(--nomi-font-mono) !important; letter-spacing: .8px !important; text-transform: uppercase !important; color: var(--nomi-ink-muted) !important; }
+body.cpanel-background .account-settings tbody tr { border-bottom: 1px solid #efece7 !important; }
+body.cpanel-background .account-settings tbody tr:hover { background: #faf8f4 !important; }
+body.cpanel-background .account-settings .personal-icon { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; font-weight: 700 !important; }
+body.cpanel-background.light-theme .filter-nav ul li > a::before { display: none !important; }
+body.cpanel-background .filter-nav .collapse-submenu-title a.blue-text { font-family: 'Material Icons Outlined', 'Material Icons' !important; font-size: 20px !important; text-transform: none !important; letter-spacing: normal !important; color: var(--nomi-ink-muted) !important; display: inline-block !important; width: 24px !important; overflow: hidden !important; white-space: nowrap !important; vertical-align: middle; }
+/* Header buttons: Add Contact (flex-none) is the one yellow primary; the other is an outline pill */
+body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue { background: var(--nomi-paper) !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 40px !important; padding: 0 18px !important; font-weight: 600 !important; display: inline-flex !important; align-items: center; box-shadow: none !important; margin-left: 8px !important; }
+body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue.flex-none { background: var(--nomi-signal) !important; }
+body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue * { color: var(--nomi-ink) !important; fill: var(--nomi-ink) !important; }
+body.cpanel-background .top-background-wrapper .mobile-filter a.filter-option.add-filter { background: transparent !important; color: var(--nomi-ink-muted) !important; border: 1px dashed var(--nomi-ink-faint) !important; border-radius: 999px !important; font-family: var(--globalFont) !important; }
+body.cpanel-background .mobile-filter { background: transparent !important; }
+body.cpanel-background a.crm-option:has(svg) { padding-right: 32px !important; position: relative; }
+body.cpanel-background .top-background h2.crm-title i.fa-circle { font-size: 5px !important; color: var(--nomi-ink-faint) !important; vertical-align: middle; }
+body.cpanel-background .filter-nav a.small-button.with-icon.blue { background: transparent !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 34px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; justify-content: center; box-shadow: none !important; margin-left: 12px; }
+body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(--nomi-ink) !important; }
+@media (min-width: 992px) {
+  body.cpanel-background.light-theme .filter-nav { width: 232px !important; min-width: 232px !important; flex: 0 0 232px !important; box-sizing: border-box; }
+  body.cpanel-background .top-background .text-wrapper { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; float: none !important; }
+  body.cpanel-background .top-background .text-wrapper > .flex-centered { flex: 1 1 auto; min-width: 0; }
+  body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue { margin-left: 0 !important; float: none !important; order: 2; }
+  body.cpanel-background .top-background .text-wrapper > .f-right.flex-centered { order: 3; float: none !important; }
+  body.cpanel-background .account-settings table { display: block; overflow-x: auto; max-width: 100%; }
+}
