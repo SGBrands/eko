@@ -394,6 +394,10 @@
     var inner = document.querySelector('.main-content-wrapper > .working-area-wrapper > .working-area-wrapper-inner');
     var existing = document.querySelector('.nomi-tabs');
     if (!m || m[1] === 'dashboard' || !inner) { if (existing) existing.remove(); return; }
+    /* eko shows its own tab bar here only on a full page load; hide it so there is always exactly one */
+    document.querySelectorAll('.working-area-wrapper ul.dashboard-upper-navigation').forEach(function (u) {
+      if (u.style.getPropertyValue('display') !== 'none') u.style.setProperty('display', 'none', 'important');
+    });
     if (existing && existing.parentNode === inner) return;
     if (existing) existing.remove();
     var tabs = [['Overview', '/me/dashboard'], ['Admins', '/me/settings/access'], ['Billing', '/me/settings/billing'], ['Account', '/me/settings']];
