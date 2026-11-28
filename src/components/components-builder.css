@@ -179,7 +179,6 @@
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a::before,
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a::after { display: none !important; content: none !important; }
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a:hover { background: var(--nomi-line-soft) !important; }
-  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.system-bg-color-active[class*="active"],
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.active,
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.selected { background: #e2d7ee !important; }
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a,
