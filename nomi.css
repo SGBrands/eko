@@ -14790,6 +14790,7 @@ body.cpanel-background > div.cpanel-popup.full-height-popup:has(#sidebarVideoPla
   --nomi-signal: #ede15b;
   --nomi-signal-press: #d9cc3f;
   --nomi-highlight: #f8e7a6;
+  --nomi-on-ink-muted: #a9a39a;
   --nomi-cyan: #6fe3ee;
   --nomi-coral: #eb6672;
   --nomi-periwinkle: #7c88f5;
@@ -14818,3 +14819,9 @@ body.cpanel-background .filter-nav h3 {
   font-weight: 800 !important;
   letter-spacing: -0.3px !important;
 }
+
+/* ===== NOMI fixes ===== */
+/* Device switcher icons in the builder bar: the old CSS lit dark icons with filter: brightness(10). Use real colors instead. */
+body.cpanel-background .viewport-buttons ul li { filter: none; }
+.viewport-buttons a[data-size]::before { color: var(--nomi-on-ink-muted) !important; }
+.viewport-buttons a.active::before { color: var(--nomi-cream) !important; }
