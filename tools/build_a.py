@@ -1,0 +1,68 @@
+import re
+parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css']
+src = open('/home/claude/eko/src/a/tokens.css').read() + '\n'
+for p in parts:
+    src += f'\n/* ---------- {p} ---------- */\n' + open(p).read()
+hexmap = {'#1f1d1b':'var(--nomi-ink-hover)','#3a3734':'var(--nomi-ink-border)','#2a2826':'var(--nomi-ink-border)','#efece7':'var(--nomi-line-soft)','#ebe6dc':'var(--nomi-chip)'}
+src = src.replace('html:root:root { --nomi-canvas: #fdf6e4; }', '')
+for k,v in hexmap.items():
+    src = src.replace(k, v)
+out=[]
+for line in src.split('\n'):
+    if 'var(--nomi-signal' in line and 'background' in line:
+        line = line.replace('color: var(--nomi-ink)', 'color: var(--nomi-on-signal)')
+        line = line.replace('border: 1px solid var(--nomi-ink)', 'border: 1px solid var(--nomi-signal)')
+        if not re.search(r'(?<![-\w])color\s*:', line):
+            line = re.sub(r'(background:\s*var\(--nomi-signal(?:-press)?\)\s*(?:!important)?;?)', r'\1 color: var(--nomi-on-signal) !important;', line, count=1)
+    out.append(line)
+src='\n'.join(out)
+# publish label sits on violet
+src = src.replace('a.publish-btn::after { content: "Publish"; color: var(--nomi-ink);', 'a.publish-btn::after { content: "Publish"; color: var(--nomi-on-signal);')
+src += '''
+/* ---------- palette A finishing ---------- */
+@media (min-width: 992px) {
+  /* Top bars are white */
+  body.cpanel-background .nomi-top { background: var(--nomi-paper) !important; }
+  /* Dashboard filters: compact so the title row fits on one line */
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button { height: 36px !important; padding: 0 10px 0 12px !important; gap: 4px !important; font-size: 13px !important; }
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button .material-icons,
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button svg { font-size: 17px !important; width: 17px !important; height: 17px !important; margin: 0 !important; }
+  body.cpanel-background .dashboard-new-content .header-row { gap: 8px !important; }
+  /* Builder device switch: eko draws extra icons with pseudo-elements; show only the real svg */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a { opacity: 1 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::before,
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { display: block !important; opacity: 1 !important; filter: none !important; }
+  body.cpanel-background.nomi-compact .nomi-top { display: none !important; }
+  /* eko brightens the active device with a filter on its li; remove it */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li { filter: none !important; }
+  /* Save/Publish group must not cover the top bar (it was stretching across the whole bar and blocking clicks) */
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls { left: auto !important; width: auto !important; }
+  /* Top strip without turning the page into a column: pages like Email & automations keep a side menu next to their content */
+  body.cpanel-background .working-area-wrapper.nomi-has-top { flex-direction: row !important; flex-wrap: wrap !important; align-content: flex-start !important; }
+  body.cpanel-background .working-area-wrapper.nomi-has-top > .nomi-top { flex: 0 0 100% !important; }
+  html body.cpanel-background .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { flex: 1 1 0 !important; min-width: calc(100% - 320px) !important; height: calc(100vh - 58px) !important; min-height: 0 !important; }
+  body.cpanel-background .working-area-wrapper.nomi-has-top > :not(.nomi-top):not(.working-area-wrapper-inner) { max-height: calc(100vh - 58px) !important; }
+  /* Store and Community have their own fixed side menus: move them to the right of the sidebar */
+  body.cpanel-background:not(.nomi-compact) .store-navigation,
+  body.cpanel-background:not(.nomi-compact) .lms-navigation { left: 248px !important; top: 0 !important; height: 100vh !important; }
+  /* Builder top bar is white, like the other pages */
+  html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-paper) !important; }
+  /* Children of violet buttons stay white */
+  body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none,
+  body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none *,
+  body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none::before { color: var(--nomi-on-signal) !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn { border-color: var(--nomi-signal) !important; }
+  /* Tag chips in three spectrum tints */
+  body.cpanel-background .crm-table-outer .nomi-tag.is-c { background: var(--nomi-cyan-soft); color: var(--nomi-cyan-ink); }
+  body.cpanel-background .crm-table-outer .nomi-tag.is-r { background: var(--nomi-coral-soft); color: var(--nomi-coral-ink); }
+  body.cpanel-background .crm-table-outer .nomi-tag.is-p { background: var(--nomi-periwinkle-soft); color: var(--nomi-periwinkle-ink); }
+  /* Plum avatars, lavender active tile */
+  body.cpanel-background .crm-table-outer .personal-icon { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+  body.cpanel-background .anl .anl-tab.anl-on { background: var(--nomi-highlight) !important; border-color: var(--nomi-signal) !important; }
+  body.cpanel-background .nomi-sw__tile { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+}
+'''
+src='\n'.join(l for l in src.split('\n') if 'nomi-welcome' not in l)
+open('/home/claude/eko/src/a/nomi.css','w').write(src)
+print(len(src))

@@ -6,6 +6,12 @@ CSS and a small script that style the eko admin (a Simvoly white-label) on its w
 ## Direction (Nov 28, 2026)
 eko's own CSS stays the base. NOMI is a thin layer on top: a black icon rail on the left, a white top bar, cream page background, and each page restyled to match the approved mockups, one page at a time.
 
+## Live on the test account (thecontentwell.com), Nov 28, 2026
+Palette A, plum and violet. The account's Custom admin markup (line 3 onward) loads:
+`eko.min.css` (eko's own CSS, cleaned) + `src/a/nomi.min.css` (NOMI layer) + Spline Sans Mono + `src/a/nomi.js`.
+Rollback: delete those lines and uncomment the `nomi.min.css` line kept right under them.
+Edit `src/a/` sources, rebuild with `python3 tools/build_a.py` (from the component files) and `tools/minify.py`. Pushes reach the test account within ~10 minutes (browser cache).
+
 ## Files
 
 | File | Status |
