@@ -1,0 +1,113 @@
+/* ===== NOMI shell, layered on top of eko's own CSS =====
+   Black icon rail on the left, white top bar, cream page background.
+   Desktop only (992px and up); phones and tablets keep eko's layout.
+   Matches the approved Page builder mockup. */
+
+:root:root, html:root:root {
+  --nomi-ink: #000000;
+  --nomi-ink-muted: #5c5852;
+  --nomi-ink-faint: #8b867e;
+  --nomi-canvas: #fdf6e4;
+  --nomi-paper: #ffffff;
+  --nomi-cream: #fdf6e4;
+  --nomi-line: #d8d3ca;
+  --nomi-line-soft: #efece7;
+  --nomi-chip: #ebe6dc;
+  --nomi-signal: #ede15b;
+  --nomi-signal-press: #d9cc3f;
+  --nomi-highlight: #f8e7a6;
+  --nomi-on-ink-muted: #a9a39a;
+  --nomi-success: #1f7a4c;
+  --nomi-danger: #c8323f;
+  --nomi-select: #7c88f5;
+  --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --nomi-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+  /* eko's accent (was purple) follows the mockups: black buttons */
+  --globalButton: var(--nomi-ink);
+  --globalBlue: var(--nomi-ink);
+}
+
+@media (min-width: 992px) {
+  /* ---------- Layout: rail + page ---------- */
+  body.cpanel-background .main-content-wrapper { flex-direction: row !important; }
+  body.cpanel-background .main-content-wrapper > .working-area-wrapper { flex: 1 1 auto !important; min-width: 0 !important; height: 100vh !important; overflow: auto !important; margin-left: 0 !important; background: var(--nomi-canvas) !important; }
+  body.cpanel-background,
+  body.cpanel-background .working-area-wrapper-inner,
+  body.cpanel-background .dashboard-content-outer,
+  body.cpanel-background .dashboard-content-wrapper,
+  body.cpanel-background .account-settings,
+  body.cpanel-background .top-background-wrapper { background: var(--nomi-canvas) !important; }
+
+  /* ---------- Rail ---------- */
+  body.cpanel-background #action-bar { display: flex !important; flex-direction: column !important; align-items: center !important; width: 68px !important; min-width: 68px !important; height: 100vh !important; position: sticky !important; top: 0; padding: 14px 0 16px !important; box-sizing: border-box !important; background: var(--nomi-ink) !important; border: 0 !important; box-shadow: none !important; overflow: visible; z-index: 70; }
+  body.cpanel-background #action-bar > * { float: none !important; }
+  body.cpanel-background #action-bar .logo-navs-wrapper { display: flex !important; flex-direction: column !important; align-items: center !important; width: 100% !important; height: auto !important; background: transparent !important; gap: 6px; }
+
+  /* Logo: the account's own logo in white, fitted into a 44 x 40 box */
+  body.cpanel-background #action-bar .top-bar-logo-wrapper { position: static !important; display: grid !important; place-items: center; width: 44px !important; height: 40px !important; margin: 0 0 12px !important; padding: 0 !important; background: transparent !important; overflow: hidden; }
+  body.cpanel-background #action-bar .top-bar-logo { position: static !important; width: 44px !important; height: 40px !important; max-width: 44px !important; max-height: 40px !important; object-fit: contain; filter: brightness(0) invert(1) !important; }
+
+  /* The project switcher lives in the top bar path (see nomi.js); hide it here */
+  body.cpanel-background #action-bar .logo-navs-wrapper > .switch-funnel-site { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+  body.cpanel-background #action-bar .main-platform-nav-toggle { display: none !important; }
+
+  /* Nav: 40px icon buttons, highlight when active */
+  body.cpanel-background #action-bar .main-platform-nav { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; width: 100% !important; height: auto !important; background: transparent !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item:not(.switch-funnel-site),
+  body.cpanel-background #action-bar #tcwTribeMenu { display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 10px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; font-size: 0 !important; color: var(--nomi-on-ink-muted) !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item:not(.switch-funnel-site):hover,
+  body.cpanel-background #action-bar #tcwTribeMenu:hover { background: #1f1d1b !important; color: var(--nomi-cream) !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item.active:not(.switch-funnel-site) { background: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item:not(.switch-funnel-site) > *,
+  body.cpanel-background #action-bar #tcwTribeMenu > * { display: none !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item:not(.switch-funnel-site)::after,
+  body.cpanel-background #action-bar #tcwTribeMenu::after { display: none !important; content: none !important; }
+  body.cpanel-background #action-bar a.top-bar-nav-item:not(.switch-funnel-site)::before,
+  body.cpanel-background #action-bar #tcwTribeMenu::before { display: block !important; position: static !important; font-family: "Material Icons Outlined" !important; font-size: 20px !important; line-height: 1 !important; font-weight: 400 !important; font-feature-settings: "liga"; color: inherit !important; background: none !important; width: auto !important; height: auto !important; margin: 0 !important; transform: none !important; }
+  body.cpanel-background #action-bar #dashBtn::before { content: "space_dashboard" !important; }
+  body.cpanel-background #action-bar #webBtn::before { content: "web" !important; }
+  body.cpanel-background #action-bar #storeBtn::before { content: "storefront" !important; }
+  body.cpanel-background #action-bar #engageBtn::before { content: "group" !important; }
+  body.cpanel-background #action-bar #bookingBtn::before { content: "event_available" !important; }
+  body.cpanel-background #action-bar #marketingBtn::before { content: "mail" !important; }
+  body.cpanel-background #action-bar #lmsBtn::before { content: "forum" !important; }
+  body.cpanel-background #action-bar #tcwTribeMenu::before { content: "diversity_3" !important; }
+
+  /* Bottom of the rail: Tools, Help, the signed-in account (built by nomi.js) */
+  body.cpanel-background #action-bar > .flex-none { position: static !important; width: 0 !important; height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: visible !important; }
+  body.cpanel-background #action-bar > .flex-none > :not(.page-changes-controls) { display: none !important; }
+  body.cpanel-background:not(.nomi-builder) #action-bar .page-changes-controls { display: none !important; }
+  body.cpanel-background #action-bar > .nomi-rail-foot { margin-top: auto !important; display: flex !important; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  body.cpanel-background .nomi-rail-foot a.nomi-rail-btn,
+  body.cpanel-background .nomi-rail-foot .tools-wrapper > #tools { display: grid !important; place-items: center; width: 40px !important; height: 40px !important; padding: 0 !important; margin: 0 !important; border-radius: 10px !important; background: transparent !important; color: var(--nomi-on-ink-muted) !important; font-size: 0 !important; cursor: pointer; text-decoration: none !important; }
+  body.cpanel-background .nomi-rail-foot a.nomi-rail-btn:hover,
+  body.cpanel-background .nomi-rail-foot .tools-wrapper > #tools:hover { background: #1f1d1b !important; color: var(--nomi-cream) !important; }
+  body.cpanel-background .nomi-rail-foot .tools-wrapper { display: block !important; position: relative; width: 40px !important; height: 40px !important; float: none !important; margin: 0 !important; }
+  body.cpanel-background .nomi-rail-foot .tools-wrapper > #tools > * { display: none !important; }
+  body.cpanel-background .nomi-rail-foot .tools-wrapper > #tools::before { content: "build"; font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; }
+  body.cpanel-background .nomi-rail-foot .tools-wrapper > .dropdown-wrapper { position: fixed !important; left: 76px !important; right: auto !important; top: auto !important; bottom: 64px !important; z-index: 1000 !important; }
+  body.cpanel-background .nomi-rail-foot .nomi-ms { font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; }
+  body.cpanel-background .nomi-rail-foot .nomi-avatar { display: grid; place-items: center; width: 32px; height: 32px; margin-top: 10px; border-radius: 50%; background: var(--nomi-cream); color: var(--nomi-ink); font: 700 12px/1 var(--nomi-font-sans); }
+
+  /* ---------- White top bar (every page except the builder, which has its own) ---------- */
+  body.cpanel-background .working-area-wrapper.nomi-has-top { display: flex !important; flex-direction: column !important; }
+  body.cpanel-background .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { flex: 1 1 auto !important; min-height: 0 !important; }
+  body.cpanel-background .nomi-top { display: flex; flex: none; align-items: center; gap: 12px; height: 58px; padding: 0 18px; box-sizing: border-box; width: 100%; background: var(--nomi-paper); border-bottom: 1px solid var(--nomi-line); position: sticky; top: 0; z-index: 50; }
+  body.cpanel-background .nomi-path { font: 500 13px/18px var(--nomi-font-mono); color: var(--nomi-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  body.cpanel-background .nomi-path b { color: var(--nomi-ink); font-weight: 600; }
+  body.cpanel-background .nomi-path a.nomi-path-brand { color: var(--nomi-ink) !important; font-weight: 600; text-decoration: none !important; cursor: pointer; }
+  body.cpanel-background .nomi-path a.nomi-path-brand:hover { text-decoration: underline !important; }
+  body.cpanel-background .nomi-top__space { flex: 1; }
+  body.cpanel-background .nomi-ms { font-family: "Material Icons Outlined"; font-size: 18px; line-height: 1; font-weight: 400; font-style: normal; font-feature-settings: "liga"; }
+
+  /* Shared pill buttons */
+  body.cpanel-background .nomi-pill { display: inline-flex !important; align-items: center; gap: 8px; height: 40px; padding: 0 18px !important; border-radius: 999px !important; border: 1px solid var(--nomi-ink); background: transparent; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-decoration: none !important; white-space: nowrap; cursor: pointer; box-sizing: border-box; flex: none; }
+  body.cpanel-background .nomi-pill:hover { background: var(--nomi-ink); color: var(--nomi-cream) !important; }
+  body.cpanel-background .nomi-pill.is-soft { border-color: var(--nomi-line); background: var(--nomi-paper); }
+  body.cpanel-background .nomi-pill.is-soft:hover { border-color: var(--nomi-ink); background: var(--nomi-paper); color: var(--nomi-ink) !important; }
+  body.cpanel-background .nomi-pill.is-primary { background: var(--nomi-signal); }
+  body.cpanel-background .nomi-pill.is-primary:hover { background: var(--nomi-signal-press); color: var(--nomi-ink) !important; }
+}
+
+/* Below desktop nothing from the shell shows */
+@media (max-width: 991px) { .nomi-top, .nomi-rail-foot { display: none !important; } }
