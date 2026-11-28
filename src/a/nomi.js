@@ -372,6 +372,7 @@
       d.type = 'button';
       d.appendChild(icon('language'));
       d.appendChild(document.createTextNode('Domain settings'));
+      d.title = 'Domain settings';
       d.addEventListener('click', function () { var c = document.querySelector('.builder-action-lane a.connect-domain'); if (c) c.click(); });
       lane.appendChild(d);
     }
@@ -381,6 +382,7 @@
       b.type = 'button';
       b.appendChild(icon('visibility'));
       b.appendChild(document.createTextNode('Preview'));
+      b.title = 'Preview';
       b.addEventListener('click', function () { var p = document.getElementById('previewButtonSmall'); if (p) p.click(); });
       lane.appendChild(b);
     }
