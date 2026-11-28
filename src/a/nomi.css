@@ -569,6 +569,12 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button .material-icons,
   body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button svg { font-size: 17px !important; width: 17px !important; height: 17px !important; margin: 0 !important; }
   body.cpanel-background .dashboard-new-content .header-row { gap: 8px !important; }
+  /* Builder device switch: eko draws extra icons with pseudo-elements; show only the real svg */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a { opacity: 1 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::before,
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { display: block !important; opacity: 1 !important; filter: none !important; }
+  body.cpanel-background.nomi-compact .nomi-top { display: none !important; }
   /* Builder top bar is white, like the other pages */
   html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-paper) !important; }
   /* Children of violet buttons stay white */

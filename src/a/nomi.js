@@ -107,10 +107,19 @@
   }
 
   /* Top strip: path, search (jumps to a section), View site */
+  var lastPath = '';
   function topStrip() {
-    if (document.body.classList.contains('nomi-compact')) return;
     var wa = document.querySelector('.main-content-wrapper > .working-area-wrapper');
-    if (!wa || wa.querySelector(':scope > .nomi-top')) return;
+    var existing = wa && wa.querySelector(':scope > .nomi-top');
+    /* eko changes pages without a full reload: rebuild the strip when the address changes */
+    if (existing && (lastPath !== location.pathname || document.body.classList.contains('nomi-compact'))) {
+      existing.remove();
+      wa.classList.remove('nomi-has-top');
+      existing = null;
+    }
+    lastPath = location.pathname;
+    if (document.body.classList.contains('nomi-compact')) return;
+    if (!wa || existing) return;
     var top = el('div', 'nomi-top');
     var path = el('span', 'nomi-top__path');
     path.appendChild(el('b', null, brand()));
