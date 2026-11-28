@@ -239,7 +239,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
    Loaded after the dashboard, contacts and sidebar components. Desktop only. */
 
 /* Page background: warm cream everywhere (replaces greige and Simvoly's cool grey #f5f6fa) */
-html:root:root { --nomi-canvas: #fdf6e4; }
+
 @media (min-width: 992px) {
   body.cpanel-background,
   body.cpanel-background .main-content-wrapper,
@@ -562,6 +562,13 @@ html:root:root { --nomi-canvas: #fdf6e4; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
+  /* Top bars are white */
+  body.cpanel-background .nomi-top { background: var(--nomi-paper) !important; }
+  /* Dashboard filters: compact so the title row fits on one line */
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button { height: 36px !important; padding: 0 10px 0 12px !important; gap: 4px !important; font-size: 13px !important; }
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button .material-icons,
+  body.cpanel-background .dashboard-new-content .header-row .custom-dropdown-button svg { font-size: 17px !important; width: 17px !important; height: 17px !important; margin: 0 !important; }
+  body.cpanel-background .dashboard-new-content .header-row { gap: 8px !important; }
   /* Builder top bar is white, like the other pages */
   html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-paper) !important; }
   /* Children of violet buttons stay white */
