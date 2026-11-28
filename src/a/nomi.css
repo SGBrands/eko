@@ -642,7 +642,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
 /* ===== Editor revisions (Steph, Nov 28, 5:52 PM) ===== */
 @media (min-width: 992px) {
   /* Logo: whole logo visible, fitted into the rail */
-  html body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper img.top-bar-logo { width: 40px !important; height: 40px !important; max-width: 40px !important; max-height: 40px !important; object-fit: contain !important; position: static !important; left: auto !important; }
+  html body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper img.top-bar-logo { width: 40px !important; height: 40px !important; max-width: 40px !important; max-height: 40px !important; object-fit: contain !important; position: static !important; left: auto !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box !important; }
   /* Selected and hover states: soft lavender-grey instead of black (palette, device switch, Builder/Code) */
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a::before,
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a::after { display: none !important; content: none !important; }
@@ -660,7 +660,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   /* AI assistant: a clear sparkle icon instead of the black blob */
   body.cpanel-background.nomi-compact #agenticAiChatSmall svg { display: none !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall { width: 40px !important; height: 40px !important; }
-  body.cpanel-background.nomi-compact #agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-signal) !important; background: none !important; width: auto !important; height: auto !important; }
+  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a#agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-signal) !important; background: none !important; width: auto !important; height: auto !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall::after { display: none !important; content: none !important; }
 }
 
