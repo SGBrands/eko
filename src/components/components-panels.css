@@ -1,0 +1,35 @@
+/* ===== Side panels and buttons (Steph, Nov 28, 6:06 PM) ===== */
+@media (min-width: 992px) {
+  /* My Websites & Funnels (and other side panels outside the editor): narrower, full height, next to the sidebar */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup { left: 248px !important; top: 0 !important; bottom: 0 !important; height: 100vh !important; max-height: none !important; width: 420px !important; max-width: calc(100vw - 268px) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: 12px 0 32px rgba(38, 27, 44, .10) !important; border-radius: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup #inline-popup-content,
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup .inline-popup-content { width: 100% !important; height: 100% !important; }
+  #inline-popup .switch-popup-wrapper h2 { font: 700 20px/28px var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; padding-left: 20px !important; }
+  /* Search and Create a Funnel on one full-width row */
+  #inline-popup :has(> .search-funnel-search-wrapper) { display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px !important; float: none !important; }
+  #inline-popup .search-funnel-search-wrapper { flex: 1 1 auto !important; width: auto !important; min-width: 0; margin: 0 !important; float: none !important; }
+  #inline-popup .search-funnel-search-wrapper .funnel-search-wrapper { width: 100% !important; margin: 0 !important; height: 36px !important; border-radius: 999px !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
+  #inline-popup :has(> .search-funnel-search-wrapper) > a.middle-button { flex: none !important; margin: 0 !important; float: none !important; }
+  /* Funnel rows: one icon per action. eko adds a second, misplaced icon with ::before; the row's own icons stay */
+  #inline-popup .funnel-controls a.preview-icon::before,
+  #inline-popup .funnel-controls a.more-options::before { display: none !important; content: none !important; }
+  #inline-popup .funnel-controls a { display: grid !important; place-items: center; width: 32px !important; height: 32px !important; border-radius: 10px !important; color: var(--nomi-ink-muted) !important; }
+  #inline-popup .funnel-controls a:hover { background: var(--nomi-line-soft) !important; color: var(--nomi-ink) !important; }
+  /* Restore deleted funnel: readable secondary button */
+  #inline-popup a.blue-text { display: inline-flex !important; align-items: center; gap: 6px; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; background: transparent !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; font: 600 13px/1 var(--nomi-font-sans) !important; text-decoration: none !important; }
+  #inline-popup a.blue-text * { color: var(--nomi-ink-muted) !important; fill: var(--nomi-ink-muted) !important; }
+  #inline-popup a.blue-text:hover { border-color: var(--nomi-ink) !important; }
+
+  /* One button system everywhere: pills, 36px, Archivo 600 14px. Violet = main action, outline = everything else */
+  body.cpanel-background a.middle-button,
+  body.cpanel-background button.middle-button { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; height: 36px !important; min-height: 0 !important; line-height: 1 !important; padding: 0 18px !important; border-radius: 999px !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; box-sizing: border-box; }
+  body.cpanel-background a.middle-button.blue,
+  body.cpanel-background button.middle-button.blue,
+  body.cpanel-background a.small-button.blue:not(.with-icon) { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+  body.cpanel-background a.middle-button.blue *,
+  body.cpanel-background button.middle-button.blue * { color: var(--nomi-on-signal) !important; }
+  body.cpanel-background a.middle-button.blue:hover,
+  body.cpanel-background button.middle-button.blue:hover { background: var(--nomi-signal-press) !important; border-color: var(--nomi-signal-press) !important; }
+  body.cpanel-background a.middle-button.blue::before { display: none !important; }
+  body.cpanel-background a.small-button { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; font: 600 13px/1 var(--nomi-font-sans) !important; text-transform: none !important; box-shadow: none !important; }
+}

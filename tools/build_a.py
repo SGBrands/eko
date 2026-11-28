@@ -1,7 +1,7 @@
 import re
 import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'components'))
-parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css']
+parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css','components-panels.css']
 src = open('../a/tokens.css').read() + '\n'
 def scope_shell(text):
     # The plum sidebar and top strip are for every page except the editor (body.nomi-compact),
