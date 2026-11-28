@@ -12,7 +12,9 @@
   }
   function welcome() {
     var anchor = document.querySelector('.dashboard-new-content .header-row');
-    if (!anchor || document.querySelector('.nomi-welcome')) return;
+    if (!anchor) return;
+    var existing = document.querySelector('.nomi-welcome');
+    if (existing && existing.getAttribute('data-filled')) return;
     var h = new Date().getHours();
     var hello = h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
     var tabs = document.querySelectorAll('.anl-tabs .anl-tab');
@@ -26,6 +28,8 @@
         if (m) trend = (d.classList.contains('anl-down') ? 'down ' : 'up ') + m[1] + '%';
       }
     });
+    var line = visits ? visits + ' visits in the last 7 days' + (trend ? ', ' + trend + '.' : '.') : 'Here is how your business is doing this week.';
+    if (existing) { existing.querySelector('p').textContent = line; if (visits) existing.setAttribute('data-filled', '1'); return; }
     var day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     var band = document.createElement('section');
     band.className = 'nomi-welcome';
@@ -35,7 +39,8 @@
       '<div class="nomi-welcome__actions"><a class="is-primary" href="/me/website">Open the builder</a><a href="/me/crm">See contacts</a></div>';
     band.querySelector('.nomi-welcome__path span:last-child').textContent = day;
     band.querySelector('h2').textContent = hello;
-    band.querySelector('p').textContent = visits ? visits + ' visits in the last 7 days' + (trend ? ', ' + trend + '.' : '.') : 'Here is how your business is doing this week.';
+    band.querySelector('p').textContent = line;
+    if (visits) band.setAttribute('data-filled', '1');
     anchor.parentNode.insertBefore(band, anchor);
   }
   function compact() {
