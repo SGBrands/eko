@@ -242,7 +242,7 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background #action-bar #lmsBtn > span::before { content: "Community" !important; }
   body.cpanel-background #action-bar #dashBtn { font-size: 0 !important; }
   body.cpanel-background #action-bar #dashBtn > * { display: none !important; }
-  body.cpanel-background #action-bar #dashBtn::after { content: "Home" !important; display: block !important; font-size: 15px !important; width: auto !important; flex: 1 1 auto !important; position: static !important; color: inherit !important; }
+  body.cpanel-background #action-bar #dashBtn::after { content: "Home" !important; display: block !important; font-size: 15px !important; line-height: 1 !important; width: auto !important; height: auto !important; flex: 1 1 auto !important; position: static !important; color: inherit !important; background: none !important; border: 0 !important; margin: 0 !important; transform: none !important; white-space: nowrap !important; }
   body.cpanel-background #action-bar .main-platform-nav > a.top-bar-nav-item:not(#dashBtn) > span { font-size: 0 !important; }
   body.cpanel-background #action-bar .main-platform-nav > a.top-bar-nav-item:not(#dashBtn) > span::before { font-size: 15px !important; display: inline !important; }
   body.cpanel-background #action-bar #dashBtn.active::after { font-weight: 600; }

@@ -245,6 +245,7 @@
       var h1 = row.querySelector('h1');
       seg.classList.add('nomi-seg');
       seg.classList.remove('col20', 'f-left');
+      seg.style.setProperty('width', 'max-content', 'important');
       row.insertBefore(seg, h1 ? h1.nextSibling : row.firstChild);
     }
     var anl = document.querySelector('.anl');
