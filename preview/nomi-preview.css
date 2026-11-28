@@ -185,4 +185,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact .builder-navigation { left: 72px !important; }
   body.cpanel-background.nomi-compact .clipboard-wrapper { left: 82px !important; }
   body.cpanel-background.nomi-compact .fixed-header-wrapper { left: 112px !important; }
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item::after,
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item *::after,
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item *::before { display: none !important; content: none !important; }
 }
