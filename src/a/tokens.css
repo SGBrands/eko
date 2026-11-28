@@ -1,0 +1,36 @@
+/* ===== NOMI palette A: plum and violet (Make + VOUS + INDIE) ===== */
+html:root:root {
+  --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
+  --nomi-ink-muted: #69586c;    /* secondary text */
+  --nomi-ink-faint: #9a8c9c;
+  --nomi-canvas: #f4efe6;       /* warm sand page background */
+  --nomi-paper: #ffffff;        /* cards, panels, top bar */
+  --nomi-cream: #f4efe6;        /* text on the plum sidebar */
+  --nomi-line: #e2d9ea;
+  --nomi-line-soft: #f1ebf5;
+  --nomi-chip: #ede5f3;
+  --nomi-signal: #8f4bd2;       /* violet: the one primary action */
+  --nomi-signal-press: #7a3bbb;
+  --nomi-on-signal: #ffffff;
+  --nomi-highlight: #e9dcfb;    /* lavender: where you are */
+  --nomi-on-ink-muted: #c9bdd2;
+  --nomi-ink-hover: #33263d;
+  --nomi-ink-border: #4a3a54;
+  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b5a61;
+  --nomi-coral: #eb6672;  --nomi-coral-soft: #fde3e5;  --nomi-coral-ink: #8c2530;
+  --nomi-periwinkle: #7c88f5; --nomi-periwinkle-soft: #e3e6fd; --nomi-periwinkle-ink: #2e3a99;
+  --nomi-violet: #a577d8;
+  --nomi-success: #1f7a4c;
+  --nomi-danger: #9e2b2f;       /* VOUS oxblood */
+  --nomi-select: #7c88f5;
+  --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --nomi-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+  --nomi-radius-md: 12px;
+  --nomi-radius-lg: 20px;
+  --nomi-radius-pill: 999px;
+  /* eko's own variables follow the palette */
+  --globalButton: var(--nomi-signal);
+  --globalBlue: var(--nomi-signal);
+  --widgetshadow: 0 0 0 2px #7c88f5;
+  --widgetcolor: #7c88f5;
+}
