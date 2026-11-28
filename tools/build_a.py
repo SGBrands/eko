@@ -3,8 +3,23 @@ import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'components'))
 parts = ['components-dashboard.css','components-contacts.css','components-sidebar.css','components-mockup.css','components-builder.css']
 src = open('../a/tokens.css').read() + '\n'
+def scope_shell(text):
+    # The plum sidebar and top strip are for every page except the editor (body.nomi-compact),
+    # where eko's own top menu, action lane and left tool strip stay in place.
+    out = []
+    for line in text.split('\n'):
+        if re.search(r'(?<!:not\()\.nomi-compact', line):
+            continue
+        line = line.replace('body.cpanel-background #action-bar', 'body.cpanel-background:not(.nomi-compact) #action-bar')
+        line = line.replace('body.cpanel-background .main-content-wrapper', 'body.cpanel-background:not(.nomi-compact) .main-content-wrapper')
+        out.append(line)
+    return '\n'.join(out)
+
 for p in parts:
-    src += f'\n/* ---------- {p} ---------- */\n' + open(p).read()
+    text = open(p).read()
+    if p in ('components-sidebar.css', 'components-mockup.css'):
+        text = scope_shell(text)
+    src += f'\n/* ---------- {p} ---------- */\n' + text
 hexmap = {'#1f1d1b':'var(--nomi-ink-hover)','#3a3734':'var(--nomi-ink-border)','#2a2826':'var(--nomi-ink-border)','#efece7':'var(--nomi-line-soft)','#ebe6dc':'var(--nomi-chip)'}
 src = src.replace('html:root:root { --nomi-canvas: #fdf6e4; }', '')
 for k,v in hexmap.items():
@@ -54,7 +69,6 @@ src += '''
   body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none,
   body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none *,
   body.cpanel-background .top-background-wrapper .text-wrapper > a.middle-button.blue.flex-none::before { color: var(--nomi-on-signal) !important; }
-  body.cpanel-background.nomi-compact #action-bar a.publish-btn { border-color: var(--nomi-signal) !important; }
   /* Tag chips in three spectrum tints */
   body.cpanel-background .crm-table-outer .nomi-tag.is-c { background: var(--nomi-cyan-soft); color: var(--nomi-cyan-ink); }
   body.cpanel-background .crm-table-outer .nomi-tag.is-r { background: var(--nomi-coral-soft); color: var(--nomi-coral-ink); }

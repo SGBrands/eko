@@ -388,6 +388,25 @@
     }
   }
 
+  /* Admins, Billing and Account have no tab bar in eko: add the same tabs the Dashboard shows */
+  function settingsTabs() {
+    var m = location.pathname.match(/^\/me\/(dashboard|settings)(\/access|\/billing)?\/?$/);
+    var inner = document.querySelector('.main-content-wrapper > .working-area-wrapper > .working-area-wrapper-inner');
+    var existing = document.querySelector('.nomi-tabs');
+    if (!m || m[1] === 'dashboard' || !inner) { if (existing) existing.remove(); return; }
+    if (existing && existing.parentNode === inner) return;
+    if (existing) existing.remove();
+    var tabs = [['Overview', '/me/dashboard'], ['Admins', '/me/settings/access'], ['Billing', '/me/settings/billing'], ['Account', '/me/settings']];
+    var nav = el('nav', 'nomi-tabs');
+    nav.setAttribute('aria-label', 'Dashboard sections');
+    tabs.forEach(function (t) {
+      var a = el('a', location.pathname.replace(/\/$/, '') === t[1] ? 'is-on' : '', t[0]);
+      a.href = t[1];
+      nav.appendChild(a);
+    });
+    inner.insertBefore(nav, inner.firstChild);
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -405,6 +424,7 @@
     topStrip();
     dashboard();
     contacts();
+    settingsTabs();
     builderLane();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
