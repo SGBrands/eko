@@ -19,10 +19,11 @@
     var visits = '', trend = '';
     tabs.forEach(function (t) {
       if (/traffic|visits/i.test(t.textContent)) {
-        var sizers = t.querySelectorAll('.anl-tab-v .anlt-sizer');
-        visits = Array.prototype.map.call(sizers, function (x) { return x.textContent.trim(); }).join('');
-        var m = t.textContent.match(/(\d+)\s*%/);
-        if (m) trend = (/\u2198|down|-/i.test(t.textContent) ? 'down ' : 'up ') + m[1] + '%';
+        var n = t.querySelector('.anlt[aria-label]');
+        visits = n ? n.getAttribute('aria-label') : '';
+        var d = t.querySelector('.anl-delta');
+        var m = d && d.textContent.match(/(\d+)\s*%/);
+        if (m) trend = (d.classList.contains('anl-down') ? 'down ' : 'up ') + m[1] + '%';
       }
     });
     var day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
