@@ -10,7 +10,6 @@
     g.textContent = label;
     el.parentNode.insertBefore(g, el);
   }
-  function text(sel) { var e = document.querySelector(sel); return e ? e.textContent.trim() : ''; }
   function welcome() {
     var anchor = document.querySelector('.dashboard-new-content .header-row');
     if (!anchor || document.querySelector('.nomi-welcome')) return;
@@ -20,14 +19,13 @@
     var visits = '', trend = '';
     tabs.forEach(function (t) {
       if (/traffic|visits/i.test(t.textContent)) {
-        var v = t.querySelector('.anl-tab-v');
-        visits = v ? v.textContent.replace(/\D/g, '').slice(-6) : '';
+        var sizers = t.querySelectorAll('.anl-tab-v .anlt-sizer');
+        visits = Array.prototype.map.call(sizers, function (x) { return x.textContent.trim(); }).join('');
         var m = t.textContent.match(/(\d+)\s*%/);
-        if (m) trend = m[1] + '%';
+        if (m) trend = (/\u2198|down|-/i.test(t.textContent) ? 'down ' : 'up ') + m[1] + '%';
       }
     });
     var day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-    var site = document.querySelector('#action-bar a[href*="http"] , .top-bar-nav-item.view-site');
     var band = document.createElement('section');
     band.className = 'nomi-welcome';
     band.innerHTML =
@@ -36,7 +34,7 @@
       '<div class="nomi-welcome__actions"><a class="is-primary" href="/me/website">Open the builder</a><a href="/me/crm">See contacts</a></div>';
     band.querySelector('.nomi-welcome__path span:last-child').textContent = day;
     band.querySelector('h2').textContent = hello;
-    band.querySelector('p').textContent = visits ? visits + ' visits in the last 7 days' + (trend ? ', ' + trend + ' change.' : '.') : 'Here is how your business is doing this week.';
+    band.querySelector('p').textContent = visits ? visits + ' visits in the last 7 days' + (trend ? ', ' + trend + '.' : '.') : 'Here is how your business is doing this week.';
     anchor.parentNode.insertBefore(band, anchor);
   }
   function run() {
