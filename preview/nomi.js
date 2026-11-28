@@ -35,7 +35,15 @@
     if (!name) { var logo = document.querySelector('#action-bar .top-bar-logo'); name = (logo && logo.getAttribute('alt')) || ''; }
     return name || (window.userDomain ? String(window.userDomain) : 'My site');
   }
-  function firstName() { return window.userName ? String(window.userName).trim().split(/\s+/)[0] : ''; }
+  function clean(t) { return String(t || '').replace(/[™®]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  /* In white-label accounts userName can be the business name; only greet by name when it is a person's name */
+  function personName() {
+    var n = window.userName ? String(window.userName).trim() : '';
+    if (!n || clean(n) === clean(brand()) || /[™®]|\b(inc|llc|co|studio|brands?|the)\b/i.test(n)) return '';
+    return n;
+  }
+  function firstName() { var n = personName(); return n ? n.split(/\s+/)[0] : ''; }
+  function dropdownText(b) { return b ? b.textContent.replace(/\b[a-z]+(_[a-z]+)+\b/g, '').replace(/\b(expand_more|today)\b/g, '').replace(/\s+/g, ' ').trim() : ''; }
   function siteUrl() { return window.userDomain ? 'https://' + String(window.userDomain).replace(/^https?:\/\//, '') : location.origin; }
 
   /* Sidebar: group labels */
@@ -83,13 +91,13 @@
       else { var b = document.querySelector('.dash-help-button'); if (b) b.click(); }
     });
     f.appendChild(settings); f.appendChild(help);
-    var full = window.userName ? String(window.userName).trim() : '';
+    var full = personName() || (window.userName ? String(window.userName).trim() : '');
     if (full) {
       var u = el('div', 'nomi-foot__user');
       var parts = full.split(/\s+/);
       var initials = (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
       u.appendChild(el('span', 'nomi-foot__avatar', initials));
-      var shortName = parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1].charAt(0) + '.' : parts[0];
+      var shortName = personName() && parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1].charAt(0) + '.' : full;
       u.appendChild(el('span', 'nomi-foot__name', shortName));
       f.appendChild(u);
     }
@@ -225,7 +233,7 @@
   }
   function rangeText() {
     var b = document.querySelector('.dashboard-new-content .header-row .custom-dropdown-button');
-    var t = b ? b.textContent.replace(/\s+/g, ' ').replace(/expand_more|calendar_today|date_range|today/g, '').trim() : '';
+    var t = dropdownText(b);
     return t ? 'in the ' + t.toLowerCase() : '';
   }
   function dashboard() {
@@ -239,9 +247,12 @@
     var anl = document.querySelector('.anl');
     if (anl) {
       var b = document.querySelector('.dashboard-new-content .header-row .custom-dropdown-button');
-      var r = b ? b.textContent.replace(/\s+/g, ' ').replace(/expand_more|calendar_today|date_range|today/g, '').trim().toLowerCase() : '';
-      var rv = r ? JSON.stringify(r) : '';
-      if (rv && anl.style.getPropertyValue('--nomi-range') !== rv) anl.style.setProperty('--nomi-range', rv);
+      var r = dropdownText(b).toLowerCase() || 'this week';
+      anl.querySelectorAll('.anl-tab').forEach(function (t) {
+        var k = (t.querySelector('.anl-tab-t') || t).textContent.toLowerCase();
+        var sub = /subscri/.test(k) ? 'active' : /communit/.test(k) ? 'members' : r;
+        if (t.getAttribute('data-nomi-sub') !== sub) t.setAttribute('data-nomi-sub', sub);
+      });
       var on = anl.querySelector('.anl-tab.anl-on .anl-tab-t');
       if (on) {
         var t = on.textContent.trim().toLowerCase();
