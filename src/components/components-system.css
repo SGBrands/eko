@@ -1,6 +1,6 @@
 /* ===== System pass (Steph, Nov 28, 6:52 PM) =====
    One sidebar width, one header height, one button shape. Loaded last so it wins. */
-html:root:root { --nomi-side: 196px; --nomi-head: 48px; --nomi-radius-btn: 10px; --nomi-radius-btn-inner: 8px; }
+html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px; --nomi-radius-btn-inner: 8px; }
 
 @media (min-width: 992px) {
   /* ---------- Sidebar: as narrow as the longest label allows ---------- */
@@ -9,13 +9,13 @@ html:root:root { --nomi-side: 196px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) #action-bar .top-bar-logo-wrapper { height: var(--nomi-head) !important; min-height: var(--nomi-head) !important; margin: 0 0 8px !important; padding: 0 6px !important; display: flex !important; align-items: center !important; box-sizing: border-box !important; }
   html body.cpanel-background:not(.nomi-compact) #action-bar .top-bar-logo { max-height: 26px !important; margin: 0 !important; }
   /* Project switcher card */
-  html body.cpanel-background:not(.nomi-compact) #action-bar .switch-funnel-site { min-height: 44px !important; padding: 7px 30px 7px 7px !important; margin-bottom: 8px !important; border-radius: var(--nomi-radius-btn) !important; }
-  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw { gap: 8px !important; min-width: 0; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .switch-funnel-site { min-height: 44px !important; padding: 7px !important; margin-bottom: 8px !important; border-radius: var(--nomi-radius-btn) !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw { gap: 6px !important; min-width: 0; width: 100% !important; align-items: center; }
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__tile { width: 28px !important; height: 28px !important; border-radius: 8px !important; font-size: 13px !important; flex: none; }
-  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__text { min-width: 0; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__text { min-width: 0; flex: 1 1 auto; overflow: hidden; }
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__name { font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__sub { font-size: 11px !important; white-space: nowrap; }
-  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__icon { right: 6px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__sub { font: 400 11px/14px var(--nomi-font-sans) !important; white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-sw__icon { flex: none; font-size: 18px !important; }
   /* Rows: 36px, 14px labels */
   html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site),
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot a.nomi-foot__item,
@@ -23,6 +23,9 @@ html:root:root { --nomi-side: 196px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site) > span::before,
   html body.cpanel-background:not(.nomi-compact) #action-bar a.top-bar-nav-item:not(.switch-funnel-site)::after,
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > #tools > span { font-size: 14px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .main-platform-nav > a.top-bar-nav-item:not(#dashBtn) > span::before,
+  html body.cpanel-background:not(.nomi-compact) #action-bar #dashBtn::after,
+  html body.cpanel-background:not(.nomi-compact) #action-bar #tcwTribeMenu > span { font-size: 14px !important; white-space: nowrap !important; }
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-nav-group { padding: 14px 10px 6px !important; }
   html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { left: calc(var(--nomi-side) + 8px) !important; }
 
@@ -45,6 +48,19 @@ html:root:root { --nomi-side: 196px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .working-area-wrapper.nomi-has-top > :not(.nomi-top):not(.working-area-wrapper-inner) { max-height: calc(100vh - var(--nomi-head)) !important; }
   /* Side panel title row (My Websites & Funnels and other panels) */
   html body.cpanel-background:not(.nomi-compact) #inline-popup .switch-popup-wrapper h2 { height: var(--nomi-head) !important; line-height: var(--nomi-head) !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 18px !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
+
+  /* ---------- Editor panels ---------- */
+  /* eko reserves 90px under each panel list for a bar that is not there: let the list run to the bottom */
+  html body.cpanel-background.nomi-compact #inline-popup .cpanel-popup-slider { padding-bottom: 0 !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .cpanel-popup-slider > .cpanel-popup-slide { height: auto !important; align-self: stretch !important; max-height: none !important; }
+  /* Pages & Popups: title and Add New share one header row */
+  html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header { display: flex !important; align-items: center !important; justify-content: space-between !important; height: 56px !important; padding: 0 16px 0 20px !important; margin: 0 !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header > h2 { width: auto !important; float: none !important; margin: 0 !important; padding: 0 !important; text-align: left !important; font: 700 18px/1 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header > .button-wrapper { width: auto !important; float: none !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.big-button { height: 32px !important; padding: 0 12px !important; margin: 0 !important; display: inline-flex !important; align-items: center; font: 600 13px/1 var(--nomi-font-sans) !important; }
+  /* Copy bubble: same card shape as the tool palette above it */
+  html body.cpanel-background.nomi-compact .clipboard-wrapper.closed { width: 52px !important; height: 52px !important; border-radius: 14px !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .06) !important; display: grid !important; place-items: center; }
+  html body.cpanel-background.nomi-compact .clipboard-wrapper.closed .clip-icon { width: 40px !important; height: 40px !important; display: grid !important; place-items: center; margin: 0 !important; }
 
   /* ---------- Buttons: one shape everywhere ---------- */
   body.cpanel-background a.middle-button, body.cpanel-background button.middle-button,
