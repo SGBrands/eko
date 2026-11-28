@@ -173,4 +173,16 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .nomi-welcome__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   body.cpanel-background .nomi-welcome a { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--nomi-ink); color: var(--nomi-ink) !important; font-weight: 600; text-decoration: none !important; background: transparent; }
   body.cpanel-background .nomi-welcome a.is-primary { background: var(--nomi-signal); }
+
+  /* Builder: the sidebar collapses to an icon strip (body.nomi-compact is set by nomi.js on /me/website) */
+  body.cpanel-background.nomi-compact #action-bar { width: 72px !important; min-width: 72px !important; padding: 16px 10px !important; }
+  body.cpanel-background.nomi-compact #action-bar .nomi-nav-group,
+  body.cpanel-background.nomi-compact #action-bar .switch-funnel-site { display: none !important; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper { margin: 0 auto 14px !important; }
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item:not(.switch-funnel-site) { width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 auto !important; justify-content: center !important; font-size: 0 !important; gap: 0 !important; }
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item:not(.switch-funnel-site) * { font-size: 0 !important; }
+  body.cpanel-background.nomi-compact #action-bar > :last-child { flex-direction: column !important; padding: 12px 0 0 !important; }
+  body.cpanel-background.nomi-compact .builder-navigation { left: 72px !important; }
+  body.cpanel-background.nomi-compact .clipboard-wrapper { left: 82px !important; }
+  body.cpanel-background.nomi-compact .fixed-header-wrapper { left: 112px !important; }
 }

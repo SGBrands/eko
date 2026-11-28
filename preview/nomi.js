@@ -37,7 +37,16 @@
     band.querySelector('p').textContent = visits ? visits + ' visits in the last 7 days' + (trend ? ', ' + trend + '.' : '.') : 'Here is how your business is doing this week.';
     anchor.parentNode.insertBefore(band, anchor);
   }
+  function compact() {
+    var on = /^\/me\/website/.test(location.pathname);
+    document.body.classList.toggle('nomi-compact', on);
+    document.querySelectorAll('#action-bar a.top-bar-nav-item').forEach(function (a) {
+      var t = a.textContent.replace(/\s+/g, ' ').trim();
+      if (t && !a.getAttribute('aria-label')) { a.setAttribute('aria-label', t); a.setAttribute('title', t); }
+    });
+  }
   function run() {
+    compact();
     group('Build', 'webBtn');
     group('Grow', 'engageBtn');
     if (window.matchMedia('(min-width: 992px)').matches) welcome();
