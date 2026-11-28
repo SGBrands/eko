@@ -344,6 +344,9 @@
       url.appendChild(document.createTextNode(siteUrl().replace(/^https?:\/\//, '')));
       mode.parentNode.insertBefore(url, mode.nextSibling);
     }
+    lane.querySelectorAll(':scope > .justify-flex-end > *').forEach(function (x) {
+      if (/ai assistant/i.test(x.textContent) && !x.classList.contains('nomi-hide')) x.classList.add('nomi-hide');
+    });
     var prev = document.getElementById('previewButtonSmall');
     if (prev && !lane.querySelector('.nomi-lane-preview')) {
       var b = el('button', 'nomi-lane-preview');
