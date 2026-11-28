@@ -800,6 +800,16 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   /* Side panel title row (My Websites & Funnels and other panels) */
   html body.cpanel-background:not(.nomi-compact) #inline-popup .switch-popup-wrapper h2 { height: var(--nomi-head) !important; line-height: var(--nomi-head) !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 18px !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
 
+  /* ---------- Store and Community side menus: white, header line at the same 48px ---------- */
+  html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav,
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav { top: 0 !important; height: 100vh !important; padding: 0 16px 16px !important; box-sizing: border-box !important; background: linear-gradient(var(--nomi-line), var(--nomi-line)) 0 calc(var(--nomi-head) - 1px) / 100% 1px no-repeat, var(--nomi-paper) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; }
+  html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav > a.back-to-builder,
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > a.back-to-builder { margin: 6px 0 0 !important; height: 36px !important; width: 100% !important; box-sizing: border-box; }
+  html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav .website-actions,
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav .website-actions { width: 100% !important; padding-top: 20px !important; }
+  html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav .filter-nav,
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav .filter-nav { width: 100% !important; padding: 0 !important; background: transparent !important; box-sizing: border-box; }
+
   /* ---------- Editor panels ---------- */
   /* eko reserves 90px under each panel list for a bar that is not there: let the list run to the bottom */
   html body.cpanel-background.nomi-compact #inline-popup .cpanel-popup-slider { padding-bottom: 0 !important; }
