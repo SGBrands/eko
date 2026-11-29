@@ -452,6 +452,16 @@
     }
   }
 
+  /* eko's own stylesheet colors .border-button (Preview Store) in a way no stylesheet rule can override, so set it inline */
+  function borderButtons() {
+    var list = document.querySelectorAll('a.border-button:not([data-nomi-btn])');
+    for (var i = 0; i < list.length; i++) {
+      list[i].setAttribute('data-nomi-btn', '1');
+      list[i].style.setProperty('border-color', 'var(--nomi-line)', 'important');
+      list[i].style.setProperty('color', 'var(--nomi-ink)', 'important');
+    }
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -466,6 +476,7 @@
     builderLane();
     navState();
     sideMenus();
+    borderButtons();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;

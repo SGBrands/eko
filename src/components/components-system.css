@@ -164,6 +164,23 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background div.middle-button.blue { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
   html body.cpanel-background div.middle-button.blue:hover { background: var(--nomi-signal-press) !important; }
 
+  /* Secondary buttons that still had a dark outline: same light stroke as every other secondary button */
+  html body.cpanel-background .nomi-top a.nomi-pill,
+  html body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview,
+  html body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain,
+  html body.cpanel-background .filter-nav a.small-button.with-icon.blue,
+  html body.cpanel-background .filter-nav.crm-filters a.small-button.with-icon.blue,
+  html body.cpanel-background a.create-booking-btn.middle-button.blue,
+  html body.cpanel-background .top-background-wrapper .text-wrapper a.middle-button.blue:not(.flex-none) { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; height: 36px !important; padding: 0 14px !important; border-radius: var(--nomi-radius-btn) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; }
+  html body.cpanel-background .nomi-top a.nomi-pill { height: 32px !important; }
+  html body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview,
+  html body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain { height: 32px !important; }
+  html body.cpanel-background a.create-booking-btn.middle-button.blue *,
+  html body.cpanel-background .top-background-wrapper .text-wrapper a.middle-button.blue:not(.flex-none) *,
+  html body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(--nomi-ink) !important; }
+  /* Primary buttons never have a dark outline */
+  html body.cpanel-background .top-background-wrapper .text-wrapper a.middle-button.blue.flex-none { border-color: var(--nomi-signal) !important; }
+
   /* ---------- Rule 2: tabs. Every tab row is the same segmented control ---------- */
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) { display: flex !important; justify-content: center; float: none !important; width: 100% !important; height: auto !important; border: 0 !important; background: transparent !important; padding: 0 !important; margin: 20px 0 8px !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul { display: flex !important; width: max-content !important; gap: 2px; padding: 3px !important; margin: 0 !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; float: none !important; }
