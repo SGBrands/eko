@@ -1244,6 +1244,8 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .sections-w
 /* Store menu "Edit Website" uses the secondary button, full width like Preview Store */
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder { align-self: stretch !important; display: flex !important; align-items: center !important; gap: 6px !important; height: 36px !important; padding: 0 14px !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: #fff !important; color: var(--nomi-ink) !important; box-shadow: none !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder p { margin: 0 !important; font: 500 13px/1 Archivo, sans-serif !important; color: inherit !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder.back-to-builder.middle-button { align-self: stretch !important; width: auto !important; margin: 8px 0 0 !important; justify-content: center !important; }
+html body.cpanel-background:not(.nomi-compact) table td > a.disable-coupon.disable-coupon, html body.cpanel-background:not(.nomi-compact) table td > a.enable-coupon.enable-coupon, html body.cpanel-background:not(.nomi-compact) table td > a.edit-coupon.edit-coupon { border-color: var(--nomi-line) !important; color: var(--nomi-ink) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
