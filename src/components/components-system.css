@@ -160,6 +160,10 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .store-navigation .website-actions a.border-button,
   html body.cpanel-background .store-navigation .website-actions a.middle-button { width: 100% !important; margin: 8px 0 0 !important; }
 
+  html body.cpanel-background div.middle-button { display: inline-flex !important; align-items: center !important; justify-content: center; height: 36px !important; min-height: 0 !important; line-height: 1 !important; padding: 0 16px !important; border-radius: var(--nomi-radius-btn) !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; box-shadow: none !important; box-sizing: border-box !important; cursor: pointer; }
+  html body.cpanel-background div.middle-button.blue { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+  html body.cpanel-background div.middle-button.blue:hover { background: var(--nomi-signal-press) !important; }
+
   /* ---------- Rule 2: tabs. Every tab row is the same segmented control ---------- */
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) { display: flex !important; justify-content: center; float: none !important; width: 100% !important; height: auto !important; border: 0 !important; background: transparent !important; padding: 0 !important; margin: 20px 0 8px !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul { display: flex !important; width: max-content !important; gap: 2px; padding: 3px !important; margin: 0 !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; float: none !important; }
@@ -203,6 +207,14 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
 
   /* ---------- Rule 5: panels only as wide as their content ---------- */
   html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) { width: 300px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window,
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav { width: 100% !important; left: 0 !important; margin-left: 0 !important; box-sizing: border-box !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav { padding: 20px 16px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > h3,
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > span,
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > ul { width: 100% !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > h3 { padding-left: 4px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > span { padding-left: 4px !important; font-size: 13px !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window h3.global-title { font: 700 18px/1.2 var(--nomi-font-sans) !important; margin-bottom: 6px !important; }
 
   /* ---------- Rule 6: cards and stat tiles. 16px corners, 20-24px inside, 12-16px between ---------- */
