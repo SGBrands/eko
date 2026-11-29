@@ -461,3 +461,11 @@ html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-
 /* Draft and goal chips use the tag style */
 html body.cpanel-background:not(.nomi-compact) span.draft-status { display: inline-flex !important; align-items: center !important; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; background: #efedf2 !important; color: #6b6577 !important; font: 500 11px/1 "Spline Sans Mono", monospace !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
 html body.cpanel-background:not(.nomi-compact) td.mw-100 { max-width: none !important; white-space: nowrap !important; }
+/* eko renders some tables as display:block, so rows stop short of the card edge */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.crm-table { display: table !important; width: 100% !important; table-layout: auto !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper :is(.table-header-wrapper, .scrollable-table):has(> table.crm-table) { overflow-x: auto !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.crm-table th { overflow: visible !important; text-overflow: clip !important; max-width: none !important; }
+/* Discount actions: one row, sentence case */
+html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon) { display: inline-block !important; height: 32px !important; line-height: 30px !important; text-transform: lowercase !important; vertical-align: middle !important; }
+html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon)::first-letter { text-transform: uppercase !important; }
+html body.cpanel-background:not(.nomi-compact) span.draft-status { width: auto !important; max-width: max-content !important; margin-top: 4px !important; }
