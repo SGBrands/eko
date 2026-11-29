@@ -1315,6 +1315,53 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(>
 /* Billing overview: no outer frame around the plan box */
 html body.cpanel-background:not(.nomi-compact) .dashboard-inner-billing .billing-overview-wrapper:not(#nomi-boost) { border: 0 !important; box-shadow: none !important; }
 
+/* ===== Round 8: shared patterns ===== */
+/* 1. Chips (Paid, Completed, Pending, Draft, percentages): eko gives them a fixed narrow width, so the tint stopped mid-word. Chips always hug their label. */
+html body.cpanel-background:not(.nomi-compact) :is(span.pay-status, span.order-status, a.order-status, span.draft-status, span[class*="status-"]):not(#nomi-boost) { width: auto !important; min-width: max-content !important; max-width: none !important; flex: none !important; white-space: nowrap !important; overflow: visible !important; box-sizing: border-box !important; }
+
+/* 2. Tables in cards: the first and last cells keep 20px from the card edge, so row actions never touch the edge */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table:not(.fc-scrollgrid):not([class*="calendar"]) :is(th, td):first-child:not(#nomi-boost) { padding-left: 20px !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table:not(.fc-scrollgrid):not([class*="calendar"]) :is(th, td):last-child:not(#nomi-boost) { padding-right: 20px !important; }
+/* Row icon actions (delete, settings) are 32px icon buttons next to the text buttons */
+html body.cpanel-background:not(.nomi-compact) td > a.delete-coupon:not(#nomi-boost) { display: inline-grid !important; place-items: center !important; width: 32px !important; height: 32px !important; border-radius: var(--nomi-radius-btn) !important; color: var(--nomi-ink-muted) !important; vertical-align: middle !important; }
+html body.cpanel-background:not(.nomi-compact) td > a.delete-coupon:not(#nomi-boost):hover { background: #f1ecf6 !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) td:has(> a.delete-coupon):not(#nomi-boost) { padding-top: 0 !important; padding-bottom: 0 !important; width: 52px !important; }
+
+/* 3. Wrappers are not cards: no outlines on page wrappers; empty states are white cards */
+html body.cpanel-background:not(.nomi-compact) .padded-crm-wrapper:not(#nomi-boost) { border: 0 !important; box-shadow: none !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .no-data-box:not(#nomi-boost) { background: #fff !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; padding: 40px 24px !important; box-shadow: none !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .no-data-box :is(h3, h4, p):not(#nomi-boost) { font: 500 15px/1.4 var(--nomi-font-sans) !important; color: var(--nomi-ink-muted) !important; text-align: center !important; }
+
+/* 4. Every page ends with 40px of space below its last card */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .account-settings::after { content: "" !important; display: block !important; clear: both !important; height: 40px !important; flex: none !important; width: 100% !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .sections-wrapper::after { content: "" !important; display: block !important; clear: both !important; }
+
+/* 5. Card grids (Store › Layout & Styling): two even columns, 16px apart, each card padded the same, button at the bottom */
+html body.cpanel-background:not(.nomi-compact) .product-options-list.store-layout-styling:not(#nomi-boost),
+html body.cpanel-background:not(.nomi-compact) .product-options-list:has(> .half-section-global):not(#nomi-boost) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; float: none !important; margin: 0 !important; width: 100% !important; }
+html body.cpanel-background:not(.nomi-compact) .product-options-list > .half-section-global:not(#nomi-boost) { float: none !important; width: auto !important; margin: 0 !important; display: flex !important; flex-direction: column !important; padding: 16px 16px 24px !important; background: #fff !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; box-shadow: none !important; overflow: hidden !important; }
+html body.cpanel-background:not(.nomi-compact) .product-options-list > .half-section-global > *:not(#nomi-boost) { float: none !important; }
+html body.cpanel-background:not(.nomi-compact) .product-options-list > .half-section-global > :last-child:not(#nomi-boost) { margin-top: auto !important; padding-top: 16px !important; }
+html body.cpanel-background:not(.nomi-compact) .product-options-list > .half-section-global :is(h2, h3):not(#nomi-boost) { font: 700 18px/1.3 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; margin: 16px 0 6px !important; }
+html body.cpanel-background:not(.nomi-compact) .product-options-list > .half-section-global :is(p, span.explain-text, .grey-text):not(#nomi-boost) { font-size: 14px !important; line-height: 1.5 !important; color: var(--nomi-ink-muted) !important; }
+
+/* 6. Settings forms: one layout everywhere (Store › Settings is the model). A centered 720px column on the page, no extra card, section titles 22px, uppercase labels, paired fields side by side. */
+html body.cpanel-background:not(.nomi-compact) :is(.store-settings-content, .email-inputs-wrapper):not(#nomi-boost) { max-width: 720px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; float: none !important; }
+html body.cpanel-background:not(.nomi-compact) .email-inputs-wrapper h3:not(#nomi-boost) { font: 600 22px/1.25 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; margin: 0 0 6px !important; }
+html body.cpanel-background:not(.nomi-compact) .email-inputs-wrapper :is(h3 + p, h3 + span, .flex-1 > p, .flex-1 > span):not(#nomi-boost) { text-align: left !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--nomi-ink-muted) !important; }
+html body.cpanel-background:not(.nomi-compact) .email-inputs-wrapper .flex-1 *:not(#nomi-boost) { text-align: left !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.email-inputs-wrapper, .store-settings-content, .wrapper-600) h5:not(#nomi-boost),
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 .section .info h3:not(#nomi-boost) { font: 700 12px/1.3 var(--nomi-font-sans) !important; text-transform: uppercase !important; letter-spacing: .5px !important; color: var(--nomi-ink) !important; margin: 0 0 4px !important; }
+/* Account settings: same layout as Store › Settings */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600:not(#nomi-boost) { max-width: 720px !important; margin: 8px auto 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg:not(#nomi-boost) { max-width: none !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 24px !important; row-gap: 8px !important; align-items: start !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > :not(.section):not(#nomi-boost),
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > .section:nth-of-type(3):not(#nomi-boost) { grid-column: 1 / -1 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > :is(h1, h2):not(#nomi-boost) { font: 600 22px/1.25 var(--nomi-font-sans) !important; margin: 0 0 16px !important; float: none !important; width: auto !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > .section:not(#nomi-boost) { float: none !important; width: auto !important; margin: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > a.settings-save-btn:not(#nomi-boost) { justify-self: start !important; float: none !important; margin: 16px 0 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .nomi-pagehead) .wrapper-600 > .section-bg > a.drop-account-btn:not(#nomi-boost) { justify-self: start !important; float: none !important; margin: 16px 0 0 !important; font-size: 13px !important; color: var(--nomi-ink-muted) !important; }
+
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
   /* Top bars are white */
