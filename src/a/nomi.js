@@ -304,6 +304,28 @@
       if (next && next !== t) n.nodeValue = n.nodeValue.replace(t, next);
     }
   }
+  /* Tags: a comma-separated cell becomes tag chips (CRM contacts, Community members, any table with a Tags column) */
+  function tagCell(tags) {
+    if (!tags || tags.classList.contains('nomi-tags') || tags.children.length !== 0) return;
+    var list = tags.textContent.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    tags.classList.add('nomi-tags');
+    if (!list.length) return;
+    tags.textContent = '';
+    var tints = ['is-c', 'is-r', 'is-p'];
+    var tint = function (s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return tints[h % 3]; };
+    list.slice(0, 2).forEach(function (s) { tags.appendChild(el('span', 'nomi-tag ' + tint(s), s)); });
+    if (list.length > 2) { var more = el('span', 'nomi-tag', '+' + (list.length - 2)); more.title = list.slice(2).join(', '); tags.appendChild(more); }
+    tags.title = list.join(', ');
+  }
+  function tagTables() {
+    document.querySelectorAll('.working-area-wrapper table').forEach(function (table) {
+      var idx = -1;
+      table.querySelectorAll('thead th').forEach(function (th, i) { if (th.textContent.trim().toLowerCase() === 'tags') idx = i; });
+      if (idx < 0) return;
+      table.querySelectorAll('tbody tr').forEach(function (tr) { tagCell(tr.children[idx]); });
+    });
+  }
+
   function contacts() {
     if (!/^\/me\/crm\/?$/.test(location.pathname)) return;
     renameIn(document.querySelector('.crm-filters'));
@@ -318,19 +340,7 @@
       var cells = tr.children;
       ['email', 'phone'].forEach(function (k) { var c = cells[cols[k]]; if (c && !c.classList.contains('nomi-mono')) c.classList.add('nomi-mono'); });
       ['created', 'added'].forEach(function (k) { var c = cells[cols[k]]; if (c && !c.classList.contains('nomi-muted')) c.classList.add('nomi-mono', 'nomi-muted'); });
-      var tags = cells[cols.tags];
-      if (tags && !tags.classList.contains('nomi-tags') && tags.children.length === 0) {
-        var list = tags.textContent.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-        tags.classList.add('nomi-tags');
-        if (list.length) {
-          tags.textContent = '';
-          var tints = ['is-c', 'is-r', 'is-p'];
-          var tint = function (s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return tints[h % 3]; };
-          list.slice(0, 2).forEach(function (s) { tags.appendChild(el('span', 'nomi-tag ' + tint(s), s)); });
-          if (list.length > 2) { var more = el('span', 'nomi-tag', '+' + (list.length - 2)); more.title = list.slice(2).join(', '); tags.appendChild(more); }
-          tags.title = list.join(', ');
-        }
-      }
+      tagCell(cells[cols.tags]);
     });
   }
 
@@ -495,6 +505,7 @@
     dashboard();
     contacts();
     settingsTabs();
+    tagTables();
     builderLane();
     navState();
     sideMenus();

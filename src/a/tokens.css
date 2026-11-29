@@ -8,6 +8,8 @@ html:root:root {
   --nomi-cream: #f4efe6;        /* text on the plum sidebar */
   --nomi-line: #e2d9ea;
   --nomi-line-soft: #f1ebf5;
+  --nomi-tint: #faf6f0;          /* warm fill inside white cards (replaces Simvoly's cool greys) */
+  --nomi-row-on: #f4ecfc;     /* selected list item */
   --nomi-chip: #ede5f3;
   --nomi-signal: #8f4bd2;       /* violet: the one primary action */
   --nomi-signal-press: #7a3bbb;
