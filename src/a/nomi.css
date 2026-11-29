@@ -675,7 +675,9 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
 /* ===== Side panels and buttons (Steph, Nov 28, 6:06 PM) ===== */
 @media (min-width: 992px) {
   /* My Websites & Funnels (and other side panels outside the editor): narrower, full height, next to the sidebar */
-  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup { left: var(--nomi-side) !important; top: 0 !important; bottom: 0 !important; height: 100vh !important; max-height: none !important; width: 420px !important; max-width: calc(100vw - 268px) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: 12px 0 32px rgba(38, 27, 44, .10) !important; border-radius: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup { left: var(--nomi-side) !important; top: 0 !important; bottom: 0 !important; height: 100vh !important; max-height: none !important; max-width: calc(100vw - 268px) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: 12px 0 32px rgba(38, 27, 44, .10) !important; border-radius: 0 !important; }
+  /* eko closes a panel by animating its inline width to 0: only set our width while it is open, or the panel can never close */
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:not([style*="width: 0"]) { width: 420px !important; }
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup #inline-popup-content,
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup .inline-popup-content { width: 100% !important; height: 100% !important; }
   #inline-popup .switch-popup-wrapper h2 { font: 700 20px/28px var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; padding-left: 20px !important; }
@@ -707,7 +709,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   #inline-popup a.blue-text:hover { border-color: var(--nomi-ink) !important; }
 
   /* Funnel details (opened from a funnel row): it takes the whole area right of the sidebar, like the editor */
-  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup) { width: calc(100vw - var(--nomi-side)) !important; max-width: calc(100vw - var(--nomi-side)) !important; }
+  html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup):not([style*="width: 0"]) { width: calc(100vw - var(--nomi-side)) !important; max-width: calc(100vw - var(--nomi-side)) !important; }
   /* Funnel details follow the editor layout: sand canvas, a floating white icon palette, and a white panel card */
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup:has(.funnels-popup),
   #inline-popup .funnels-popup,
@@ -958,7 +960,7 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper > a::after { display: none !important; }
 
   /* ---------- Rule 5: panels only as wide as their content ---------- */
-  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) { width: 300px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window):not([style*="width: 0"]) { width: 300px !important; }
   html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) #inline-popup-content { width: 100% !important; left: 0 !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window,
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav { width: 100% !important; left: 0 !important; margin-left: 0 !important; box-sizing: border-box !important; }
