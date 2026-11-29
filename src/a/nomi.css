@@ -1597,6 +1597,19 @@ html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wra
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper > div:has(h1, h2):not(.flex-centered) > .f-right:not(#nomi-boost) { float: none !important; order: 9 !important; margin: 0 !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.with-icon:not(#nomi-boost) { white-space: nowrap !important; width: auto !important; min-width: 0 !important; max-width: none !important; padding-left: 16px !important; padding-right: 16px !important; height: 36px !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.with-icon:not(#nomi-boost)::after { font-size: 16px !important; width: auto !important; height: auto !important; }
+/* Store › Settings: tabs with an options card use the full page width; the form tabs keep their centered 720px column */
+html body.cpanel-background:not(.nomi-compact) .store-content-wrapper:has(.store-settings-wrapper):not(#nomi-boost) { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .store-content-wrapper:has(.store-settings-wrapper) > .sections-wrapper:not(#nomi-boost) { width: 100% !important; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper:not(:has(> .side-analytics-box)):not(#nomi-boost) { float: none !important; width: 100% !important; max-width: 720px !important; margin: 0 auto !important; }
+/* Section header inside a store settings tab: title on the left, its buttons on the right in one row */
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .flex.space-between:not(#nomi-boost) { align-items: center !important; gap: 12px !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .flex.space-between > h4:not(#nomi-boost) { margin: 0 auto 0 0 !important; text-align: left !important; font: 600 22px/1.25 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .flex.space-between > div:not(#nomi-boost) { display: flex !important; flex-direction: row-reverse !important; gap: 8px !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .flex.space-between > div > a:not(#nomi-boost) { float: none !important; margin: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper :is(h2, h4):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .center-vertically > h2:not(#nomi-boost) { font: 600 22px/1.25 var(--nomi-font-sans) !important; margin: 0 auto 0 0 !important; }
+/* Row buttons inside an app/provider row are secondary buttons */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .app-wrapper a:is(.middle-button, .border-button, .small-button):not(#nomi-boost) { height: 36px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center !important; background: #fff !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; text-decoration: none !important; font: 600 14px/1 var(--nomi-font-sans) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
