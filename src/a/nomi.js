@@ -405,12 +405,14 @@
     var m = location.pathname.match(/^\/me\/(dashboard|settings)(\/access|\/billing)?\/?$/);
     var inner = document.querySelector('.main-content-wrapper > .working-area-wrapper > .working-area-wrapper-inner');
     var existing = document.querySelector('.nomi-tabs');
-    if (!m || m[1] === 'dashboard' || !inner) { if (existing) existing.remove(); return; }
+    if (!m || m[1] === 'dashboard' || !inner) { var h0 = document.querySelector('.nomi-pagehead'); if (h0) h0.remove(); else if (existing) existing.remove(); return; }
     /* eko shows its own tab bar here only on a full page load; hide it so there is always exactly one */
     document.querySelectorAll('.working-area-wrapper ul.dashboard-upper-navigation').forEach(function (u) {
       if (u.style.getPropertyValue('display') !== 'none') u.style.setProperty('display', 'none', 'important');
     });
-    if (existing && existing.parentNode === inner) return;
+    if (existing && existing.parentNode && existing.parentNode.parentNode === inner) return;
+    var oldHead = document.querySelector('.nomi-pagehead');
+    if (oldHead) oldHead.remove();
     if (existing) existing.remove();
     var tabs = [['Overview', '/me/dashboard'], ['Admins', '/me/settings/access'], ['Billing', '/me/settings/billing'], ['Account', '/me/settings']];
     var nav = el('nav', 'nomi-tabs');
@@ -420,7 +422,11 @@
       a.href = t[1];
       nav.appendChild(a);
     });
-    inner.insertBefore(nav, inner.firstChild);
+    /* Same header as every other page: the page title, then the section tabs beside it */
+    var head = el('div', 'nomi-pagehead');
+    head.appendChild(el('h1', 'nomi-pagehead__title', 'Settings'));
+    head.appendChild(nav);
+    inner.insertBefore(head, inner.firstChild);
   }
 
   /* Settings pages: eko keeps Home marked as the current page; mark Settings instead */
