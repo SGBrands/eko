@@ -390,12 +390,9 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
 
 /* ===== Round 5b: what the full sweep found ===== */
 @media (min-width: 992px) {
-  /* Page titles: eko hides the real title and draws "Event Types" on every bookings/CRM page. Show the real title everywhere;
-     only the Booking Events list is renamed to "Event Types" */
-  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background-wrapper h1.members-title { font-size: 28px !important; }
-  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background-wrapper h1.members-title::before { content: none !important; display: none !important; }
-  html body.cpanel-background:not(.nomi-compact) .account-settings:has(.booked-events-wrapper) .top-background-wrapper h1.members-title { font-size: 0 !important; }
-  html body.cpanel-background:not(.nomi-compact) .account-settings:has(.booked-events-wrapper) .top-background-wrapper h1.members-title::before { content: "Event Types" !important; display: inline !important; font: 800 28px/32px var(--nomi-font-sans) !important; letter-spacing: -0.02em !important; color: var(--nomi-ink) !important; }
+  /* Page titles: eko hides the real title and draws "Event Types" on every bookings and email page. Show the real title everywhere. */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .account-settings .top-background-wrapper h1.members-title.members-title { font-size: 28px !important; line-height: 32px !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .account-settings .top-background-wrapper h1.members-title.members-title::before { content: none !important; display: none !important; }
   /* Title and count on one line */
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background-wrapper .flex-centered { display: flex !important; flex-direction: row !important; align-items: center !important; flex-wrap: nowrap !important; gap: 12px; }
   /* Header row order on every page: title (and count) on the left, everything else on the right */
@@ -420,6 +417,14 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   /* Content never tucks under the header (eko pulls some blocks up with negative margins) */
   html body.cpanel-background:not(.nomi-compact) .account-settings .content-wrapper > * { margin-top: 0 !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .sched-cal { margin: 0 var(--nomi-page-x) var(--nomi-page-top) !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; overflow: hidden !important; background: var(--nomi-paper) !important; width: auto !important; }
+
+  /* Appointments: operator rows are white cards; their buttons are secondary */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .booked-event-header { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 12px !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .middle-button.bordered-button { display: inline-flex !important; align-items: center; justify-content: center; height: 36px !important; padding: 0 14px !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; }
+
+  /* Empty-state buttons (Create New Service...): primary */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner a.big-button.blue { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; height: 36px !important; padding: 0 16px !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner a.big-button.blue * { color: var(--nomi-on-signal) !important; font-size: 14px !important; }
 
   /* Icon-only buttons in lists: secondary 36px squares */
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner a.circle-button-small { display: inline-grid !important; place-items: center; width: 36px !important; height: 36px !important; padding: 0 !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; }
