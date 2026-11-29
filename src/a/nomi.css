@@ -958,6 +958,7 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
 
   /* ---------- Rule 5: panels only as wide as their content ---------- */
   html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) { width: 300px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) #inline-popup-content { width: 100% !important; left: 0 !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window,
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav { width: 100% !important; left: 0 !important; margin-left: 0 !important; box-sizing: border-box !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav { padding: 20px 16px !important; }
