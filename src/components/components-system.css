@@ -130,3 +130,97 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   body.cpanel-background .funnel-search-wrapper, body.cpanel-background input.search-input,
   body.cpanel-background input[type="search"] { border-radius: var(--nomi-radius-btn) !important; }
 }
+
+/* ===== Round 3 (Steph, Nov 28, 7:35 PM): the same rules on every page ===== */
+@media (min-width: 992px) {
+  /* ---------- Rule 1: buttons. Primary = violet fill, no stroke. Secondary = white, 1px line stroke, ink text.
+     36px tall (32px small), 10px corners, 0 14px padding, Archivo 600 14px. ---------- */
+  html body.cpanel-background .custom-dropdown-button,
+  html body.cpanel-background a.border-button,
+  html body.cpanel-background a.middle-button.gray,
+  html body.cpanel-background #inline-popup a.big-button.blue.rounded,
+  html body.cpanel-background .fh .fh-act,
+  html body.cpanel-background a.back-to-builder { display: inline-flex !important; align-items: center !important; justify-content: center; gap: 6px !important; height: 36px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; box-sizing: border-box !important; text-transform: none !important; }
+  html body.cpanel-background .custom-dropdown-button *,
+  html body.cpanel-background a.border-button *,
+  html body.cpanel-background .fh .fh-act * { color: var(--nomi-ink) !important; }
+  html body.cpanel-background .custom-dropdown-button:hover,
+  html body.cpanel-background a.border-button:hover,
+  html body.cpanel-background a.middle-button.gray:hover,
+  html body.cpanel-background .fh .fh-act:hover,
+  html body.cpanel-background a.back-to-builder:hover { border-color: var(--nomi-ink-muted) !important; background: var(--nomi-paper) !important; }
+  html body.cpanel-background .custom-dropdown-button .material-icons,
+  html body.cpanel-background .custom-dropdown-button .material-icons-outlined,
+  html body.cpanel-background .custom-dropdown-button svg { font-size: 18px !important; width: 18px !important; height: 18px !important; margin: 0 !important; }
+  html body.cpanel-background div.mobile-filter { border-radius: var(--nomi-radius-btn) !important; }
+  /* Store and Community menu buttons fit their text; Edit Website sits centered in the 48px header */
+  html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav > a.back-to-builder,
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > a.back-to-builder { width: auto !important; height: 32px !important; margin: 8px 0 0 !important; padding: 0 12px !important; font-size: 13px !important; }
+  html body.cpanel-background .store-navigation .website-actions a.border-button,
+  html body.cpanel-background .store-navigation .website-actions a.middle-button { width: 100% !important; margin: 8px 0 0 !important; }
+
+  /* ---------- Rule 2: tabs. Every tab row is the same segmented control ---------- */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) { display: flex !important; justify-content: center; float: none !important; width: 100% !important; height: auto !important; border: 0 !important; background: transparent !important; padding: 0 !important; margin: 20px 0 8px !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul { display: flex !important; width: max-content !important; gap: 2px; padding: 3px !important; margin: 0 !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; float: none !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li { display: block !important; float: none !important; margin: 0 !important; border: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li > a { display: flex !important; align-items: center; height: 34px !important; padding: 0 14px !important; border: 0 !important; border-radius: var(--nomi-radius-btn-inner) !important; background: transparent !important; color: var(--nomi-ink-muted) !important; font: 500 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li > a.active,
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li.active > a { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li > a::after,
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li::after { display: none !important; }
+
+  /* ---------- Rule 3: list menus are text only (icons stay on the rails: sidebar, editor tools, funnel tools) ---------- */
+  html body.cpanel-background #inline-popup .global-nav li a::before { display: none !important; content: none !important; }
+  html body.cpanel-background #inline-popup .global-nav li a { padding-left: 12px !important; background-image: none !important; }
+  html body.cpanel-background #inline-popup .global-nav a.popup-tab-trigger > div[class*="-icon"] { display: none !important; }
+  html body.cpanel-background #inline-popup .global-nav a.popup-tab-trigger { gap: 0 !important; }
+  html body.cpanel-background ul.larger-nav-with-icons li a :is(i, svg, .material-icons, .material-icons-outlined, .material-symbols-outlined) { display: none !important; }
+  html body.cpanel-background ul.larger-nav-with-icons li a::before { display: none !important; content: none !important; }
+  /* Same row style for every list menu: 36px rows, 8px corners, lavender for the current item */
+  html body.cpanel-background #inline-popup .global-nav li a,
+  html body.cpanel-background ul.larger-nav li a { display: flex !important; align-items: center !important; width: 100% !important; height: 36px !important; min-height: 0 !important; padding: 0 12px !important; margin: 0 !important; border-radius: var(--nomi-radius-btn-inner) !important; box-sizing: border-box !important; font: 500 14px/1 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
+  html body.cpanel-background #inline-popup .global-nav li { height: auto !important; margin: 0 0 2px !important; padding: 0 !important; }
+  html body.cpanel-background #inline-popup .global-nav li a:hover,
+  html body.cpanel-background ul.larger-nav li a:hover { background: var(--nomi-line-soft) !important; }
+  html body.cpanel-background #inline-popup .global-nav li.active a,
+  html body.cpanel-background ul.larger-nav li.active a { background: var(--nomi-highlight) !important; font-weight: 600 !important; }
+  html body.cpanel-background #inline-popup .global-nav li.active a::before { display: none !important; }
+  html body.cpanel-background .filter-nav, html body.cpanel-background ul.larger-nav { box-sizing: border-box !important; max-width: 100% !important; }
+
+  /* ---------- Rule 4: menus open to the side, white card, sized to their items, no gap to cross ---------- */
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper,
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper .dropdown-wrapper-sub-menu,
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper { min-width: 0 !important; width: max-content !important; max-width: 240px; padding: 4px !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { left: calc(var(--nomi-side) - 10px) !important; }
+  html body.cpanel-background.nomi-compact #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { left: 54px !important; }
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper a { padding: 8px 12px !important; }
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper { position: fixed !important; right: auto !important; bottom: auto !important; margin: 0 !important; z-index: 1003 !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 12px !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .14) !important; box-sizing: border-box; }
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper > a { display: block !important; height: auto !important; width: auto !important; padding: 8px 12px !important; border-radius: 8px !important; background: transparent !important; color: var(--nomi-ink) !important; font: 500 14px/18px var(--nomi-font-sans) !important; white-space: nowrap; }
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper > a:hover { background: var(--nomi-line-soft) !important; }
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper > a::before,
+  html body.cpanel-background #action-bar .main-platform-nav > a > .dropdown-wrapper > a::after { display: none !important; }
+
+  /* ---------- Rule 5: panels only as wide as their content ---------- */
+  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window) { width: 300px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window h3.global-title { font: 700 18px/1.2 var(--nomi-font-sans) !important; margin-bottom: 6px !important; }
+
+  /* ---------- Rule 6: cards and stat tiles. 16px corners, 20-24px inside, 12-16px between ---------- */
+  html body.cpanel-background .anl .anl-tabs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 12px !important; }
+  html body.cpanel-background .anl .anl-tab { min-width: 0 !important; overflow: hidden; border-radius: 16px !important; }
+  html body.cpanel-background .anl .anl-tab-l { flex-wrap: wrap !important; row-gap: 6px !important; white-space: normal !important; }
+  html body.cpanel-background .anl .anl-hero > aside.anl-side,
+  html body.cpanel-background .anl .anl-hero > div.anlc { border-radius: 16px !important; }
+  html body.cpanel-background .anl .anl-side > div { margin-top: 0 !important; }
+  /* Chart that fills its card alone: the border moves to the outer box so the axis labels sit inside the card */
+  html body.cpanel-background .anl .anl-hero.anl-solo { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; padding: 0 28px 8px 12px !important; box-sizing: border-box; }
+  html body.cpanel-background .anl .anl-hero.anl-solo > div.anlc { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  /* Funnel summary card: padding inside, one aligned row for the date and the actions */
+  html body.cpanel-background .funnels-popup .goal-stats-wrapper { padding: 20px 24px !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; background: var(--nomi-paper) !important; box-sizing: border-box; }
+  html body.cpanel-background .funnels-popup .fh-head { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; row-gap: 10px; }
+  html body.cpanel-background .funnels-popup .fh-head > .anlf-pslot { grid-column: 1; grid-row: 1; }
+  html body.cpanel-background .funnels-popup .fh-head > .fh-acts { grid-column: 3; grid-row: 1; margin: 0 !important; }
+  html body.cpanel-background .funnels-popup .fh-head > .fh-scope { grid-column: 1 / -1; grid-row: 2; margin: 0 !important; font-size: 13px !important; color: var(--nomi-ink-muted) !important; }
+  html body.cpanel-background .funnels-popup .fh-head > .anlf-pslot:empty + .fh-scope { grid-row: 1; grid-column: 1 / 3; }
+  html body.cpanel-background .funnels-popup .fh-rail { margin-top: 16px !important; padding-top: 16px !important; border-top: 1px solid var(--nomi-line-soft) !important; }
+  html body.cpanel-background .funnels-popup .funnel-stats { padding-bottom: 16px !important; }
+}

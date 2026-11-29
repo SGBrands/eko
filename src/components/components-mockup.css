@@ -37,7 +37,7 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   /* Mockup labels (pure CSS, replaces the label the old stylesheet draws) */
   body.cpanel-background #action-bar #webBtn > span::before { content: "Editor" !important; }
   body.cpanel-background #action-bar #storeBtn > span::before { content: "Store" !important; }
-  body.cpanel-background #action-bar #engageBtn > span::before { content: "Contacts" !important; }
+  body.cpanel-background #action-bar #engageBtn > span::before { content: "CRM & Contacts" !important; }
   body.cpanel-background #action-bar #bookingBtn > span::before { content: "Appointments" !important; }
   body.cpanel-background #action-bar #marketingBtn > span::before { content: "Email & automations" !important; }
   body.cpanel-background #action-bar #lmsBtn > span::before { content: "Community" !important; }

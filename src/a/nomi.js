@@ -2,12 +2,12 @@
 (function () {
   var DESKTOP = '(min-width: 992px)';
   var SECTIONS = [
-    { name: 'Home', href: '/me/dashboard', icon: 'space_dashboard', match: /^\/me\/dashboard/ },
+    { name: 'Home', href: '/me/dashboard', icon: 'home', match: /^\/me\/dashboard/ },
     { name: 'Editor', href: '/me/website', icon: 'web', match: /^\/me\/website/ },
     { name: 'Store', href: '/me/store/', icon: 'storefront', match: /^\/me\/store/ },
     { name: 'Appointments', href: '/me/crm/bookings', icon: 'event_available', match: /^\/me\/crm\/bookings/ },
     { name: 'Email & automations', href: '/me/crm/marketing', icon: 'mail', match: /^\/me\/crm\/marketing/ },
-    { name: 'Contacts', href: '/me/crm', icon: 'group', match: /^\/me\/crm/ },
+    { name: 'CRM & Contacts', href: '/me/crm', icon: 'group', match: /^\/me\/crm/ },
     { name: 'Community', href: '/me/community', icon: 'forum', match: /^\/me\/community/ },
     { name: 'Admins', href: '/me/settings/access', icon: 'admin_panel_settings', match: /^\/me\/settings\/access/ },
     { name: 'Billing', href: '/me/settings/billing', icon: 'credit_card', match: /^\/me\/settings\/billing/ },
@@ -432,6 +432,26 @@
     if (s) s.classList.toggle('is-on', onSettings);
   }
 
+  /* Sidebar hover sub-menus (CRM & Contacts > Messages, Settings): open to the right of the item, like Tools.
+     The sidebar scrolls, so the menu is placed with fixed coordinates when the item is hovered. */
+  function sideMenus() {
+    var items = document.querySelectorAll('#action-bar .main-platform-nav > a');
+    for (var i = 0; i < items.length; i++) {
+      var a = items[i];
+      var dd = a.querySelector(':scope > .dropdown-wrapper');
+      if (!dd || a.getAttribute('data-nomi-sub-menu')) continue;
+      a.setAttribute('data-nomi-sub-menu', '1');
+      a.classList.add('nomi-has-sub');
+      a.addEventListener('mouseenter', (function (item, menu) {
+        return function () {
+          var r = item.getBoundingClientRect();
+          menu.style.setProperty('top', Math.max(8, r.top - 6) + 'px', 'important');
+          menu.style.setProperty('left', (r.right - 2) + 'px', 'important');
+        };
+      })(a, dd));
+    }
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -445,6 +465,7 @@
     settingsTabs();
     builderLane();
     navState();
+    sideMenus();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;
