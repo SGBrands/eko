@@ -76,6 +76,10 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a.active { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
   /* Community menu has no Edit Website button: start its content under the header line */
   html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > .filter-nav:first-child { margin-top: calc(var(--nomi-head) + 20px) !important; }
+  /* Websites tab: search fills the row next to Create New Website, like the Funnels tab */
+  html body.cpanel-background #inline-popup div:has(> .search-funnel-search-wrapper):has(> a.middle-button) { gap: 8px !important; padding: 0 16px !important; box-sizing: border-box !important; }
+  html body.cpanel-background #inline-popup div:has(> a.middle-button) > .search-funnel-search-wrapper { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; float: none !important; }
+  html body.cpanel-background #inline-popup div:has(> .search-funnel-search-wrapper) > a.middle-button { flex: none !important; margin: 0 !important; }
   /* Status chips (Live, Draft) follow the same shape, smaller */
   html body.cpanel-background .anlf-chip { border-radius: 6px !important; }
   /* Admins: Add An Admin uses the standard button */
