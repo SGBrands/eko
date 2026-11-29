@@ -472,3 +472,7 @@ html body.cpanel-background:not(.nomi-compact) span.draft-status { width: auto !
 /* Same title line on every page: header rows pack to the top, and the title row is always 36px (button height) */
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper { align-content: flex-start !important; align-items: flex-start !important; }
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper { min-height: 36px !important; align-items: center !important; margin-top: 0 !important; padding-top: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon) { float: none !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table { display: table !important; width: 100% !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table > thead { display: table-header-group !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .domain-table th { width: auto !important; }
