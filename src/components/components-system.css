@@ -74,6 +74,10 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li { float: none !important; margin: 0 !important; border: 0 !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a { display: flex !important; align-items: center; height: 34px !important; padding: 0 14px !important; border-radius: var(--nomi-radius-btn-inner) !important; background: transparent !important; color: var(--nomi-ink-muted) !important; font: 500 14px/1 var(--nomi-font-sans) !important; border: 0 !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a.active { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+  /* Community menu has no Edit Website button: start its content under the header line */
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > .filter-nav:first-child { margin-top: calc(var(--nomi-head) + 20px) !important; }
+  /* Status chips (Live, Draft) follow the same shape, smaller */
+  html body.cpanel-background .anlf-chip { border-radius: 6px !important; }
   /* Admins: Add An Admin uses the standard button */
   html body.cpanel-background a.blue.admin-button { display: inline-flex !important; align-items: center; justify-content: center; height: 36px !important; padding: 0 18px !important; border-radius: var(--nomi-radius-btn) !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; }
 
