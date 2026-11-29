@@ -1042,18 +1042,22 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .dashboard-content-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) !important; }
   html body.cpanel-background .dashboard-content-wrapper > .f-left.col20 { padding: 0 !important; }
   html body.cpanel-background .dashboard-new-content { margin-top: 0 !important; }
-  html body.cpanel-background .account-settings .top-background-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) 20px !important; min-height: 0 !important; height: auto !important; margin-top: 0 !important; background: transparent !important; box-sizing: border-box !important; }
+  html body.cpanel-background .account-settings .top-background-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) 20px !important; min-height: 0 !important; height: auto !important; margin-top: 0 !important; float: none !important; width: auto !important; background: transparent !important; box-sizing: border-box !important; }
   html body.cpanel-background .account-settings .top-background-wrapper .top-background { margin: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
   html body.cpanel-background .account-settings .top-background .text-wrapper { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 12px !important; width: 100% !important; float: none !important; }
   html body.cpanel-background .account-settings { border-radius: 0 !important; }
   html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { overflow-x: clip !important; }
   html body.cpanel-background .account-settings .inner-wrapper { margin-top: 0 !important; }
-  html body.cpanel-background .account-settings .content-wrapper { width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; float: none !important; }
-  html body.cpanel-background .account-settings .sections-wrapper { padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; float: none !important; box-sizing: border-box !important; }
+  html body.cpanel-background .account-settings .content-wrapper { clear: both !important; width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; float: none !important; }
+  html body.cpanel-background .account-settings .sections-wrapper { padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin-top: 0 !important; float: none !important; box-sizing: border-box !important; }
   html body.cpanel-background .account-settings .crm-table-outer { min-width: 0 !important; max-width: 100% !important; }
   html body.cpanel-background .account-settings .crm-table-outer .scrollable-table { max-width: 100% !important; overflow-x: auto !important; }
   html body.cpanel-background .account-settings .round-wrapper { margin-top: 0 !important; border-radius: 16px !important; border: 1px solid var(--nomi-line) !important; }
   html body.cpanel-background .account-settings .crm-table-outer { border-radius: 16px !important; }
+  /* Store: the extra widgets under the dashboard use the full width; their duplicate title row is hidden (the page header has the filters) */
+  html body.cpanel-background .store-dashboard-new-widgets { clear: both; float: none !important; width: auto !important; padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; box-sizing: border-box; }
+  html body.cpanel-background .store-dashboard-new-widgets .dashboard-new-content { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; float: none !important; }
+  html body.cpanel-background .store-dashboard-new-widgets .dashboard-new-content > .header-row { display: none !important; }
   html body.cpanel-background .booked-events-wrapper { padding: 8px 24px 16px !important; }
   /* Page titles: one size everywhere (the Home dashboard's) */
   html body.cpanel-background .dashboard-new-content .header-row h1,
