@@ -1252,6 +1252,13 @@ html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navig
 /* eko pulls some cards up under the title with a negative margin (Discounts) */
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .sections-wrapper > :is(.section-bg, .crm-table-outer, .round-wrapper, .light-bg):not(#nomi-boost) { margin-top: 0 !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .section-bg > table.discounts-table { margin-top: 0 !important; }
+/* eko's clearfix pseudo-elements became empty flex rows and added 12px under some titles; the card always starts 22px under the title */
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper::before,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper::after,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .top-background::before,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .top-background::after,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper::before,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper::after { content: none !important; display: none !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
