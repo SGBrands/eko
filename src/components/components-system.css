@@ -175,7 +175,8 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li::after { display: none !important; }
 
   /* ---------- Rule 3: list menus are text only (icons stay on the rails: sidebar, editor tools, funnel tools) ---------- */
-  html body.cpanel-background #inline-popup .global-nav li a::before { display: none !important; content: none !important; }
+  html body.cpanel-background #inline-popup .global-nav li a::before,
+  html body.cpanel-background #inline-popup .global-nav li a::after { display: none !important; content: none !important; }
   html body.cpanel-background #inline-popup .global-nav li a { padding-left: 12px !important; background-image: none !important; }
   html body.cpanel-background #inline-popup .global-nav a.popup-tab-trigger > div[class*="-icon"] { display: none !important; }
   html body.cpanel-background #inline-popup .global-nav a.popup-tab-trigger { gap: 0 !important; }
