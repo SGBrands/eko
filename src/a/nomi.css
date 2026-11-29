@@ -1260,6 +1260,15 @@ html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .top-back
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper::before,
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper::after { content: none !important; display: none !important; }
 
+/* ===== Round 7 ===== */
+/* Editor › Pages & Popups header: title on one line, one "Add new" button */
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header > h2:not(#nomi-boost) { width: auto !important; flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; text-align: left !important; font: 700 18px/1 var(--nomi-font-sans) !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header > .button-wrapper:not(#nomi-boost) { flex: none !important; width: auto !important; }
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.big-button:not(#nomi-boost) { font-size: 0 !important; height: 32px !important; padding: 0 12px !important; gap: 0 !important; background: var(--nomi-violet) !important; color: #fff !important; border: 0 !important; border-radius: var(--nomi-radius-btn) !important; white-space: nowrap !important; }
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.big-button:not(#nomi-boost) > * { display: none !important; }
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.big-button:not(#nomi-boost)::before { content: none !important; display: none !important; }
+html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.big-button:not(#nomi-boost)::after { content: "+ Add new" !important; position: static !important; display: inline !important; font: 600 13px/1 var(--nomi-font-sans) !important; color: #fff !important; }
+
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
   /* Top bars are white */
