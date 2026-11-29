@@ -816,6 +816,18 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav ul.larger-nav > li,
   html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav ul.larger-nav > li { border-radius: var(--nomi-radius-btn) !important; }
 
+  /* ---------- Page fixes found in the button audit ---------- */
+  /* Dark corner at the top-left of Settings pages */
+  html body.cpanel-background .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { border-radius: 0 !important; }
+  html body.cpanel-background .new-dashboard-wrapper { background: transparent !important; }
+  /* Billing sub-tabs (Overview, Billing Details, My Invoices): same segmented control as the page tabs */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full { display: flex !important; width: max-content !important; margin-left: auto !important; margin-right: auto !important; float: none !important; gap: 2px; padding: 3px !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li { float: none !important; margin: 0 !important; border: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a { display: flex !important; align-items: center; height: 34px !important; padding: 0 14px !important; border-radius: var(--nomi-radius-btn-inner) !important; background: transparent !important; color: var(--nomi-ink-muted) !important; font: 500 14px/1 var(--nomi-font-sans) !important; border: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a.active { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+  /* Admins: Add An Admin uses the standard button */
+  html body.cpanel-background a.blue.admin-button { display: inline-flex !important; align-items: center; justify-content: center; height: 36px !important; padding: 0 18px !important; border-radius: var(--nomi-radius-btn) !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; }
+
   /* ---------- Editor panels ---------- */
   /* eko reserves 90px under each panel list for a bar that is not there: let the list run to the bottom */
   html body.cpanel-background.nomi-compact #inline-popup .cpanel-popup-slider { padding-bottom: 0 !important; }
