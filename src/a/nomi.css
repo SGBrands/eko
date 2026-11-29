@@ -1249,6 +1249,9 @@ html body.cpanel-background:not(.nomi-compact) table td > a.disable-coupon.disab
 /* eko's own rules here carry more specificity than ours; :not(#nomi-boost) lifts ours above them */
 html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon):not(#nomi-boost) { border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; background: #fff !important; font-size: 13px !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder:not(#nomi-boost) { align-self: stretch !important; width: auto !important; height: 36px !important; margin: 8px 0 0 !important; justify-content: center !important; }
+/* eko pulls some cards up under the title with a negative margin (Discounts) */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .sections-wrapper > :is(.section-bg, .crm-table-outer, .round-wrapper, .light-bg):not(#nomi-boost) { margin-top: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .section-bg > table.discounts-table { margin-top: 0 !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
