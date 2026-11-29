@@ -85,6 +85,24 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   /* Admins: Add An Admin uses the standard button */
   html body.cpanel-background a.blue.admin-button { display: inline-flex !important; align-items: center; justify-content: center; height: 36px !important; padding: 0 18px !important; border-radius: var(--nomi-radius-btn) !important; font: 600 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; }
 
+  /* ---------- Steph, Nov 28, 7:17 PM ---------- */
+  /* Home uses a house icon */
+  html body.cpanel-background #action-bar #dashBtn::before { content: "home" !important; }
+  /* TCW Tribe / NOMI-U lives in the footer button, so the menu item is not repeated */
+  html body.cpanel-background #action-bar #tcwTribeMenu { display: none !important; }
+  /* Tools menu: a white card (it was transparent with cream text, so it looked like nothing opened) */
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper,
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper .dropdown-wrapper-sub-menu { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 12px !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .14) !important; padding: 6px !important; min-width: 200px; box-sizing: border-box; }
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper > div { background: transparent !important; border: 0 !important; position: relative; }
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper a { display: block !important; height: auto !important; padding: 9px 12px !important; border-radius: 8px !important; background: transparent !important; color: var(--nomi-ink) !important; font: 500 14px/18px var(--nomi-font-sans) !important; text-decoration: none !important; text-align: left !important; white-space: nowrap; }
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper a * { color: var(--nomi-ink) !important; }
+  html body.cpanel-background #action-bar .tools-wrapper .dropdown-wrapper a:hover { background: var(--nomi-line-soft) !important; }
+  html body.cpanel-background:not(.nomi-compact) #action-bar .nomi-foot .tools-wrapper > .dropdown-wrapper { bottom: 60px !important; }
+
+  /* Editor: the page uses all the space under the top bar and to the right edge */
+  html body.cpanel-background.nomi-compact .working-area-wrapper-inner > .working-area { padding: 0 0 0 84px !important; }
+  html body.cpanel-background.nomi-compact .working-area > #website { border-radius: 0 !important; border: 0 !important; border-left: 1px solid var(--nomi-line) !important; }
+
   /* ---------- Editor panels ---------- */
   /* eko reserves 90px under each panel list for a bar that is not there: let the list run to the bottom */
   html body.cpanel-background.nomi-compact #inline-popup .cpanel-popup-slider { padding-bottom: 0 !important; }
