@@ -1016,14 +1016,14 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   /* ---------- Section menus: every page uses the CRM & Contacts menu as the model ---------- */
   html body.cpanel-background .filter-nav.members-subnav { width: var(--nomi-subnav) !important; min-width: var(--nomi-subnav) !important; max-width: var(--nomi-subnav) !important; padding: 24px 12px !important; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
   /* Store and Community: their fixed menu starts under the top bar, same width and color as the others */
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav,
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.lms-navigation.dark-nav { top: var(--nomi-head) !important; height: calc(100vh - var(--nomi-head)) !important; width: var(--nomi-subnav) !important; padding: 24px 12px !important; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; overflow-y: auto; z-index: 4 !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper { margin-left: 0 !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { margin-left: var(--nomi-subnav) !important; min-width: 0 !important; flex: 1 1 auto !important; width: calc(100% - var(--nomi-subnav)) !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav > a.back-to-builder { margin: 0 12px 16px !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.lms-navigation.dark-nav > .filter-nav:first-child { margin-top: 0 !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav .website-actions { padding-top: 0 !important; width: auto !important; box-sizing: border-box !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav .website-actions .filter-nav { width: auto !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.store-navigation.dark-nav,
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.lms-navigation.dark-nav { top: var(--nomi-head) !important; height: calc(100vh - var(--nomi-head)) !important; width: var(--nomi-subnav) !important; padding: 24px 12px !important; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; overflow-y: auto; z-index: 4 !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) .main-content-wrapper > .working-area-wrapper { margin-left: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { margin-left: var(--nomi-subnav) !important; min-width: 0 !important; flex: 1 1 auto !important; width: calc(100% - var(--nomi-subnav)) !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.store-navigation.dark-nav > a.back-to-builder { margin: 0 12px 16px !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.lms-navigation.dark-nav > .filter-nav:first-child { margin-top: 0 !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.store-navigation.dark-nav .website-actions { padding-top: 0 !important; width: auto !important; box-sizing: border-box !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) div.store-navigation.dark-nav .website-actions .filter-nav { width: auto !important; }
   /* Menu title, description and rows */
   html body.cpanel-background .filter-nav.members-subnav > h3,
   html body.cpanel-background .store-navigation .filter-nav > h3,
@@ -1047,7 +1047,7 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .account-settings .top-background-wrapper .top-background { margin: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
   html body.cpanel-background .account-settings .top-background .text-wrapper { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 12px !important; width: 100% !important; float: none !important; }
   html body.cpanel-background .account-settings { border-radius: 0 !important; }
-  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { overflow-x: clip !important; }
+  html body.cpanel-background:not(.nomi-compact):has(> .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { overflow-x: clip !important; }
   html body.cpanel-background .account-settings .inner-wrapper { margin-top: 0 !important; }
   html body.cpanel-background .account-settings .content-wrapper { clear: both !important; width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; float: none !important; }
   html body.cpanel-background .account-settings .sections-wrapper { padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin-top: 0 !important; float: none !important; box-sizing: border-box !important; }
