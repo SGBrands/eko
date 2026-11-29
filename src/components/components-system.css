@@ -476,3 +476,7 @@ html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table { display: table !important; width: 100% !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table > thead { display: table-header-group !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .domain-table th { width: auto !important; }
+/* CRM: an empty spacer div in the header pushed the title down a line */
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper div.f-left:not(.text-wrapper):not(:has(*)):empty,
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper div.f-left:not(.text-wrapper):not(:has(*)) { display: none !important; }
+html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper { order: -2 !important; }
