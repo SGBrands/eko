@@ -153,9 +153,10 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .custom-dropdown-button .material-icons-outlined,
   html body.cpanel-background .custom-dropdown-button svg { font-size: 18px !important; width: 18px !important; height: 18px !important; margin: 0 !important; }
   html body.cpanel-background div.mobile-filter { border-radius: var(--nomi-radius-btn) !important; }
+  html body.cpanel-background a.border-button.border-button.border-button { border-color: var(--nomi-line) !important; color: var(--nomi-ink) !important; border-radius: var(--nomi-radius-btn) !important; }
   /* Store and Community menu buttons fit their text; Edit Website sits centered in the 48px header */
   html body.cpanel-background:not(.nomi-compact) div.store-navigation.dark-nav > a.back-to-builder,
-  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > a.back-to-builder { width: auto !important; height: 32px !important; margin: 8px 0 0 !important; padding: 0 12px !important; font-size: 13px !important; }
+  html body.cpanel-background:not(.nomi-compact) div.lms-navigation.dark-nav > a.back-to-builder { width: auto !important; align-self: flex-start !important; height: 32px !important; margin: 8px 0 0 !important; padding: 0 12px !important; font-size: 13px !important; }
   html body.cpanel-background .store-navigation .website-actions a.border-button,
   html body.cpanel-background .store-navigation .website-actions a.middle-button { width: 100% !important; margin: 8px 0 0 !important; }
 
