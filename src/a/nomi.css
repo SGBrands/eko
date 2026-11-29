@@ -1595,6 +1595,8 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper ul.profile-
 /* Title groups that carry an extra button (campaigns "More"): title, count, then the button, 12px apart */
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper > div:has(h1, h2):not(.flex-centered):not(#nomi-boost) { display: flex !important; align-items: center !important; gap: 12px !important; }
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper > div:has(h1, h2):not(.flex-centered) > .f-right:not(#nomi-boost) { float: none !important; order: 9 !important; margin: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.with-icon:not(#nomi-boost) { white-space: nowrap !important; width: auto !important; min-width: 0 !important; max-width: none !important; padding-left: 16px !important; padding-right: 16px !important; height: 36px !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.with-icon:not(#nomi-boost)::after { font-size: 16px !important; width: auto !important; height: auto !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
