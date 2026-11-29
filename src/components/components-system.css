@@ -486,3 +486,8 @@ html body.cpanel-background:not(.nomi-compact) .top-background:has(> .text-wrapp
 /* Store menu: "Edit Website" moves down beside the other store actions, so "E-Commerce" lines up with every other menu title */
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder { order: 1 !important; width: auto !important; justify-content: center !important; margin: 8px 0 0 !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > .help-button { order: 2 !important; }
+/* Community dashboard: cards align with the title edge like every other page */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .sections-wrapper .padding-45 { padding: 16px 0 0 !important; }
+/* Store menu "Edit Website" uses the secondary button, full width like Preview Store */
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder { align-self: stretch !important; display: flex !important; align-items: center !important; gap: 6px !important; height: 36px !important; padding: 0 14px !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: #fff !important; color: var(--nomi-ink) !important; box-shadow: none !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder p { margin: 0 !important; font: 500 13px/1 Archivo, sans-serif !important; color: inherit !important; }
