@@ -480,3 +480,9 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .domain-tab
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper div.f-left:not(.text-wrapper):not(:has(*)):empty,
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper div.f-left:not(.text-wrapper):not(:has(*)) { display: none !important; }
 html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .text-wrapper { order: -2 !important; }
+/* Store dashboard: title first, filters underneath (same as CRM) */
+html body.cpanel-background:not(.nomi-compact) .top-background:has(> .text-wrapper):has(> .filter-wrapper-outer) { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+html body.cpanel-background:not(.nomi-compact) .top-background:has(> .text-wrapper) > .filter-wrapper-outer { order: 1 !important; float: none !important; margin: 12px 0 0 !important; }
+/* Store menu: "Edit Website" moves down beside the other store actions, so "E-Commerce" lines up with every other menu title */
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > a.back-to-builder { order: 1 !important; width: auto !important; justify-content: center !important; margin: 8px 0 0 !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) > .help-button { order: 2 !important; }
