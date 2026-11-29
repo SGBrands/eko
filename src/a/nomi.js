@@ -387,6 +387,11 @@
     if (pc) {
       var pad = Math.max(pc.getBoundingClientRect().width, 60) + 22 + 'px';
       if (lane.style.getPropertyValue('padding-right') !== pad) lane.style.setProperty('padding-right', pad, 'important');
+      /* eko shows Discard / Save by changing a style, not the page structure, so also follow the group's size */
+      if (!pc.__nomiRO && window.ResizeObserver) {
+        pc.__nomiRO = new ResizeObserver(function () { builderLane(); });
+        pc.__nomiRO.observe(pc);
+      }
     }
     var prev = document.getElementById('previewButtonSmall');
     if (prev && !lane.querySelector('.nomi-lane-preview')) {
