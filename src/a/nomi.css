@@ -1058,6 +1058,9 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .store-dashboard-new-widgets { clear: both; float: none !important; width: auto !important; padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; box-sizing: border-box; }
   html body.cpanel-background .store-dashboard-new-widgets .dashboard-new-content { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; float: none !important; }
   html body.cpanel-background .store-dashboard-new-widgets .dashboard-new-content > .header-row { display: none !important; }
+  html body.cpanel-background .account-settings .sections-wrapper.bg-white { background: transparent !important; box-shadow: none !important; }
+  html body.cpanel-background .account-settings .sections-wrapper > .padding-45 { padding: 0 !important; }
+  html body.cpanel-background .booked-events-wrapper table { width: 100% !important; }
   html body.cpanel-background .booked-events-wrapper { padding: 8px 24px 16px !important; }
   /* Page titles: one size everywhere (the Home dashboard's) */
   html body.cpanel-background .dashboard-new-content .header-row h1,
