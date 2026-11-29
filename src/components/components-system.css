@@ -403,6 +403,14 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background .text-wrapper > h1 + h2.crm-title,
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background .text-wrapper > h2.crm-title-bigger + h2.crm-title { margin-left: -4px !important; }
 
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .top-background-wrapper .flex-centered > :is(h1, h2) { order: -1 !important; }
+  /* eko draws a dark strip at the top of some pages (Form Submits) */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner::before { display: none !important; content: none !important; }
+  /* Form Submits: the list of submissions is content, not a menu, so it keeps room for names and emails */
+  html body.cpanel-background:not(.nomi-compact) .filter-nav.members-subnav.big-filter-nav { width: 320px !important; min-width: 320px !important; max-width: 320px !important; }
+  /* Every table in the page area fills its card */
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner table:not(.fc-scrollgrid):not([class*="calendar"]) { width: 100% !important; }
+
   /* Every status chip: CRM tag style; muted for drafts and unpublished */
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .order-status { display: inline-flex !important; align-items: center; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; font: 500 11px/1 var(--nomi-font-mono) !important; letter-spacing: 0.04em !important; text-transform: uppercase !important; white-space: nowrap !important; background: #e3f1e8 !important; color: var(--nomi-success) !important; border: 0 !important; }
   html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .order-status:is(.pending, .draft, .canceled, .cancelled, .archived) { background: var(--nomi-line-soft) !important; color: var(--nomi-ink-muted) !important; }
