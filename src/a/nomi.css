@@ -1009,6 +1009,72 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .funnels-popup .funnel-stats { padding-bottom: 16px !important; }
 }
 
+/* ===== Round 4 (Steph, Nov 28, 8:59 PM): one section menu, one page layout ===== */
+@media (min-width: 992px) {
+  html:root:root { --nomi-subnav: 232px; --nomi-page-x: 32px; --nomi-page-top: 28px; }
+
+  /* ---------- Section menus: every page uses the CRM & Contacts menu as the model ---------- */
+  html body.cpanel-background .filter-nav.members-subnav { width: var(--nomi-subnav) !important; min-width: var(--nomi-subnav) !important; max-width: var(--nomi-subnav) !important; padding: 24px 12px !important; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
+  /* Store and Community: their fixed menu starts under the top bar, same width and color as the others */
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav,
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.lms-navigation.dark-nav { top: var(--nomi-head) !important; height: calc(100vh - var(--nomi-head)) !important; width: var(--nomi-subnav) !important; padding: 24px 12px !important; background: var(--nomi-canvas) !important; border-right: 1px solid var(--nomi-line) !important; box-shadow: none !important; overflow-y: auto; z-index: 4 !important; }
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper { margin-left: 0 !important; }
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) .main-content-wrapper > .working-area-wrapper.nomi-has-top > .working-area-wrapper-inner { margin-left: var(--nomi-subnav) !important; min-width: 0 !important; flex: 1 1 auto !important; width: calc(100% - var(--nomi-subnav)) !important; }
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav > a.back-to-builder { margin: 0 12px 16px !important; }
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.lms-navigation.dark-nav > .filter-nav:first-child { margin-top: 0 !important; }
+  html body.cpanel-background.nomi-fixed-subnav:not(.nomi-compact) div.store-navigation.dark-nav .website-actions { padding-top: 0 !important; }
+  /* Menu title, description and rows */
+  html body.cpanel-background .filter-nav.members-subnav > h3,
+  html body.cpanel-background .store-navigation .filter-nav > h3,
+  html body.cpanel-background .lms-navigation .filter-nav > h3 { font: 800 24px/28px var(--nomi-font-sans) !important; letter-spacing: -0.01em; color: var(--nomi-ink) !important; margin: 0 12px 8px !important; padding: 0 !important; width: auto !important; float: none !important; text-transform: none !important; }
+  html body.cpanel-background .filter-nav.members-subnav > span,
+  html body.cpanel-background .filter-nav.members-subnav > p,
+  html body.cpanel-background .store-navigation .filter-nav > span,
+  html body.cpanel-background .lms-navigation .filter-nav > span { display: block; font: 400 13px/19px var(--nomi-font-sans) !important; color: var(--nomi-ink-muted) !important; margin: 0 12px 16px !important; padding: 0 !important; width: auto !important; float: none !important; }
+  html body.cpanel-background .filter-nav ul.larger-nav { margin: 0 0 12px !important; padding: 0 !important; width: 100% !important; float: none !important; }
+  html body.cpanel-background ul.larger-nav li a,
+  html body.cpanel-background #inline-popup .global-nav li a { border-radius: var(--nomi-radius-btn) !important; }
+  html body.cpanel-background ul.larger-nav li a { color: var(--nomi-ink) !important; }
+  html body.cpanel-background .store-navigation .website-actions a.border-button,
+  html body.cpanel-background .store-navigation .website-actions a.middle-button { margin: 8px 0 0 !important; }
+
+  /* ---------- Page area: same padding, title size and card width on every page ---------- */
+  html body.cpanel-background .dashboard-content-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) !important; }
+  html body.cpanel-background .dashboard-content-wrapper > .f-left.col20 { padding: 0 !important; }
+  html body.cpanel-background .dashboard-new-content { margin-top: 0 !important; }
+  html body.cpanel-background .account-settings .top-background-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) 20px !important; min-height: 0 !important; height: auto !important; background: transparent !important; box-sizing: border-box !important; }
+  html body.cpanel-background .account-settings .top-background-wrapper .top-background { margin: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
+  html body.cpanel-background .account-settings .top-background .text-wrapper { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 12px !important; width: 100% !important; float: none !important; }
+  html body.cpanel-background .account-settings .content-wrapper { width: auto !important; max-width: none !important; margin: 0 !important; float: none !important; }
+  html body.cpanel-background .account-settings .sections-wrapper { padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; width: auto !important; max-width: none !important; float: none !important; box-sizing: border-box !important; }
+  html body.cpanel-background .account-settings .round-wrapper { margin-top: 0 !important; border-radius: 16px !important; border: 1px solid var(--nomi-line) !important; }
+  html body.cpanel-background .account-settings .crm-table-outer { border-radius: 16px !important; }
+  html body.cpanel-background .booked-events-wrapper { padding: 8px 24px 16px !important; }
+  /* Page titles: one size everywhere (the Home dashboard's) */
+  html body.cpanel-background .dashboard-new-content .header-row h1,
+  html body.cpanel-background .account-settings h2.crm-title-bigger,
+  html body.cpanel-background .account-settings .dash-top-background h1.members-title { font: 800 28px/32px var(--nomi-font-sans) !important; letter-spacing: -0.02em !important; color: var(--nomi-ink) !important; margin: 0 4px 0 0 !important; }
+  html body.cpanel-background .account-settings h1.members-title::before { font: 800 28px/32px var(--nomi-font-sans) !important; letter-spacing: -0.02em !important; color: var(--nomi-ink) !important; }
+  /* Filters sit on the title row, to the right, like the Home dashboard */
+  html body.cpanel-background .account-settings .dash-top-background .text-wrapper { justify-content: space-between !important; }
+  html body.cpanel-background .account-settings .dash-top-background .text-wrapper > :not(h1):not(h2) { margin-left: auto !important; gap: 8px; }
+  html body.cpanel-background .account-settings .dash-top-background .text-wrapper h4 { font: 500 14px/1 var(--nomi-font-sans) !important; color: var(--nomi-ink-muted) !important; margin: 0 4px !important; }
+
+  /* ---------- Tabs: the current tab uses the brand lavender, like the sidebar ---------- */
+  html body.cpanel-background .header-row ul.nomi-seg li a.active,
+  html body.cpanel-background .header-row ul.nomi-seg li.active a,
+  html body.cpanel-background .dashboard-content-wrapper > ul.dashboard-upper-navigation li a.active,
+  html body.cpanel-background .dashboard-content-wrapper > ul.dashboard-upper-navigation li.active a,
+  html body.cpanel-background .nomi-tabs a.is-on,
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner ul.upper-navigation.upper-navigation-full li a.active,
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li > a.active,
+  html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner .upper-navigation.upper-navigation-full:not(ul) > ul > li.active > a { background: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; font-weight: 600 !important; }
+
+  /* ---------- Collapsed sidebar (Editor): hover menus show their labels ---------- */
+  html body.cpanel-background.nomi-compact #action-bar .main-platform-nav > a > .dropdown-wrapper { width: max-content !important; min-width: 140px !important; height: auto !important; padding: 4px !important; }
+  html body.cpanel-background.nomi-compact #action-bar .main-platform-nav > a > .dropdown-wrapper > a { display: block !important; width: auto !important; height: auto !important; padding: 8px 12px !important; font-size: 14px !important; line-height: 18px !important; color: var(--nomi-ink) !important; text-indent: 0 !important; }
+}
+
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
   /* Top bars are white */

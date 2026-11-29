@@ -462,6 +462,17 @@
     }
   }
 
+  /* Store and Community have a fixed section menu: mark the page so the menu can sit under the top bar like the other section menus */
+  function subnavState() {
+    var navs = document.querySelectorAll('.store-navigation, .lms-navigation');
+    var on = false;
+    for (var i = 0; i < navs.length; i++) {
+      var r = navs[i].getBoundingClientRect();
+      if (r.width > 100 && r.left >= 150 && getComputedStyle(navs[i]).display !== 'none') on = true;
+    }
+    document.body.classList.toggle('nomi-fixed-subnav', on);
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
@@ -477,6 +488,7 @@
     navState();
     sideMenus();
     borderButtons();
+    subnavState();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;
