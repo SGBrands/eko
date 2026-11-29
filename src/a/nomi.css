@@ -1042,10 +1042,11 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background .dashboard-content-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) !important; }
   html body.cpanel-background .dashboard-content-wrapper > .f-left.col20 { padding: 0 !important; }
   html body.cpanel-background .dashboard-new-content { margin-top: 0 !important; }
-  html body.cpanel-background .account-settings .top-background-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) 20px !important; min-height: 0 !important; height: auto !important; background: transparent !important; box-sizing: border-box !important; }
+  html body.cpanel-background .account-settings .top-background-wrapper { padding: var(--nomi-page-top) var(--nomi-page-x) 20px !important; min-height: 0 !important; height: auto !important; margin-top: 0 !important; background: transparent !important; box-sizing: border-box !important; }
   html body.cpanel-background .account-settings .top-background-wrapper .top-background { margin: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
   html body.cpanel-background .account-settings .top-background .text-wrapper { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 12px !important; width: 100% !important; float: none !important; }
-  html body.cpanel-background .account-settings { border-radius: 0 !important; }
+  html body.cpanel-background .account-settings { border-radius: 0 !important; display: flow-root !important; overflow-x: hidden !important; }
+  html body.cpanel-background .account-settings .inner-wrapper { margin-top: 0 !important; }
   html body.cpanel-background .account-settings .content-wrapper { width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; float: none !important; }
   html body.cpanel-background .account-settings .sections-wrapper { padding: 0 var(--nomi-page-x) var(--nomi-page-top) !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; float: none !important; box-sizing: border-box !important; }
   html body.cpanel-background .account-settings .crm-table-outer { min-width: 0 !important; max-width: 100% !important; }
