@@ -713,7 +713,7 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .app-wrappe
 html body.cpanel-background .clipboard-wrapper:not(#nomi-boost) { top: auto !important; bottom: 24px !important; }
 html body.cpanel-background.nomi-compact .clipboard-wrapper:not(#nomi-boost) { left: 88px !important; }
 html body.cpanel-background:not(.nomi-compact) .clipboard-wrapper:not(#nomi-boost) { left: calc(var(--nomi-side) + 16px) !important; }
-html body.cpanel-background .clipboard-wrapper .clip-scale:not(#nomi-boost) { position: fixed !important; top: auto !important; bottom: 88px !important; transform: none !important; max-height: calc(100vh - 150px) !important; overflow-y: auto !important; border-radius: 16px !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .14) !important; background: #fff !important; }
+html body.cpanel-background .clipboard-wrapper .clip-scale:not(#nomi-boost) { position: fixed !important; top: auto !important; bottom: 88px !important; transform-origin: 0 100% !important; max-height: calc(100vh - 150px) !important; overflow-y: auto !important; border-radius: 16px !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .14) !important; background: #fff !important; }
 html body.cpanel-background.nomi-compact .clipboard-wrapper .clip-scale:not(#nomi-boost) { left: 88px !important; }
 html body.cpanel-background:not(.nomi-compact) .clipboard-wrapper .clip-scale:not(#nomi-boost) { left: calc(var(--nomi-side) + 16px) !important; }
 html body.cpanel-background .clipboard-wrapper:not(.closed) .clip-scale:not(#nomi-boost),
@@ -778,3 +778,6 @@ html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup.full-height
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) #inline-popup .addWidgetsWindow .cpanel-popup-title:not(#nomi-boost) { justify-content: flex-start !important; text-align: left !important; }
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) #inline-popup .addWidgetsWindow .cpanel-popup-title span:not(#nomi-boost) { width: auto !important; margin: 0 !important; }
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) #inline-popup .addWidgetsWindow .cpanel-popup-title span:not(#nomi-boost)::before { text-transform: none !important; letter-spacing: 0 !important; }
+/* the copied-items list shows only when its bubble is open (eko scales it to 0 when closed) */
+html body.cpanel-background .clipboard-wrapper.open .clip-scale:not(#nomi-boost) { transform: none !important; }
+html body.cpanel-background .clipboard-wrapper:not(.open) .clip-scale:not(#nomi-boost) { transform: scale(0) !important; pointer-events: none !important; }
