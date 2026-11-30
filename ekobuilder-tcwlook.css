@@ -3287,6 +3287,7 @@ body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domai
 	padding-right: 0; */
 	min-width: unset;
 	width: auto;
+	transition: all 0.3s;
 }
 
 body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain .connect-domain {
@@ -14783,9 +14784,9 @@ body.cpanel-background > div.cpanel-popup.full-height-popup:has(#sidebarVideoPla
 	box-shadow: unset;
 }
 
-a[data-action="actionBarSeoAudit"]:hover
+body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain:hover
 {
-	border-radius: 30px
+	border-radius: 4px
 }
 
 body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain .connect-domain
