@@ -1754,6 +1754,11 @@ html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle
 html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box h3 :is(.material-icons, .material-icons-outlined, i):not(#nomi-boost) { font-family: "Material Icons Outlined" !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; line-height: 1 !important; margin-left: 4px !important; }
 html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box .chart-color:not(#nomi-boost) { width: 8px !important; height: 8px !important; min-width: 8px !important; border-radius: 50% !important; margin-left: 8px !important; flex: none !important; }
 html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) canvas:not(#nomi-boost) { width: 100% !important; height: 280px !important; max-height: 280px !important; }
+/* Sub-menus (Store, Member Portals): show eko's own Material icons, same library and size as the Editor rail */
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul a > span:has(> .material-icons-outlined):not(#nomi-boost) { display: flex !important; align-items: center !important; gap: 10px !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul a .material-icons-outlined:not(#nomi-boost) { display: block !important; flex: none !important; width: 20px !important; font-size: 20px !important; line-height: 1 !important; color: var(--nomi-ink-muted) !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul li.active > a .material-icons-outlined:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul ul a > span:not(:has(> .material-icons-outlined)):not(#nomi-boost) { padding-left: 30px !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
