@@ -844,3 +844,5 @@ html body.cpanel-background.nomi-rail:not(.nomi-compact):not(#nomi-boost) #actio
 /* Portal editor: one 48px top bar like the Editor (the breadcrumb strip is folded into it) */
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) .working-area-wrapper.nomi-has-top { --nomi-head: 0px; }
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) .working-area-wrapper.nomi-has-top > .nomi-top:not(#nomi-boost) { display: none !important; }
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup.full-height-popup .popup-widget-wrapper:not(#nomi-boost) { padding: 20px 20px 24px !important; box-sizing: border-box !important; }
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup.full-height-popup .popup-widget-wrapper > h4:not(#nomi-boost) { margin: 0 0 20px !important; }
