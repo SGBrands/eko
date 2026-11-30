@@ -91,5 +91,55 @@ for l in src.split('\n'):
         if 'viewport-buttons li a' in l: l = l.replace('border-radius: 50%', 'border-radius: ' + r)
     lines.append(l)
 src = '\n'.join(lines)
+# Collapsed main menu on every page (body.nomi-rail, toggled by the button at the top of the sidebar):
+# reuse the editor's icon-rail rules for the sidebar only, nothing from the builder itself.
+def css_rules(text):
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    out, i, media = [], 0, None
+    stack = []
+    buf = ''
+    while i < len(text):
+        c = text[i]
+        if c == '{':
+            pre = buf.strip(); buf = ''
+            j, depth = i + 1, 1
+            if pre.startswith('@'):
+                stack.append(pre); i += 1; continue
+            while depth:
+                if text[j] == '{': depth += 1
+                elif text[j] == '}': depth -= 1
+                j += 1
+            out.append((stack[-1] if stack else None, pre, text[i+1:j-1]))
+            i = j; continue
+        if c == '}':
+            if stack: stack.pop()
+            buf = ''
+        else:
+            buf += c
+        i += 1
+    return out
+RAIL_SKIP = ('href="/me/settings"', 'page-changes-controls', 'publish-btn', 'save-buttons', 'grid-history', 'flex-none', 'builder-', 'nomi-top', 'inline-popup', 'clipboard')
+def split_sel(sel):
+    parts, depth, cur = [], 0, ''
+    for ch in sel:
+        if ch == '(': depth += 1
+        elif ch == ')': depth -= 1
+        if ch == ',' and depth == 0: parts.append(cur.strip()); cur = ''
+        else: cur += ch
+    parts.append(cur.strip())
+    return parts
+rail = []
+for media, sel, body in css_rules(src):
+    keep = []
+    for part in split_sel(sel):
+        if not re.search(r'(?<!:not\()\.nomi-compact', part): continue
+        if not ('#action-bar' in part or '.nomi-foot' in part): continue
+        if any(k in part for k in RAIL_SKIP): continue
+        keep.append(re.sub(r'(?<!:not\()\.nomi-compact', '.nomi-rail:not(#nomi-rail)', part))
+    if keep:
+        decls = [d.strip() for d in body.split(';') if d.strip()]
+        decls = [d if '!important' in d else d + ' !important' for d in decls]
+        rail.append('  ' + ', '.join(keep) + ' { ' + '; '.join(decls) + '; }')
+src += '\n/* ---------- collapsed main menu (generated from the editor icon rail) ---------- */\n@media (min-width: 992px) {\n' + '  html body.cpanel-background.nomi-rail { --nomi-side: 68px; }\n' + '\n'.join(rail) + '\n}\n'
 open('../a/nomi.css','w').write(src)
 print(len(src))
