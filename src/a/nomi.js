@@ -341,6 +341,15 @@
       if (!tag) { tag = el('span', 'nomi-portal-name'); groups[0].insertBefore(tag, back ? back.nextSibling : null); }
       if (tag.textContent !== name) tag.textContent = name;
     }
+    /* page tools rail: each icon gets a visible label */
+    var tools = document.querySelectorAll('.circle-side-controls > a');
+    ['Add block', 'Page settings', 'Page stats', 'Preview'].forEach(function (t, i) {
+      var a = tools[i];
+      if (!a || a.querySelector('.nomi-tool-label')) return;
+      a.appendChild(el('span', 'nomi-tool-label', t));
+      a.setAttribute('aria-label', t);
+      a.title = t;
+    });
     /* the Hidden tag + Publish sit right after the portal name */
     if (tag) {
       var x = Math.round(tag.getBoundingClientRect().right + 16) + 'px';
