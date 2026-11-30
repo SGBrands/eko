@@ -341,6 +341,11 @@
       if (!tag) { tag = el('span', 'nomi-portal-name'); groups[0].insertBefore(tag, back ? back.nextSibling : null); }
       if (tag.textContent !== name) tag.textContent = name;
     }
+    /* the Hidden tag + Publish sit right after the portal name */
+    if (tag) {
+      var x = Math.round(tag.getBoundingClientRect().right + 16) + 'px';
+      if (document.body.style.getPropertyValue('--nomi-status-left') !== x) document.body.style.setProperty('--nomi-status-left', x);
+    }
   }
 
   /* Tags: a comma-separated cell becomes tag chips (CRM contacts, Community members, any table with a Tags column) */
