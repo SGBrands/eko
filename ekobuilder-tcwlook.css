@@ -3281,21 +3281,23 @@ body.cpanel-background
 
 body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain
 {
-	width: 120px;
+	/* width: 120px; */
 	background: #fff;
-	padding-left: 0;
-	padding-right: 0;
+	/* padding-left: 0;
+	padding-right: 0; */
+	min-width: unset;
+	width: auto;
 }
 
 body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain .connect-domain {
 	margin: auto;
 }
-
+/*
 .website-action-lane .action-domain {
   min-width: 120px;
   width: 120px !important;
 }
-
+*/
 .cpanel-background
   .working-area-wrapper-inner
   .builder-action-lane.website-action-lane
@@ -14769,4 +14771,44 @@ body.cpanel-background > div.cpanel-popup.full-height-popup:has(#sidebarVideoPla
 	color: #495057;
 }
 /* END OF SEPTEMBER 5, 2026 UPDATES */
+
+/* NOV 30, 2026 UPDATES */
+.publish-btn.publish-btn
+{
+	color: #495057;
+}
+
+.publish-btn.publish-btn .dot
+{
+	box-shadow: unset;
+}
+
+a[data-action="actionBarSeoAudit"]:hover
+{
+	border-radius: 30px
+}
+
+body.cpanel-background .builder-action-lane .action-domain-wrapper .action-domain .connect-domain
+{
+	display: flex;
+    align-items: center;
+}
+
+body.cpanel-background .builder-navigation.light-nav .left-subnav-small .middle-button#agenticAiChatSmall#agenticAiChatSmall
+{
+	width: 36px;
+	height: 36px;
+	margin: 0px 0px 16px;
+	color: #495057;
+}
+body.cpanel-background .builder-navigation.light-nav .left-subnav-small .middle-button#agenticAiChatSmall#agenticAiChatSmall .sv-symbol
+{
+	height: 24px;
+	width: 24px;
+}
+body.cpanel-background .builder-navigation.light-nav .left-subnav-small .middle-button#agenticAiChatSmall#agenticAiChatSmall .sv-core
+{
+	fill: #495057;
+}
+/* END OF NOV 30, 2026 UPDATES */
 /** END OF SIGH NEW CSS **/
