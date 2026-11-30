@@ -427,7 +427,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background #action-bar #engageBtn > span::before { content: "CRM & Contacts" !important; }
   body.cpanel-background #action-bar #bookingBtn > span::before { content: "Appointments" !important; }
   body.cpanel-background #action-bar #marketingBtn > span::before { content: "Email & automations" !important; }
-  body.cpanel-background #action-bar #lmsBtn > span::before { content: "Community" !important; }
+  body.cpanel-background #action-bar #lmsBtn > span::before { content: "Member Portals" !important; }
   body.cpanel-background #action-bar #dashBtn { font-size: 0 !important; }
   body.cpanel-background #action-bar #dashBtn > * { display: none !important; }
   body.cpanel-background #action-bar #dashBtn::after { content: "Home" !important; display: block !important; font-size: 15px !important; line-height: 1 !important; width: auto !important; height: auto !important; flex: 1 1 auto !important; position: static !important; color: inherit !important; background: none !important; border: 0 !important; margin: 0 !important; transform: none !important; white-space: nowrap !important; }
@@ -789,7 +789,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact #globalStyling i::before { content: "palette"; }
   body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { content: "tune"; }
   /* Clipboard bubble: opens beside the palette so the whole panel is on screen */
-  html body.cpanel-background.nomi-compact .clipboard-wrapper.open { top: 72px !important; bottom: auto !important; left: 150px !important; }
+  /* the copied-items bubble stays where it is when opened; its list opens above it (see components-system.css) */
 }
 @media (min-width: 992px) {
   /* Pages, Add element and Global styling panels open beside the palette, below the top bar, instead of covering the sidebar */
@@ -1610,6 +1610,22 @@ html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper :is(h2, h
 html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper .box > .center-vertically > h2:not(#nomi-boost) { font: 600 22px/1.25 var(--nomi-font-sans) !important; margin: 0 auto 0 0 !important; }
 /* Row buttons inside an app/provider row are secondary buttons */
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .app-wrapper a:is(.middle-button, .border-button, .small-button):not(#nomi-boost) { height: 36px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center !important; background: #fff !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; text-decoration: none !important; font: 600 14px/1 var(--nomi-font-sans) !important; }
+
+/* ===== Round 10 ===== */
+/* Copied-items bubble: always bottom-left (editor: next to the tool palette; other pages: next to the sidebar). Its list opens upward and stays on screen, scrolling if long. */
+html body.cpanel-background .clipboard-wrapper:not(#nomi-boost) { top: auto !important; bottom: 24px !important; }
+html body.cpanel-background.nomi-compact .clipboard-wrapper:not(#nomi-boost) { left: 88px !important; }
+html body.cpanel-background:not(.nomi-compact) .clipboard-wrapper:not(#nomi-boost) { left: calc(var(--nomi-side) + 16px) !important; }
+html body.cpanel-background .clipboard-wrapper .clip-scale:not(#nomi-boost) { position: fixed !important; top: auto !important; bottom: 88px !important; transform: none !important; max-height: calc(100vh - 150px) !important; overflow-y: auto !important; border-radius: 16px !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .14) !important; background: #fff !important; }
+html body.cpanel-background.nomi-compact .clipboard-wrapper .clip-scale:not(#nomi-boost) { left: 88px !important; }
+html body.cpanel-background:not(.nomi-compact) .clipboard-wrapper .clip-scale:not(#nomi-boost) { left: calc(var(--nomi-side) + 16px) !important; }
+html body.cpanel-background .clipboard-wrapper:not(.closed) .clip-scale:not(#nomi-boost),
+html body.cpanel-background .clipboard-wrapper.closed:not(.open) .clip-scale:not(#nomi-boost) { pointer-events: auto; }
+
+/* Member Portals › portal view: no empty menu column; the portal uses the full page width */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner:has(> .admin-circle-wrapper):not(#nomi-boost) { margin-left: 0 !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper:has(> .working-area-wrapper-inner > .admin-circle-wrapper) ~ .store-navigation,
+html body.cpanel-background:not(.nomi-compact) .main-content-wrapper:has(.admin-circle-wrapper) .lms-navigation:not(#nomi-boost) { display: none !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {

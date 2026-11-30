@@ -164,7 +164,7 @@
   body.cpanel-background.nomi-compact #globalStyling i::before { content: "palette"; }
   body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { content: "tune"; }
   /* Clipboard bubble: opens beside the palette so the whole panel is on screen */
-  html body.cpanel-background.nomi-compact .clipboard-wrapper.open { top: 72px !important; bottom: auto !important; left: 150px !important; }
+  /* the copied-items bubble stays where it is when opened; its list opens above it (see components-system.css) */
 }
 @media (min-width: 992px) {
   /* Pages, Add element and Global styling panels open beside the palette, below the top bar, instead of covering the sidebar */

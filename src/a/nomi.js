@@ -8,7 +8,7 @@
     { name: 'Appointments', href: '/me/crm/bookings', icon: 'event_available', match: /^\/me\/crm\/bookings/ },
     { name: 'Email & automations', href: '/me/crm/marketing', icon: 'mail', match: /^\/me\/crm\/marketing/ },
     { name: 'CRM & Contacts', href: '/me/crm', icon: 'group', match: /^\/me\/crm/ },
-    { name: 'Community', href: '/me/community', icon: 'forum', match: /^\/me\/community/ },
+    { name: 'Member Portals', href: '/me/community', icon: 'forum', match: /^\/me\/community/ },
     { name: 'Admins', href: '/me/settings/access', icon: 'admin_panel_settings', match: /^\/me\/settings\/access/ },
     { name: 'Billing', href: '/me/settings/billing', icon: 'credit_card', match: /^\/me\/settings\/billing/ },
     { name: 'Settings', href: '/me/settings', icon: 'settings', match: /^\/me\/settings/ }
@@ -304,6 +304,21 @@
       if (next && next !== t) n.nodeValue = n.nodeValue.replace(t, next);
     }
   }
+  /* Community is called "Member Portals" (Steph, Nov 30): rename it in the section menu and page headers */
+  var PORTALS = { 'Community': 'Member Portals', 'Circles': 'Portals', 'All Circles': 'All Portals', 'Circles Dashboard': 'Portals Dashboard', 'Add Circle': 'Add Portal', 'Community Settings': 'Portal Settings', 'Circle Page Template': 'Portal Page Template' };
+  function portals() {
+    if (!/^\/me\/community/.test(location.pathname)) return;
+    document.querySelectorAll('.lms-navigation, .working-area-wrapper .top-background-wrapper, .working-area-wrapper .sections-wrapper h2').forEach(function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        var t = n.nodeValue.trim();
+        if (!t) continue;
+        var next = PORTALS[t] || (/^\d+ Circles?$/.test(t) ? t.replace(/Circles?$/, function (c) { return c === 'Circle' ? 'Portal' : 'Portals'; }) : null);
+        if (next && next !== t) n.nodeValue = n.nodeValue.replace(t, next);
+      }
+    });
+  }
+
   /* Tags: a comma-separated cell becomes tag chips (CRM contacts, Community members, any table with a Tags column) */
   function tagCell(tags) {
     if (!tags || tags.classList.contains('nomi-tags') || tags.children.length !== 0) return;
@@ -506,6 +521,7 @@
     contacts();
     settingsTabs();
     tagTables();
+    portals();
     builderLane();
     navState();
     sideMenus();
