@@ -305,10 +305,10 @@
     }
   }
   /* Community is called "Member Portals" (Steph, Nov 30): rename it in the section menu and page headers */
-  var PORTALS = { 'Community': 'Member Portals', 'Circles': 'Portals', 'All Circles': 'All Portals', 'Circles Dashboard': 'Portals Dashboard', 'Add Circle': 'Add Portal', 'Community Settings': 'Portal Settings', 'Circle Page Template': 'Portal Page Template' };
+  var PORTALS = { 'Community': 'Member Portals', 'Circles': 'Portals', 'All Circles': 'All Portals', 'Circles Dashboard': 'Portals Dashboard', 'Add Circle': 'Add Portal', 'Community Settings': 'Portal Settings', 'Circle Page Template': 'Portal Page Template', 'This circle is hidden': 'Hidden', 'Circle Settings': 'Portal settings', 'Circle Name': 'Portal name', 'Circle URL': 'Web address', 'Circle Description': 'Description' };
   function portals() {
     if (!/^\/me\/community/.test(location.pathname)) return;
-    document.querySelectorAll('.lms-navigation, .working-area-wrapper .top-background-wrapper, .working-area-wrapper .sections-wrapper h2').forEach(function (root) {
+    document.querySelectorAll('.lms-navigation, .working-area-wrapper .top-background-wrapper, .working-area-wrapper .sections-wrapper h2, .circle-floating-controls, .cpanel-popup.full-height-popup .popup-widget-wrapper').forEach(function (root) {
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
       while ((n = w.nextNode())) {
         var t = n.nodeValue.trim();
@@ -317,6 +317,30 @@
         if (next && next !== t) n.nodeValue = n.nodeValue.replace(t, next);
       }
     });
+  }
+
+  /* Portal editor top bar: label the round buttons and show the portal's name next to Back */
+  function portalBar() {
+    var bar = document.querySelector('.admin-circle-wrapper > .advanced-buttons-wrapper > .inner-wrapper');
+    if (!bar) return;
+    var groups = bar.children;
+    var back = groups[0] && groups[0].querySelector('a.advanced-circle-button');
+    var center = groups[1] ? groups[1].querySelectorAll('a.advanced-circle-button') : [];
+    var labels = [[back, 'Member Portals'], [center[0], 'Portal settings'], [center[1], 'Edit'], [center[2], 'Analytics']];
+    labels.forEach(function (p) {
+      var a = p[0];
+      if (!a || a.querySelector('.nomi-btn-label')) return;
+      a.appendChild(el('span', 'nomi-btn-label', p[1]));
+      a.setAttribute('aria-label', p[1]);
+    });
+    if (center[3] && !center[3].getAttribute('aria-label')) { center[3].setAttribute('aria-label', 'More: duplicate, copy link, delete'); center[3].title = 'More'; }
+    var nameEl = document.querySelector('.circle-navigation h2.circle-name');
+    var name = nameEl ? nameEl.textContent.trim() : '';
+    var tag = groups[0] && groups[0].querySelector('.nomi-portal-name');
+    if (groups[0] && name) {
+      if (!tag) { tag = el('span', 'nomi-portal-name'); groups[0].insertBefore(tag, back ? back.nextSibling : null); }
+      if (tag.textContent !== name) tag.textContent = name;
+    }
   }
 
   /* Tags: a comma-separated cell becomes tag chips (CRM contacts, Community members, any table with a Tags column) */
@@ -522,6 +546,7 @@
     settingsTabs();
     tagTables();
     portals();
+    portalBar();
     builderLane();
     navState();
     sideMenus();
