@@ -727,12 +727,12 @@ html body.cpanel-background:not(.nomi-compact) .main-content-wrapper:has(.admin-
 /* ===== Round 12: Member Portals › portal editor, matched to the Editor (Nov 30) =====
    Same pieces as /me/website: white tool rail of Material icons beside a sand gutter, a flush viewport,
    floating side panels next to the rail (no dimming), and the funnel-analytics look for portal analytics. */
-html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) { --nomi-ptop: calc(var(--nomi-head) + 56px); }
+html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) { --nomi-ptop: 48px; }
 html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper:not(#nomi-boost) { background: #f4efe6 !important; }
 
 /* Top bar: white, buttons with the same icon set and spacing as the Editor's top bar */
-html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper > .advanced-buttons-wrapper:not(#nomi-boost) { flex: none !important; width: 100% !important; height: 56px !important; padding: 0 16px !important; margin: 0 !important; background: #fff !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
-html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper:not(#nomi-boost) { width: 100% !important; max-width: none !important; height: 56px !important; margin: 0 !important; gap: 8px !important; }
+html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper > .advanced-buttons-wrapper:not(#nomi-boost) { flex: none !important; width: 100% !important; height: 48px !important; padding: 0 12px !important; margin: 0 !important; background: #fff !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
+html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper:not(#nomi-boost) { width: 100% !important; max-width: none !important; height: 48px !important; margin: 0 !important; gap: 8px !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper > .flex-1:first-child:not(#nomi-boost) { flex: 1 1 auto !important; gap: 12px !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper > .flex-none:not(#nomi-boost) { gap: 8px !important; margin-left: auto !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper > .flex-1:last-child:not(#nomi-boost) { flex: none !important; }
@@ -768,7 +768,7 @@ html body.cpanel-background:not(.nomi-compact) .circle-side-controls .nomi-tool-
 html body.cpanel-background:not(.nomi-compact) .circle-side-controls > a:hover .nomi-tool-label:not(#nomi-boost) { opacity: 1 !important; }
 
 /* Hidden status: an amber "hidden" tag with the Publish button, in the top bar instead of the red bar at the bottom */
-html body.cpanel-background:not(.nomi-compact) .red-bg2:has(> .circle-floating-controls):not(#nomi-boost) { position: fixed !important; top: calc(var(--nomi-head) + 10px) !important; bottom: auto !important; left: var(--nomi-status-left, calc(var(--nomi-side) + 360px)) !important; right: auto !important; width: auto !important; height: 36px !important; background: transparent !important; z-index: 5 !important; }
+html body.cpanel-background:not(.nomi-compact) .red-bg2:has(> .circle-floating-controls):not(#nomi-boost) { position: fixed !important; top: 6px !important; bottom: auto !important; left: var(--nomi-status-left, calc(var(--nomi-side) + 360px)) !important; right: auto !important; width: auto !important; height: 36px !important; background: transparent !important; z-index: 5 !important; }
 html body.cpanel-background:not(.nomi-compact) .circle-floating-controls:not(#nomi-boost) { height: 36px !important; gap: 8px !important; color: #7a4b0c !important; }
 html body.cpanel-background:not(.nomi-compact) .circle-floating-controls > :first-child:not(#nomi-boost) { display: inline-flex !important; align-items: center !important; height: 24px !important; padding: 0 8px !important; border-radius: 6px !important; background: #fbeed9 !important; color: #7a4b0c !important; font: 500 11px/1 var(--nomi-font-mono) !important; letter-spacing: .06em !important; text-transform: uppercase !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.circle-floating-controls, .circle-page-floating-controls) :is(a, button):not(#nomi-boost) { height: 32px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center !important; border: 0 !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-signal) !important; color: #fff !important; font: 600 13px/1 var(--nomi-font-sans) !important; }
@@ -840,3 +840,7 @@ html body.cpanel-background:not(.nomi-compact) #action-bar > .nomi-rail-toggle:h
 html body.cpanel-background:not(.nomi-compact) #action-bar > .nomi-rail-toggle .nomi-ms { font-size: 20px; line-height: 1; color: inherit !important; }
 html body.cpanel-background.nomi-rail:not(.nomi-compact) #action-bar > .nomi-rail-toggle { top: 58px; left: 14px; right: auto; width: 40px; height: 28px; }
 html body.cpanel-background.nomi-rail:not(.nomi-compact):not(#nomi-boost) #action-bar .top-bar-logo-wrapper { margin-bottom: 44px !important; }
+
+/* Portal editor: one 48px top bar like the Editor (the breadcrumb strip is folded into it) */
+html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) .working-area-wrapper.nomi-has-top { --nomi-head: 0px; }
+html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) .working-area-wrapper.nomi-has-top > .nomi-top:not(#nomi-boost) { display: none !important; }

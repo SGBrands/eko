@@ -135,7 +135,7 @@ for media, sel, body in css_rules(src):
         if not re.search(r'(?<!:not\()\.nomi-compact', part): continue
         if not ('#action-bar' in part or '.nomi-foot' in part): continue
         if any(k in part for k in RAIL_SKIP): continue
-        keep.append(re.sub(r'(?<!:not\()\.nomi-compact', '.nomi-rail:not(#nomi-rail)', part))
+        keep.append(re.sub(r'(?<!:not\()\.nomi-compact', '.nomi-rail:not(#nomi-rail):not(#nomi-rail-2)', part))
     if keep:
         decls = [d.strip() for d in body.split(';') if d.strip()]
         decls = [d if '!important' in d else d + ' !important' for d in decls]

@@ -552,8 +552,11 @@
     var bar = document.getElementById('action-bar');
     if (!bar) return;
     var editor = document.body.classList.contains('nomi-compact');
-    var on = false;
-    try { on = localStorage.getItem('nomiRail') === '1'; } catch (e) {}
+    /* the portal editor starts collapsed, like the Editor, to give the page the most room */
+    var portal = !!document.querySelector('.admin-circle-wrapper');
+    var key = portal ? 'nomiRailPortal' : 'nomiRail';
+    var on = portal;
+    try { var v = localStorage.getItem(key); if (v === '1' || v === '0') on = v === '1'; } catch (e) {}
     on = on && !editor;
     if (document.body.classList.contains('nomi-rail') !== on) document.body.classList.toggle('nomi-rail', on);
     var b = bar.querySelector(':scope > .nomi-rail-toggle');
@@ -565,7 +568,7 @@
       b.addEventListener('click', function (ev) {
         ev.preventDefault();
         var next = !document.body.classList.contains('nomi-rail');
-        try { localStorage.setItem('nomiRail', next ? '1' : '0'); } catch (e) {}
+        try { localStorage.setItem(document.querySelector('.admin-circle-wrapper') ? 'nomiRailPortal' : 'nomiRail', next ? '1' : '0'); } catch (e) {}
         railToggle();
       });
       bar.insertBefore(b, bar.firstChild);
