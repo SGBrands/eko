@@ -1759,6 +1759,8 @@ html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navig
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul a .material-icons-outlined:not(#nomi-boost) { display: block !important; flex: none !important; width: 20px !important; font-size: 20px !important; line-height: 1 !important; color: var(--nomi-ink-muted) !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul li.active > a .material-icons-outlined:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) ul ul a > span:not(:has(> .material-icons-outlined)):not(#nomi-boost) { padding-left: 30px !important; }
+/* rail above the page so its hover names are not covered */
+html body.cpanel-background:not(.nomi-compact) .circle-side-controls:not(#nomi-boost):not(#nomi-boost-2) { z-index: 30 !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
