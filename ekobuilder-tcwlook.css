@@ -14811,5 +14811,22 @@ body.cpanel-background .builder-navigation.light-nav .left-subnav-small .middle-
 {
 	fill: #495057;
 }
+#cpanel-widgets-popup .addWidgetsSubCategory .widget-item:has(>.social-proof-icon)
+{
+	padding: 0px 2px;
+}
+#cpanel-widgets-popup .addWidgetsSubCategory .widget-item > .social-proof-icon + span,
+#cpanel-widgets-popup .addWidgetsSubCategory .widget-item > .testimonials-icon + span
+{
+	letter-spacing: 0px;
+}
+.addWidgetsSubCategory .widget-item .case-study-icon:before
+{
+	content: "menu_book";
+}
+.addWidgetsSubCategory .widget-item .feature-tabs-icon:before
+{
+	content: "featured_play_list";
+}
 /* END OF NOV 30, 2026 UPDATES */
 /** END OF SIGH NEW CSS **/
