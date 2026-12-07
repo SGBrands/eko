@@ -579,10 +579,31 @@
     if (ic && ic.textContent !== glyph) ic.textContent = glyph;
   }
 
+  /* Gradient family: each section gets one mix for its accent moments (menu header card, key stat tile) */
+  var SECTION_KEYS = { 'Home': 'home', 'Editor': 'editor', 'Store': 'store', 'Appointments': 'appointments', 'Email & automations': 'email', 'CRM & Contacts': 'crm', 'Member Portals': 'portals', 'Admins': 'settings', 'Billing': 'settings', 'Settings': 'settings' };
+  function sectionMark() {
+    var path = location.pathname, key = 'other';
+    for (var i = 0; i < SECTIONS.length; i++) { if (SECTIONS[i].match.test(path)) { key = SECTION_KEYS[SECTIONS[i].name] || 'other'; break; } }
+    if (document.body.getAttribute('data-nomi-section') !== key) document.body.setAttribute('data-nomi-section', key);
+  }
+  /* Section menu: title + description sit together on one gradient card */
+  function menuHead() {
+    document.querySelectorAll('.store-navigation .filter-nav > h3, .lms-navigation .filter-nav > h3, .filter-nav.members-subnav > h3').forEach(function (h) {
+      if (!h.textContent.trim()) return;
+      var box = el('div', 'nomi-menuhead');
+      var next = h.nextElementSibling;
+      h.parentNode.insertBefore(box, h);
+      box.appendChild(h);
+      if (next && /^(SPAN|P)$/.test(next.tagName) && next.textContent.trim()) box.appendChild(next);
+    });
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     compact();
     railToggle();
+    sectionMark();
+    menuHead();
     group('Build', 'webBtn');
     group('Grow', 'engageBtn');
     switcher();

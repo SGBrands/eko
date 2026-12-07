@@ -878,3 +878,26 @@ html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle
 html body.cpanel-background .anl :is(.anl-tab.anl-on) :is(*):not(.anl-tab-i):not(#nomi-boost) { color: var(--nomi-ink) !important; }
 /* Selected rows and hovers that were lilac */
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost):not(#nomi-boost-2):hover { background: var(--nomi-hover) !important; }
+
+/* ===== Gradient family across the app (Dec 7): one mix per section, used only for its accent moments ===== */
+html body.cpanel-background { --nomi-grad: var(--nomi-grad-bloom); --nomi-grad-on: var(--nomi-ink); --nomi-grad-on-muted: #3a2f3e; }
+html body.cpanel-background[data-nomi-section="home"],
+html body.cpanel-background[data-nomi-section="email"] { --nomi-grad: var(--nomi-grad-bloom); }
+html body.cpanel-background[data-nomi-section="editor"],
+html body.cpanel-background[data-nomi-section="portals"] { --nomi-grad: var(--nomi-grad-lagoon); }
+html body.cpanel-background[data-nomi-section="store"],
+html body.cpanel-background[data-nomi-section="crm"] { --nomi-grad: var(--nomi-grad-sunrise); }
+html body.cpanel-background[data-nomi-section="appointments"],
+html body.cpanel-background[data-nomi-section="settings"] { --nomi-grad: var(--nomi-grad-dusk); --nomi-grad-on: #fdf6e4; --nomi-grad-on-muted: #eadff0; }
+/* 1. Section menu header: title and description on the section's mix */
+html body.cpanel-background .nomi-menuhead { margin: 0 0 16px; padding: 18px 16px 16px; border: 1px solid var(--nomi-ink); border-radius: 16px; background: var(--nomi-grad); box-sizing: border-box; }
+html body.cpanel-background .nomi-menuhead > h3:not(#nomi-boost) { margin: 0 0 6px !important; color: var(--nomi-grad-on) !important; }
+html body.cpanel-background .nomi-menuhead > :is(span, p):not(#nomi-boost) { margin: 0 !important; color: var(--nomi-grad-on-muted) !important; }
+/* 2. Key stat tile (home, store and funnel analytics; portal analytics): the section's mix */
+html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost):not(#nomi-boost-2),
+html body.cpanel-background .anl-tabs .anl-tab.anl-on:not(#nomi-boost):not(#nomi-boost-2),
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child:not(#nomi-boost):not(#nomi-boost-2):not(#nomi-boost-3) { background: var(--nomi-grad) !important; border: 1px solid var(--nomi-ink) !important; }
+html body.cpanel-background .anl .anl-tab.anl-on :not(.anl-tab-i):not(#nomi-boost):not(#nomi-boost-2),
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child :is(h2, h3, b, span):not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-grad-on) !important; }
+/* 3. Empty states rest on the Soft mix */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .no-data-box:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-grad-soft) !important; border-color: var(--nomi-ink) !important; }
