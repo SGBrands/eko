@@ -1,20 +1,23 @@
-/* ===== NOMI palette A: plum and violet (Make + VOUS + INDIE) ===== */
+/* ===== NOMI palette A+ (Dec 7): plum sidebar, cream ground, yellow highlighter, violet for the main action only, INDIE wash for super accents ===== */
 html:root:root {
   --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
   --nomi-ink-muted: #69586c;    /* secondary text */
   --nomi-ink-faint: #9a8c9c;
-  --nomi-canvas: #f4efe6;       /* warm sand page background */
+  --nomi-canvas: #fdf6e4;       /* cream page background (mood board) */
   --nomi-paper: #ffffff;        /* cards, panels, top bar */
   --nomi-cream: #f4efe6;        /* text on the plum sidebar */
-  --nomi-line: #e2d9ea;
-  --nomi-line-soft: #f1ebf5;
+  --nomi-line: #e5dccd;          /* warm hairline */
+  --nomi-line-soft: #f2ebdf;
   --nomi-tint: #faf6f0;          /* warm fill inside white cards (replaces Simvoly's cool greys) */
-  --nomi-row-on: #f4ecfc;     /* selected list item */
-  --nomi-chip: #ede5f3;
+  --nomi-row-on: #fcf1c9;     /* selected list item: light highlighter */
+  --nomi-chip: #f3ecdf;
   --nomi-signal: #8f4bd2;       /* violet: the one primary action */
   --nomi-signal-press: #7a3bbb;
   --nomi-on-signal: #ffffff;
-  --nomi-highlight: #e9dcfb;    /* lavender: where you are */
+  --nomi-highlight: #f8e7a6;    /* yellow highlighter: where you are */
+  --nomi-hover: #f7f0e3;        /* hover on white rows and secondary buttons */
+  /* INDIE wash: only for super-accent boxes (key stat, NOMI-U, login/onboarding) */
+  --nomi-indie: radial-gradient(at 0% 0%, #6fe3ee 0, transparent 60%), radial-gradient(at 100% 0%, #ede15b 0, transparent 60%), radial-gradient(at 100% 100%, #eb6672 0, transparent 60%), radial-gradient(at 0% 100%, #7c88f5 0, transparent 60%), #a577d8;
   --nomi-on-ink-muted: #c9bdd2;
   --nomi-ink-hover: #33263d;
   --nomi-ink-border: #4a3a54;
@@ -805,13 +808,13 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a::after { display: none !important; content: none !important; }
   body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a:hover { background: var(--nomi-line-soft) !important; }
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.active,
-  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.selected { background: #e2d7ee !important; }
+  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.selected { background: var(--nomi-highlight) !important; }
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a,
   html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a i::before { color: var(--nomi-ink) !important; }
   body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a:hover,
-  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn:hover { background: #e6ddef !important; color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn:hover { background: var(--nomi-hover) !important; color: var(--nomi-ink) !important; }
   html body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active,
-  html body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn.active { background: #d8cce6 !important; color: var(--nomi-ink) !important; }
+  html body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn.active { background: var(--nomi-highlight) !important; color: var(--nomi-ink) !important; }
   html body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active svg,
   html body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active svg * { fill: var(--nomi-ink) !important; }
   /* AI assistant: a clear sparkle icon instead of the black blob */
@@ -873,7 +876,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link span { color: var(--nomi-ink) !important; font-size: 22px !important; }
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover { background: var(--nomi-line-soft) !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link,
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: #e2d7ee !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: var(--nomi-highlight) !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link span,
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active span { color: var(--nomi-ink) !important; }
   /* Panel: white card like the editor's Pages & Popups panel */
@@ -1360,7 +1363,7 @@ html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .flex.fle
 /* Discount row actions use the secondary button */
 html body.cpanel-background:not(.nomi-compact) td:has(> a.edit-coupon) { white-space: nowrap !important; }
 html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon) { display: inline-flex !important; align-items: center !important; height: 32px !important; padding: 0 12px !important; margin: 0 0 0 6px !important; border-radius: var(--nomi-radius-btn) !important; border: 1px solid var(--nomi-line) !important; background: #fff !important; color: var(--nomi-ink) !important; font: 500 13px/1 Archivo, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
-html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon):hover { background: var(--nomi-lav, #efe8f7) !important; }
+html body.cpanel-background:not(.nomi-compact) td > a:is(.edit-coupon, .disable-coupon, .enable-coupon):hover { background: var(--nomi-lav, var(--nomi-hover)) !important; }
 /* Draft and goal chips use the tag style */
 html body.cpanel-background:not(.nomi-compact) span.draft-status { display: inline-flex !important; align-items: center !important; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; background: #efedf2 !important; color: #6b6577 !important; font: 500 11px/1 "Spline Sans Mono", monospace !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
 html body.cpanel-background:not(.nomi-compact) td.mw-100 { max-width: none !important; white-space: nowrap !important; }
@@ -1421,7 +1424,7 @@ html body.cpanel-background.nomi-compact #inline-popup .pages-popups-header a.bi
 /* Editor › unsaved changes: back to eko's plain look (Discard and Save as text actions with their icons, no boxes, no extra arrow) */
 html body.cpanel-background.nomi-compact #websitePageSaveBtns:not(#nomi-boost) { align-items: center !important; gap: 4px !important; margin: 0 0 0 8px !important; padding-left: 8px !important; border-left: 1px solid var(--nomi-line) !important; }
 html body.cpanel-background.nomi-compact #websitePageSaveBtns > a:is(.discard-changes, .middle-button):not(#nomi-boost) { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 36px !important; width: auto !important; min-width: 0 !important; padding: 0 10px !important; margin: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: var(--nomi-radius-btn) !important; color: var(--nomi-ink) !important; font: 500 14px/1 var(--nomi-font-sans) !important; text-transform: none !important; }
-html body.cpanel-background.nomi-compact #websitePageSaveBtns > a:is(.discard-changes, .middle-button):not(#nomi-boost):hover { background: #f1ecf6 !important; }
+html body.cpanel-background.nomi-compact #websitePageSaveBtns > a:is(.discard-changes, .middle-button):not(#nomi-boost):hover { background: var(--nomi-hover) !important; }
 html body.cpanel-background.nomi-compact #websitePageSaveBtns > a.discard-changes:not(#nomi-boost) :is(i, .fa) { color: #d9534f !important; }
 html body.cpanel-background.nomi-compact #websitePageSaveBtns > a:not(#nomi-boost) .material-icons { font-size: 20px !important; color: inherit !important; }
 html body.cpanel-background.nomi-compact #websitePageSaveBtns > a.save-more:not(#nomi-boost) { display: none !important; }
@@ -1474,7 +1477,7 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table:not(.
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table:not(.fc-scrollgrid):not([class*="calendar"]):not(.email-builder-content *) :is(th, td):last-child:not(#nomi-boost) { padding-right: 20px !important; }
 /* Row icon actions (delete, settings) are 32px icon buttons next to the text buttons */
 html body.cpanel-background:not(.nomi-compact) td > a.delete-coupon:not(#nomi-boost) { display: inline-grid !important; place-items: center !important; width: 32px !important; height: 32px !important; border-radius: var(--nomi-radius-btn) !important; color: var(--nomi-ink-muted) !important; vertical-align: middle !important; }
-html body.cpanel-background:not(.nomi-compact) td > a.delete-coupon:not(#nomi-boost):hover { background: #f1ecf6 !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) td > a.delete-coupon:not(#nomi-boost):hover { background: var(--nomi-hover) !important; color: var(--nomi-ink) !important; }
 html body.cpanel-background:not(.nomi-compact) td:has(> a.delete-coupon):not(#nomi-boost) { padding-top: 0 !important; padding-bottom: 0 !important; width: 52px !important; }
 
 /* 3. Wrappers are not cards: no outlines on page wrappers; empty states are white cards */
@@ -1631,7 +1634,7 @@ html body.cpanel-background:not(.nomi-compact) .main-content-wrapper:has(.admin-
    Same pieces as /me/website: white tool rail of Material icons beside a sand gutter, a flush viewport,
    floating side panels next to the rail (no dimming), and the funnel-analytics look for portal analytics. */
 html body.cpanel-background:not(.nomi-compact):has(.admin-circle-wrapper) { --nomi-ptop: 48px; }
-html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper:not(#nomi-boost) { background: #f4efe6 !important; }
+html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper:not(#nomi-boost) { background: var(--nomi-canvas) !important; }
 
 /* Top bar: white, buttons with the same icon set and spacing as the Editor's top bar */
 html body.cpanel-background:not(.nomi-compact) .admin-circle-wrapper > .advanced-buttons-wrapper:not(#nomi-boost) { flex: none !important; width: 100% !important; height: 48px !important; padding: 0 12px !important; margin: 0 !important; background: #fff !important; border-bottom: 1px solid var(--nomi-line) !important; box-sizing: border-box !important; }
@@ -1641,7 +1644,7 @@ html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inne
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper > .inner-wrapper > .flex-1:last-child:not(#nomi-boost) { flex: none !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper :is(.flex-1, .flex-none) > *:not(#nomi-boost) { margin: 0 !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost) { float: none !important; width: auto !important; min-width: 36px !important; height: 36px !important; padding: 0 14px 0 12px !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; border: 1px solid var(--nomi-line) !important; border-radius: var(--nomi-radius-btn) !important; background: #fff !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; box-sizing: border-box !important; }
-html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost):hover { background: #f6f1f8 !important; }
+html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost):hover { background: var(--nomi-hover) !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button[aria-label^="More"]:not(#nomi-boost) { width: 36px !important; padding: 0 !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button > :not(.nomi-btn-label):not(#nomi-boost) { display: none !important; }
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button[aria-label]::before { font: 400 18px/1 "Material Icons Outlined"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; color: var(--nomi-ink); flex: none; }
@@ -1758,7 +1761,7 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory:not(#nomi-boost
 html body.cpanel-background #inline-popup .addWidgetsSubCategory > .addWidgetsSubCategoryTitle:not(#nomi-boost) { grid-column: 1 / -1 !important; float: none !important; width: auto !important; margin: 12px 0 0 !important; padding: 0 !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory > .addWidgetsSubCategoryTitle span:not(#nomi-boost) { padding: 0 !important; font: 600 14px/1.2 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; letter-spacing: 0 !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost) { float: none !important; width: auto !important; height: 92px !important; margin: 0 !important; padding: 12px 6px 10px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 8px !important; border: 1px solid var(--nomi-line) !important; border-radius: 12px !important; background: #fff !important; box-shadow: none !important; box-sizing: border-box !important; overflow: hidden !important; }
-html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):hover { border-color: var(--nomi-signal) !important; background: #faf6fd !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):hover { border-color: var(--nomi-signal) !important; background: var(--nomi-hover) !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > div:not(#nomi-boost) { position: relative !important; flex: none !important; width: 28px !important; height: 28px !important; margin: 0 !important; display: grid !important; place-items: center !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > div::before { position: static !important; left: auto !important; top: auto !important; font: 400 24px/1 "Material Icons Outlined" !important; font-feature-settings: "liga" !important; color: var(--nomi-ink) !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .case-study-icon::before { content: "cases"; }
@@ -1766,6 +1769,21 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > 
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost) { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; font: 500 12px/1.25 var(--nomi-font-sans) !important; letter-spacing: 0 !important; text-align: center !important; text-transform: none !important; color: var(--nomi-ink) !important; white-space: normal !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):not(#nomi-boost-2) { height: 100px !important; gap: 6px !important; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost):not(#nomi-boost-2) { -webkit-line-clamp: 3 !important; }
+
+/* ===== Dec 7 color pass: back to the mood board =====
+   Yellow highlighter for "where you are", cream ground, warm lines, violet only for the main action,
+   the INDIE wash only on super-accent boxes (the key stat tile, NOMI-U). */
+/* NOMI-U button: the INDIE wash with ink text */
+html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) { background: var(--nomi-indie) !important; border: 0 !important; }
+html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost):hover { background: var(--nomi-indie) !important; filter: saturate(1.15) brightness(1.03); }
+html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) * { color: var(--nomi-ink) !important; font-weight: 700 !important; }
+/* Key stat tile (first tile of funnel and store analytics, portal analytics): the INDIE wash, ink border */
+html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost),
+html body.cpanel-background .anl-tabs .anl-tab.anl-on:not(#nomi-boost),
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-indie) !important; border: 1px solid var(--nomi-ink) !important; }
+html body.cpanel-background .anl :is(.anl-tab.anl-on) :is(*):not(.anl-tab-i):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+/* Selected rows and hovers that were lilac */
+html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost):not(#nomi-boost-2):hover { background: var(--nomi-hover) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {

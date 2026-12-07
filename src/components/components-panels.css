@@ -49,7 +49,7 @@
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link span { color: var(--nomi-ink) !important; font-size: 22px !important; }
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link:hover { background: var(--nomi-line-soft) !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link,
-  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: #e2d7ee !important; }
+  #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active { background: var(--nomi-highlight) !important; }
   #inline-popup .funnels-popup ul.engage-main-nav li.active .engage-main-link span,
   #inline-popup .funnels-popup ul.engage-main-nav .engage-main-link.active span { color: var(--nomi-ink) !important; }
   /* Panel: white card like the editor's Pages & Popups panel */
