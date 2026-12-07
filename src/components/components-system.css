@@ -866,10 +866,10 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > 
 
 /* ===== Dec 7 color pass: back to the mood board =====
    Yellow highlighter for "where you are", cream ground, warm lines, violet only for the main action,
-   the INDIE wash only on super-accent boxes (the key stat tile, NOMI-U). */
+   the gradient family only on super-accent boxes: Bloom on the key stat tile, Lagoon on NOMI-U. */
 /* NOMI-U button: the INDIE wash with ink text */
-html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) { background: var(--nomi-indie) !important; border: 0 !important; }
-html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost):hover { background: var(--nomi-indie) !important; filter: saturate(1.15) brightness(1.03); }
+html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) { background: var(--nomi-grad-lagoon) !important; border: 0 !important; }
+html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost):hover { background: var(--nomi-grad-lagoon) !important; filter: saturate(1.15) brightness(1.03); }
 html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) * { color: var(--nomi-ink) !important; font-weight: 700 !important; }
 /* Key stat tile (first tile of funnel and store analytics, portal analytics): the INDIE wash, ink border */
 html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost),

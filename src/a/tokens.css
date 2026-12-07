@@ -16,8 +16,14 @@ html:root:root {
   --nomi-on-signal: #ffffff;
   --nomi-highlight: #f8e7a6;    /* yellow highlighter: where you are */
   --nomi-hover: #f7f0e3;        /* hover on white rows and secondary buttons */
-  /* INDIE wash: only for super-accent boxes (key stat, NOMI-U, login/onboarding) */
-  --nomi-indie: radial-gradient(at 0% 0%, #6fe3ee 0, transparent 60%), radial-gradient(at 100% 0%, #ede15b 0, transparent 60%), radial-gradient(at 100% 100%, #eb6672 0, transparent 60%), radial-gradient(at 0% 100%, #7c88f5 0, transparent 60%), #a577d8;
+  /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
+     In the app only Bloom (key stat tile) and Lagoon (NOMI-U). Sunrise, Dusk and Soft are for email, website and brand goods. */
+  --nomi-grad-bloom: radial-gradient(60% 70% at 0% 40%, #7c88f5 0%, transparent 70%), radial-gradient(50% 60% at 25% 0%, #eb6672 0%, transparent 70%), linear-gradient(135deg, #e96f86 0%, #f09a62 45%, #ede15b 100%);
+  --nomi-grad-lagoon: radial-gradient(55% 65% at 100% 0%, #ede15b 0%, transparent 70%), linear-gradient(135deg, #6fe3ee 0%, #7c88f5 55%, #a577d8 100%);
+  --nomi-grad-sunrise: radial-gradient(50% 60% at 0% 0%, #6fe3ee 0%, transparent 70%), linear-gradient(160deg, #ede15b 0%, #f2a25c 45%, #eb6672 100%);
+  --nomi-grad-dusk: radial-gradient(60% 70% at 100% 0%, #eb6672 0%, transparent 70%), radial-gradient(50% 60% at 100% 100%, #7c88f5 0%, transparent 70%), linear-gradient(135deg, #261b2c 0%, #5a2f86 60%, #a577d8 100%);
+  --nomi-grad-soft: radial-gradient(60% 70% at 100% 100%, #e7defb 0%, transparent 70%), linear-gradient(160deg, #fdf0c4 0%, #f9d9c4 50%, #f6c9cf 100%);
+  --nomi-indie: var(--nomi-grad-bloom);
   --nomi-on-ink-muted: #c9bdd2;
   --nomi-ink-hover: #33263d;
   --nomi-ink-border: #4a3a54;
