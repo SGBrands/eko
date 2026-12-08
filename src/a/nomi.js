@@ -645,6 +645,8 @@
   function widgetNames() {
     var pop = document.getElementById('inline-popup');
     if (!pop) return;
+    var head = pop.querySelector('.addWidgetsWindow > .cpanel-popup-title > span');
+    if (head && !head.children.length && head.textContent.trim() !== 'Elements') head.textContent = 'Elements';
     pop.querySelectorAll('.addWidgetsSubCategory .widget-item > span, .addWidgetsSubCategoryTitle span').forEach(function (s) {
       if (s.children.length) return;
       var key = s.textContent.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -655,7 +657,7 @@
   var hasFrame = 0;
   function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); }); }
   /* Some panels switch views with a class change, which the page observer does not see: re-tag after clicks */
-  document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); }, true);
+  document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); setTimeout(queueHasTags, 400); }, true);
 
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;

@@ -876,6 +876,7 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:ho
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost):not(#nomi-boost-2) { -webkit-line-clamp: 2 !important; font-weight: 600 !important; line-height: 1.2 !important; padding-bottom: 1px !important; }
 /* Panel title: a 56px header row like the other side panels, left aligned, above the list when it scrolls */
 html body.cpanel-background .cpanel-popup .addWidgetsWindow > .cpanel-popup-title:not(#nomi-boost) { position: relative !important; z-index: 3 !important; height: 56px !important; padding: 0 20px !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; text-align: left !important; background: #fff !important; border-bottom: 1px solid var(--nomi-line-soft) !important; box-sizing: border-box !important; }
+html body.cpanel-background .cpanel-popup .addWidgetsWindow > .cpanel-popup-title > span::before { content: none !important; display: none !important; }
 html body.cpanel-background .cpanel-popup .addWidgetsWindow > .cpanel-popup-title > span:not(#nomi-boost) { font: 700 18px/1.2 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
 /* clearer icons where eko's pick did not say what the element is */
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .text-icon::before { content: "notes"; }
