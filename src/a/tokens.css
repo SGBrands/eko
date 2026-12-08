@@ -35,7 +35,7 @@ html:root:root {
   /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
   --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
   --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
-  --nomi-cyan-line: #9fe3eb;
+  --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #2fb3c4;
   --nomi-success: #1f7a4c;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
   --nomi-select: #7c88f5;

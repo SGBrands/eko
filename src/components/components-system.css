@@ -918,3 +918,27 @@ html body.cpanel-background .nomi-sw__tile:not(#nomi-boost) { background: var(--
 html body.cpanel-background :is(.nomi-pill.is-primary, .nomi-welcome .is-primary):hover { color: var(--nomi-on-signal) !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.blue-text:not(.middle-button):not(#nomi-boost) { color: var(--nomi-accent-ink) !important; }
 html body.cpanel-background :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--nomi-accent) !important; outline-offset: 2px; }
+
+/* ===== Editor, tablet and phone views (Dec 8): the page sits as a sheet on the beige canvas, eko's black pill
+   buttons become one white card of tools, the "phone/tablet only" markers become white chips ===== */
+html body.cpanel-background.nomi-compact .working-area-wrapper:is(.mobile-view, .tablet-view) .working-area:not(#nomi-boost) { padding-top: 20px !important; }
+html body.cpanel-background.nomi-compact .working-area-wrapper:is(.mobile-view, .tablet-view) .working-area > .theme > .page-layout:not(#nomi-boost) { box-shadow: 0 0 0 1px var(--nomi-line), 0 16px 40px rgba(38, 27, 44, .10) !important; }
+html body.cpanel-background.nomi-compact .mobile-header-edit-actions:not(#nomi-boost) { gap: 2px !important; padding: 6px !important; height: auto !important; background: #fff !important; border: 1px solid var(--nomi-line) !important; border-radius: 14px !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .10) !important; }
+html body.cpanel-background.nomi-compact .mobile-header-edit-actions > button:not(#nomi-boost) { height: 36px !important; margin: 0 !important; padding: 0 12px !important; border: 0 !important; border-radius: 10px !important; background: transparent !important; color: var(--nomi-ink) !important; box-shadow: none !important; justify-content: flex-start !important; font: 600 13px/1 var(--nomi-font-sans) !important; }
+html body.cpanel-background.nomi-compact .mobile-header-edit-actions > button:hover:not(#nomi-boost) { background: var(--nomi-hover) !important; }
+html body.cpanel-background.nomi-compact .mobile-header-edit-actions > button *:not(#nomi-boost) { color: var(--nomi-ink) !important; font: inherit !important; }
+html body.cpanel-background.nomi-compact .working-area-wrapper .widget:is(.mobile-only, .tablet-only, .desktop-only)::after { background: #fff !important; color: var(--nomi-signal) !important; box-shadow: 0 0 0 1px var(--nomi-line), 0 2px 6px rgba(38, 27, 44, .10) !important; border-radius: 8px !important; }
+/* Builder controls in NOMI colors (every view): eko's green and coral become cyan, plum and sunshine */
+html body.cpanel-background.nomi-compact .working-area .grid-row:hover:not(#nomi-boost) { box-shadow: inset 0 0 0 2px var(--nomi-cyan-strong) !important; }
+html body.cpanel-background.nomi-compact .working-area .widget-settings.bottom-nav > a.system-bg-color:not(#nomi-boost) { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; border-radius: 10px !important; font: 600 13px/32px var(--nomi-font-sans) !important; height: 32px !important; padding: 0 14px !important; box-shadow: 0 4px 12px rgba(38, 27, 44, .16) !important; }
+html body.cpanel-background.nomi-compact .working-area .hidden-area-badge:not(#nomi-boost) { background: var(--nomi-sun) !important; color: var(--nomi-sun-ink) !important; border-radius: 6px !important; font: 600 11px/1 var(--nomi-font-mono) !important; letter-spacing: .04em !important; padding: 5px 8px !important; }
+html body.cpanel-background.nomi-compact .working-area .mobile-only-badge:not(#nomi-boost) { background: #fff !important; color: var(--nomi-signal) !important; box-shadow: 0 0 0 1px var(--nomi-line) !important; border-radius: 8px !important; }
+/* Section device controls (show on phone / tablet, stretched, reverse columns) */
+html body.cpanel-background.nomi-compact .mobile-controls .mobile-view-buttons > a:not(.disabled):not(#nomi-boost) { width: 40px !important; height: 40px !important; display: inline-grid !important; place-items: center !important; margin: 0 6px 0 0 !important; background: #fff !important; border: 1px solid var(--nomi-line) !important; border-radius: 10px !important; box-shadow: 0 2px 6px rgba(38, 27, 44, .06) !important; }
+html body.cpanel-background.nomi-compact .mobile-controls .mobile-view-buttons > a > i:not(#nomi-boost) { color: var(--nomi-signal) !important; font-size: 20px !important; width: auto !important; height: auto !important; line-height: 1 !important; }
+html body.cpanel-background.nomi-compact .mobile-controls .mobile-view-buttons > a:not(.disabled):hover:not(#nomi-boost) { background: var(--nomi-hover) !important; }
+html body.cpanel-background.nomi-compact .phone-hidden .mobile-controls .phone-view-icon:not(#nomi-boost),
+html body.cpanel-background.nomi-compact .tablet-hidden .mobile-controls .tablet-view-icon:not(#nomi-boost) { background: var(--nomi-sun) !important; border-color: var(--nomi-sun) !important; }
+html body.cpanel-background.nomi-compact .mobile-controls label.css-label:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; font: 500 12px/24px var(--nomi-font-sans) !important; }
+html body.cpanel-background.nomi-compact .mobile-controls input.css-checkbox:checked + label.css-label::after { background-color: var(--nomi-signal) !important; }
+html body.cpanel-background.nomi-compact .mobile-controls input.css-checkbox:not(:checked) + label.css-label::after { background-color: #fff !important; box-shadow: inset 0 0 0 1.5px var(--nomi-line) !important; }
