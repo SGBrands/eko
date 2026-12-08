@@ -898,3 +898,8 @@ html body.cpanel-background:not(.nomi-compact) .top-background a.middle-button.c
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: #fff !important; }
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) * { color: #fff !important; }
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost):hover { background: var(--nomi-signal-press) !important; }
+/* Main buttons are plum (Dec 7); violet is a small accent */
+html body.cpanel-background .nomi-sw__tile:not(#nomi-boost) { background: var(--nomi-accent) !important; color: #fff !important; }
+html body.cpanel-background :is(.nomi-pill.is-primary, .nomi-welcome .is-primary):hover { color: var(--nomi-on-signal) !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.blue-text:not(.middle-button):not(#nomi-boost) { color: var(--nomi-accent-ink) !important; }
+html body.cpanel-background :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--nomi-accent) !important; outline-offset: 2px; }

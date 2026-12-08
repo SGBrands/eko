@@ -11,9 +11,9 @@ html:root:root {
   --nomi-tint: #f7f5f1; /* warm fill inside white cards */
   --nomi-row-on: #e3f7f9; /* selected list item: soft cyan */
   --nomi-chip: #f3f0eb;
-  --nomi-signal: #8f4bd2;       /* violet: the one primary action */
-  --nomi-signal-press: #7a3bbb;
-  --nomi-on-signal: #ffffff;
+  --nomi-signal: #261b2c; /* plum: the main action (Dec 7: violet became a small accent) */
+  --nomi-signal-press: #3e2e48;
+  --nomi-on-signal: #fdf6e4;
   --nomi-highlight: #d6f4f7; /* cyan: where you are */
   --nomi-hover: #f5f2ed; /* hover on white rows and secondary buttons */
   /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
@@ -30,6 +30,8 @@ html:root:root {
   --nomi-coral: #eb6672;  --nomi-coral-soft: #fde3e5;  --nomi-coral-ink: #8c2530;
   --nomi-periwinkle: #7c88f5; --nomi-periwinkle-soft: #e3e6fd; --nomi-periwinkle-ink: #2e3a99;
   --nomi-violet: #a577d8;
+  --nomi-accent: #8f4bd2;        /* violet, small accent only: text links, workspace tile, AI sparkle, focus */
+  --nomi-accent-ink: #6a32a8;
   /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
   --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
   --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
@@ -44,7 +46,7 @@ html:root:root {
   --nomi-radius-pill: 10px;
   /* eko's own variables follow the palette */
   --globalButton: var(--nomi-signal);
-  --globalBlue: var(--nomi-signal);
+  --globalBlue: var(--nomi-accent);
   --widgetshadow: 0 0 0 2px #7c88f5;
   --widgetcolor: #7c88f5;
 }
@@ -829,7 +831,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   /* AI assistant: a clear sparkle icon instead of the black blob */
   body.cpanel-background.nomi-compact #agenticAiChatSmall svg { display: none !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall { width: 40px !important; height: 40px !important; }
-  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a#agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-signal) !important; background: none !important; width: auto !important; height: auto !important; }
+  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a#agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-accent) !important; background: none !important; width: auto !important; height: auto !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall::after { display: none !important; content: none !important; }
 }
 
@@ -1813,6 +1815,10 @@ html body.cpanel-background:not(.nomi-compact) .top-background a.middle-button.c
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: #fff !important; }
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) * { color: #fff !important; }
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost):hover { background: var(--nomi-signal-press) !important; color: var(--nomi-on-signal) !important; }
+/* Main buttons are plum (Dec 7); violet is a small accent */
+html body.cpanel-background .nomi-sw__tile:not(#nomi-boost) { background: var(--nomi-accent) !important; color: #fff !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.blue-text:not(.middle-button):not(#nomi-boost) { color: var(--nomi-accent-ink) !important; }
+html body.cpanel-background :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--nomi-accent) !important; outline-offset: 2px; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {

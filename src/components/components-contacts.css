@@ -17,7 +17,7 @@ body.cpanel-background .top-background h2.crm-title.crm-title-bigger { font-fami
 body.cpanel-background .top-background h2.crm-title:not(.crm-title-bigger) { font: 500 13px var(--nomi-font-mono) !important; color: var(--nomi-ink-muted) !important; }
 
 /* Primary action: NOMI yellow pill with an ink border */
-body.cpanel-background .top-background a.middle-button.blue { background: var(--nomi-signal) !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 40px !important; padding: 0 20px !important; font-weight: 600 !important; display: inline-flex !important; align-items: center; box-shadow: none !important; }
+body.cpanel-background .top-background a.middle-button.blue { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; border: 1px solid var(--nomi-signal) !important; border-radius: 999px !important; height: 40px !important; padding: 0 20px !important; font-weight: 600 !important; display: inline-flex !important; align-items: center; box-shadow: none !important; }
 body.cpanel-background .top-background a.middle-button.blue:hover { background: var(--nomi-signal-press) !important; }
 body.cpanel-background .top-background a.middle-button.blue * { color: var(--nomi-ink) !important; }
 

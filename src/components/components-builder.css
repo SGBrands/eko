@@ -192,6 +192,6 @@
   /* AI assistant: a clear sparkle icon instead of the black blob */
   body.cpanel-background.nomi-compact #agenticAiChatSmall svg { display: none !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall { width: 40px !important; height: 40px !important; }
-  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a#agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-signal) !important; background: none !important; width: auto !important; height: auto !important; }
+  html body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a#agenticAiChatSmall::before { content: "auto_awesome" !important; display: block !important; position: static !important; font-family: "Material Icons Outlined"; font-size: 22px; line-height: 1; font-weight: 400; font-feature-settings: "liga"; color: var(--nomi-accent) !important; background: none !important; width: auto !important; height: auto !important; }
   body.cpanel-background.nomi-compact #agenticAiChatSmall::after { display: none !important; content: none !important; }
 }
