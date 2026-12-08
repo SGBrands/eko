@@ -598,8 +598,16 @@
     });
   }
 
+  /* Page tags set once per change, so the stylesheet never has to search the whole page (body:has() froze the editor for ~40s) */
+  function pageTags() {
+    var b = document.body;
+    b.classList.toggle('nomi-portal-ed', !!document.querySelector('.admin-circle-wrapper'));
+    b.classList.toggle('nomi-subnav-view', !!document.querySelector('body > .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)'));
+  }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
+    pageTags();
     compact();
     railToggle();
     sectionMark();
