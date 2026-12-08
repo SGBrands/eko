@@ -643,11 +643,10 @@
     leadgeneration: 'Lead generation', buildermainsiteonly: 'Builder (main site only)'
   };
   function widgetNames() {
-    var pop = document.getElementById('inline-popup');
-    if (!pop) return;
-    var head = pop.querySelector('.addWidgetsWindow > .cpanel-popup-title > span');
-    if (head && !head.children.length && head.textContent.trim() !== 'Elements') head.textContent = 'Elements';
-    pop.querySelectorAll('.addWidgetsSubCategory .widget-item > span, .addWidgetsSubCategoryTitle span').forEach(function (s) {
+    document.querySelectorAll('.addWidgetsWindow > .cpanel-popup-title > span').forEach(function (head) {
+      if (!head.children.length && head.textContent.trim() !== 'Elements') head.textContent = 'Elements';
+    });
+    document.querySelectorAll('.addWidgetsSubCategory .widget-item > span, .addWidgetsSubCategoryTitle span').forEach(function (s) {
       if (s.children.length) return;
       var key = s.textContent.toLowerCase().replace(/[^a-z0-9]/g, '');
       var next = WIDGET_NAMES[key];
