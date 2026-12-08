@@ -945,3 +945,6 @@ html body.cpanel-background.nomi-compact .tablet-hidden .mobile-controls .tablet
 html body.cpanel-background.nomi-compact .mobile-controls label.css-label:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; font: 500 12px/24px var(--nomi-font-sans) !important; }
 html body.cpanel-background.nomi-compact .mobile-controls input.css-checkbox:checked + label.css-label::after { background-color: var(--nomi-signal) !important; }
 html body.cpanel-background.nomi-compact .mobile-controls input.css-checkbox:not(:checked) + label.css-label::after { background-color: #fff !important; box-shadow: inset 0 0 0 1.5px var(--nomi-line) !important; }
+/* resize grips under a block: eko green, now cyan */
+html body.cpanel-background.nomi-compact .working-area .ui-resizable-handle.ui-resizable-s::before,
+html body.cpanel-background.nomi-compact .working-area .ui-resizable-handle.ui-resizable-s::after { background-color: var(--nomi-cyan-line) !important; border-radius: 3px !important; }
