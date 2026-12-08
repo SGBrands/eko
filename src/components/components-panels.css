@@ -8,12 +8,12 @@
   html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup .inline-popup-content { width: 100% !important; height: 100% !important; }
   #inline-popup .switch-popup-wrapper h2 { font: 700 20px/28px var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; text-align: left !important; padding-left: 20px !important; }
   /* Search and Create a Funnel on one full-width row (eko lays this slide out as a grid) */
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; }
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .search-funnel-search-wrapper { grid-column: 1; grid-row: 1; float: none !important; width: auto !important; padding: 0 0 0 16px !important; margin: 0 0 15px !important; }
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 { grid-column: 2; grid-row: 1; float: none !important; display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 > * { float: none !important; position: static !important; margin: 0 !important; width: auto !important; }
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > .col20.flex-none.mb-15 > .none-soft { display: none !important; }
-  #inline-popup .cpanel-popup-slide:has(> .search-funnel-search-wrapper) > :not(.search-funnel-search-wrapper):not(.col20.flex-none.mb-15) { grid-column: 1 / -1; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide > .search-funnel-search-wrapper { grid-column: 1; grid-row: 1; float: none !important; width: auto !important; padding: 0 0 0 16px !important; margin: 0 0 15px !important; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide > .col20.flex-none.mb-15 { grid-column: 2; grid-row: 1; float: none !important; display: flex !important; align-items: center; gap: 8px; width: auto !important; padding: 0 16px 0 0 !important; margin: 0 0 15px !important; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide > .col20.flex-none.mb-15 > * { float: none !important; position: static !important; margin: 0 !important; width: auto !important; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide > .col20.flex-none.mb-15 > .none-soft { display: none !important; }
+  #inline-popup .cpanel-popup-slide.nomi-searchslide > :not(.search-funnel-search-wrapper):not(.col20.flex-none.mb-15) { grid-column: 1 / -1; }
   #inline-popup .search-funnel-search-wrapper > .col20 { width: 100% !important; float: none !important; }
   #inline-popup .search-funnel-search-wrapper .funnel-search-wrapper { width: 100% !important; margin: 0 !important; height: 36px !important; border-radius: 999px !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-sizing: border-box; }
   /* eko sizes this panel's slides at 600px with inline styles; at 420px, remap the slide positions */
@@ -71,7 +71,7 @@
   body.cpanel-background a.middle-button.gray * { color: var(--nomi-ink) !important; }
   body.cpanel-background a.middle-button.gray:hover { border-color: var(--nomi-ink) !important; }
   /* Funnel details header: the Options button is icon only (three dots) */
-  #inline-popup .funnels-header a.middle-button.gray:has(.material-icons-outlined) { width: 36px !important; padding: 0 !important; font-size: 0 !important; gap: 0; }
-  #inline-popup .funnels-header a.middle-button.gray:has(.material-icons-outlined) .material-icons-outlined { margin: 0 !important; font-size: 20px !important; }
+  #inline-popup .funnels-header a.middle-button.gray.nomi-iconbtn { width: 36px !important; padding: 0 !important; font-size: 0 !important; gap: 0; }
+  #inline-popup .funnels-header a.middle-button.gray.nomi-iconbtn .material-icons-outlined { margin: 0 !important; font-size: 20px !important; }
   body.cpanel-background a.small-button { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; font: 600 13px/1 var(--nomi-font-sans) !important; text-transform: none !important; box-shadow: none !important; }
 }

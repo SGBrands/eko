@@ -196,7 +196,7 @@ html:root:root { --nomi-canvas: #fdf6e4; }
   body.cpanel-background .top-background-wrapper .text-wrapper > .f-right.flex-centered { display: contents !important; }
   body.cpanel-background .top-background-wrapper .text-wrapper > .f-right.flex-centered > a.crm-option { order: 9; }
   body.cpanel-background .top-background-wrapper a.crm-option { height: 32px !important; padding: 0 14px !important; margin: 0 !important; display: inline-flex !important; align-items: center; gap: 6px; font: 600 13px/1 var(--nomi-font-sans) !important; border: 1px solid var(--nomi-line) !important; background: var(--nomi-paper) !important; border-radius: 999px !important; color: var(--nomi-ink) !important; box-sizing: border-box; float: none !important; }
-  body.cpanel-background .top-background-wrapper a.crm-option:has(svg) { padding-right: 32px !important; }
+  body.cpanel-background .top-background-wrapper a.crm-option.nomi-has-svg { padding-right: 32px !important; }
   body.cpanel-background .top-background-wrapper a.crm-option:hover { border-color: var(--nomi-ink) !important; }
   body.cpanel-background .top-background-wrapper a.crm-option i.fa-tag::before { content: "sell"; font-family: "Material Icons Outlined"; font-size: 16px; font-feature-settings: "liga"; }
 

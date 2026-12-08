@@ -44,7 +44,7 @@ body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.m
 body.cpanel-background .top-background-wrapper .top-background .text-wrapper a.middle-button.blue * { color: var(--nomi-ink) !important; fill: var(--nomi-ink) !important; }
 body.cpanel-background .top-background-wrapper .mobile-filter a.filter-option.add-filter { background: transparent !important; color: var(--nomi-ink-muted) !important; border: 1px dashed var(--nomi-ink-faint) !important; border-radius: 999px !important; font-family: var(--globalFont) !important; }
 body.cpanel-background .mobile-filter { background: transparent !important; }
-body.cpanel-background a.crm-option:has(svg) { padding-right: 32px !important; position: relative; }
+body.cpanel-background a.crm-option.nomi-has-svg { padding-right: 32px !important; position: relative; }
 body.cpanel-background .top-background h2.crm-title i.fa-circle { font-size: 5px !important; color: var(--nomi-ink-faint) !important; vertical-align: middle; }
 body.cpanel-background .filter-nav a.small-button.with-icon.blue { background: transparent !important; color: var(--nomi-ink) !important; border: 1px solid var(--nomi-ink) !important; border-radius: 999px !important; height: 34px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; justify-content: center; box-shadow: none !important; margin-left: 12px; }
 body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(--nomi-ink) !important; }

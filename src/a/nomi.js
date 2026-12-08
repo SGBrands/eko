@@ -603,6 +603,22 @@
     var b = document.body;
     b.classList.toggle('nomi-portal-ed', !!document.querySelector('.admin-circle-wrapper'));
     b.classList.toggle('nomi-subnav-view', !!document.querySelector('body > .main-content-wrapper > .working-area-wrapper:is(.store-view, .lms-view)'));
+    /* Element tags that replace :has() rules the editor paid for on every insert */
+    var tag = function (els, cls, test) { els.forEach(function (e) { var on = test(e); if (e.classList.contains(cls) !== on) e.classList.toggle(cls, on); }); };
+    tag(document.querySelectorAll('.top-background-wrapper .text-wrapper > div'), 'nomi-hgrp-title', function (e) { return !!e.querySelector('h1, h2'); });
+    tag(document.querySelectorAll('.top-background-wrapper .text-wrapper > div'), 'nomi-hgrp-right', function (e) { return !e.querySelector('h1, h2') && !!e.querySelector(':scope > .f-right'); });
+    document.querySelectorAll('#inline-popup .search-funnel-search-wrapper').forEach(function (w) {
+      var p = w.parentElement; if (!p) return;
+      if (p.matches('.cpanel-popup-slide') && !p.classList.contains('nomi-searchslide')) p.classList.add('nomi-searchslide');
+      if (p.tagName === 'DIV' && p.querySelector(':scope > a.middle-button') && !p.classList.contains('nomi-searchrow')) p.classList.add('nomi-searchrow');
+    });
+    document.querySelectorAll('.working-area-wrapper img.campaign-thumb-img').forEach(function (img) {
+      var td = img.parentElement, tr = img.closest('tr');
+      if (td && td.tagName === 'TD' && !td.classList.contains('nomi-thumbcell')) td.classList.add('nomi-thumbcell');
+      if (tr && !tr.classList.contains('nomi-thumbrow')) tr.classList.add('nomi-thumbrow');
+    });
+    tag(document.querySelectorAll('a.crm-option'), 'nomi-has-svg', function (e) { return !!e.querySelector('svg'); });
+    tag(document.querySelectorAll('#inline-popup .funnels-header a.middle-button.gray'), 'nomi-iconbtn', function (e) { return !!e.querySelector('.material-icons-outlined'); });
   }
 
   function run() {
