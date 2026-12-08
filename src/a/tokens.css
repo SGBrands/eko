@@ -38,7 +38,7 @@ html:root:root {
   --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #2fb3c4;
   --nomi-success: #1f7a4c;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
-  --nomi-select: #7c88f5;
+  --nomi-select: #eb6672;
   --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --nomi-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
   --nomi-radius-md: 12px;
@@ -47,6 +47,14 @@ html:root:root {
   /* eko's own variables follow the palette */
   --globalButton: var(--nomi-signal);
   --globalBlue: var(--nomi-accent);
-  --widgetshadow: 0 0 0 2px #7c88f5;
-  --widgetcolor: #7c88f5;
+  /* Editor levels, one color each (Dec 8): section = cyan, column = violet, element = coral */
+  --sectioncolor: #2fb3c4;
+  --sectionopaccolor: rgba(47, 179, 196, .5);
+  --sectionshadow: inset 0 0 0 2px #2fb3c4;
+  --colcolor: #8f4bd2;
+  --colopaccolor: rgba(143, 75, 210, .5);
+  --columnshadow: 0 0 0 2px #8f4bd2;
+  --columnopacshadow: 0 0 0 2px rgba(143, 75, 210, .3);
+  --widgetshadow: 0 0 0 2px #eb6672;
+  --widgetcolor: #eb6672;
 }

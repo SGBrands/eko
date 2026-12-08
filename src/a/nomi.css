@@ -38,7 +38,7 @@ html:root:root {
   --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #2fb3c4;
   --nomi-success: #1f7a4c;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
-  --nomi-select: #7c88f5;
+  --nomi-select: #eb6672;
   --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --nomi-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
   --nomi-radius-md: 12px;
@@ -47,8 +47,16 @@ html:root:root {
   /* eko's own variables follow the palette */
   --globalButton: var(--nomi-signal);
   --globalBlue: var(--nomi-accent);
-  --widgetshadow: 0 0 0 2px #7c88f5;
-  --widgetcolor: #7c88f5;
+  /* Editor levels, one color each (Dec 8): section = cyan, column = violet, element = coral */
+  --sectioncolor: #2fb3c4;
+  --sectionopaccolor: rgba(47, 179, 196, .5);
+  --sectionshadow: inset 0 0 0 2px #2fb3c4;
+  --colcolor: #8f4bd2;
+  --colopaccolor: rgba(143, 75, 210, .5);
+  --columnshadow: 0 0 0 2px #8f4bd2;
+  --columnopacshadow: 0 0 0 2px rgba(143, 75, 210, .3);
+  --widgetshadow: 0 0 0 2px #eb6672;
+  --widgetcolor: #eb6672;
 }
 
 
@@ -1852,7 +1860,7 @@ html body.cpanel-background.nomi-compact .mobile-header-edit-actions > button:ho
 html body.cpanel-background.nomi-compact .mobile-header-edit-actions > button *:not(#nomi-boost) { color: var(--nomi-ink) !important; font: inherit !important; }
 html body.cpanel-background.nomi-compact .working-area-wrapper .widget:is(.mobile-only, .tablet-only, .desktop-only)::after { background: #fff !important; color: var(--nomi-signal) !important; box-shadow: 0 0 0 1px var(--nomi-line), 0 2px 6px rgba(38, 27, 44, .10) !important; border-radius: 8px !important; }
 /* Builder controls in NOMI colors (every view): eko's green and coral become cyan, plum and sunshine */
-html body.cpanel-background.nomi-compact .working-area .grid-row:hover:not(#nomi-boost) { box-shadow: inset 0 0 0 2px var(--nomi-cyan-strong) !important; }
+html body.cpanel-background.nomi-compact .working-area .grid-row:hover:not(#nomi-boost) { box-shadow: var(--sectionshadow) !important; }
 html body.cpanel-background.nomi-compact .working-area .widget-settings.bottom-nav > a.system-bg-color:not(#nomi-boost) { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; border-radius: 10px !important; font: 600 13px/32px var(--nomi-font-sans) !important; height: 32px !important; padding: 0 14px !important; box-shadow: 0 4px 12px rgba(38, 27, 44, .16) !important; }
 html body.cpanel-background.nomi-compact .working-area .hidden-area-badge:not(#nomi-boost) { background: var(--nomi-sun) !important; color: var(--nomi-sun-ink) !important; border-radius: 6px !important; font: 600 11px/1 var(--nomi-font-mono) !important; letter-spacing: .04em !important; padding: 5px 8px !important; }
 html body.cpanel-background.nomi-compact .working-area .mobile-only-badge:not(#nomi-boost) { background: #fff !important; color: var(--nomi-signal) !important; box-shadow: 0 0 0 1px var(--nomi-line) !important; border-radius: 8px !important; }
@@ -1868,6 +1876,23 @@ html body.cpanel-background.nomi-compact .mobile-controls input.css-checkbox:not
 /* resize grips under a block: eko green, now cyan */
 html body.cpanel-background.nomi-compact .working-area .ui-resizable-handle.ui-resizable-s::before,
 html body.cpanel-background.nomi-compact .working-area .ui-resizable-handle.ui-resizable-s::after { background-color: var(--nomi-cyan-line) !important; border-radius: 3px !important; }
+
+/* ===== Editor levels (Dec 8, Steph): section cyan, column violet, element coral.
+   Column: settings and its menu become one violet tab on the column's top edge. Element: its name is a coral tab. ===== */
+html body.cpanel-background.nomi-compact .grid-row.grid-row.grid-row:hover > .grid-content:not(#nomi-boost),
+html body.cpanel-background.nomi-compact .grid-row.grid-row.grid-row:hover > .grid-content:hover:not(#nomi-boost) { box-shadow: none !important; }
+html body.cpanel-background.nomi-compact .grid-row.grid-row.grid-row:hover > .grid-content > .grid-column:hover:not(#nomi-boost) { box-shadow: var(--columnshadow) !important; }
+html body.cpanel-background.nomi-compact .grid-row.grid-row.grid-row:hover > .grid-content > .grid-column::after,
+html body.cpanel-background.nomi-compact .working-area .grid-column::before,
+html body.cpanel-background.nomi-compact .working-area .grid-column::after { border-left-color: rgba(143, 75, 210, .25) !important; }
+html body.cpanel-background.nomi-compact .grid-column > a.column-settings:not(#nomi-boost) { top: 0 !important; left: 56px !important; right: auto !important; width: 88px !important; height: 26px !important; margin: 0 !important; padding: 0 !important; }
+html body.cpanel-background.nomi-compact .grid-column > a.column-settings .style-button:not(#nomi-boost) { display: flex !important; align-items: center !important; gap: 6px !important; width: 100% !important; height: 26px !important; margin: 0 !important; padding: 0 10px !important; box-sizing: border-box !important; background: var(--colcolor) !important; color: #fff !important; border-radius: 0 0 0 8px !important; font: 600 12px/26px var(--nomi-font-sans) !important; text-transform: none !important; }
+html body.cpanel-background.nomi-compact .grid-column > a.column-settings .style-button *:not(#nomi-boost) { color: #fff !important; font-size: 15px !important; background: transparent !important; }
+html body.cpanel-background.nomi-compact .grid-column > a.column-actions:not(#nomi-boost) { top: 0 !important; left: 145px !important; width: 28px !important; height: 26px !important; background: var(--colcolor) !important; border-radius: 0 0 8px 0 !important; border-left: 1px solid rgba(255, 255, 255, .3) !important; }
+html body.cpanel-background.nomi-compact .grid-column > a.column-actions:hover:not(#nomi-boost),
+html body.cpanel-background.nomi-compact .grid-column > a.column-settings:hover .style-button:not(#nomi-boost) { background: #7a3cbb !important; }
+/* element name as a coral tab */
+html body.cpanel-background.nomi-compact .working-area .widget.widget:hover::before { background-color: var(--widgetcolor) !important; color: #fff !important; font: 600 11px/20px var(--nomi-font-sans) !important; height: 20px !important; padding: 0 8px !important; top: 0 !important; right: 0 !important; border-radius: 0 0 0 6px !important; text-transform: none !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
