@@ -3,7 +3,7 @@ html:root:root {
   --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
   --nomi-ink-muted: #69586c;    /* secondary text */
   --nomi-ink-faint: #9a8c9c;
-  --nomi-canvas: #fbfaf8; /* warm white page background */
+  --nomi-canvas: #f9f5ee; /* soft beige page background (between warm white and sand) */
   --nomi-paper: #ffffff;        /* cards, panels, top bar */
   --nomi-cream: #f4efe6;        /* text on the plum sidebar */
   --nomi-line: #e9e5df; /* soft stone hairline */
