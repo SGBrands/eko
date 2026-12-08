@@ -1802,6 +1802,17 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper td.nomi-tag
 /* Needs attention: drafts and pending */
 html body.cpanel-background:not(.nomi-compact) span.draft-status:not(#nomi-boost),
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .order-status:is(.pending, .draft):not(#nomi-boost) { background: var(--nomi-sun-soft) !important; color: var(--nomi-sun-ink) !important; border-color: transparent !important; }
+/* Section menus: every item reads in ink (Email and Appointments menus used eko's grey and 80% opacity) */
+html body.cpanel-background:not(.nomi-compact) .filter-nav ul li:not(#nomi-boost) { opacity: 1 !important; }
+html body.cpanel-background:not(.nomi-compact) .filter-nav ul li > a > span:not(.material-icons):not(.material-icons-outlined):not(.count):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+/* Violet = the page's main action only: side actions become secondary, the main action becomes violet */
+html body.cpanel-background:not(.nomi-compact) .side-analytics-box a.middle-button.blue:not(#nomi-boost),
+html body.cpanel-background:not(.nomi-compact) .top-background a.middle-button.color-default.rounded-effect:not(#nomi-boost) { background: #fff !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-ink) !important; box-shadow: none !important; }
+html body.cpanel-background:not(.nomi-compact) .side-analytics-box a.middle-button.blue:not(#nomi-boost):hover,
+html body.cpanel-background:not(.nomi-compact) .top-background a.middle-button.color-default.rounded-effect:not(#nomi-boost):hover { background: var(--nomi-hover) !important; }
+html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) { background: var(--nomi-signal) !important; border: 1px solid var(--nomi-signal) !important; color: #fff !important; }
+html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost) * { color: #fff !important; }
+html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost):hover { background: var(--nomi-signal-press) !important; color: var(--nomi-on-signal) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
