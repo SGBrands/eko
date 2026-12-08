@@ -141,5 +141,48 @@ for media, sel, body in css_rules(src):
         decls = [d if '!important' in d else d + ' !important' for d in decls]
         rail.append('  ' + ', '.join(keep) + ' { ' + '; '.join(decls) + '; }')
 src += '\n/* ---------- collapsed main menu (generated from the editor icon rail) ---------- */\n@media (min-width: 992px) {\n' + '  html body.cpanel-background.nomi-rail { --nomi-side: 68px; }\n' + '\n'.join(rail) + '\n}\n'
+# No :has() in the shipped stylesheet. With any :has() rule present, Chrome re-checks ancestors on every
+# DOM insert, and the editor inserts thousands of nodes while it opens (Dec 8: 45s with, 3s without).
+# Each X:has(arg) becomes X.nomi-h<id>; nomi.js sets that class from the map written below.
+import hashlib, json
+has_map, has_keys = [], {}
+def rel_arg(arg):
+    parts = split_sel(arg)
+    for q in parts:
+        assert not q.startswith(('+', '~')), arg
+    return ', '.join(':scope ' + q for q in parts)
+while True:
+    k = src.find(':has(')
+    if k < 0: break
+    j, depth = k + 5, 1
+    while depth:
+        if src[j] == '(': depth += 1
+        elif src[j] == ')': depth -= 1
+        j += 1
+    arg = src[k+5:j-1].strip()
+    end = k - 5 if src[k-5:k] == ':not(' else k
+    s, depth = end, 0
+    while s > 0:
+        c = src[s-1]
+        if c == ')': depth += 1
+        elif c == '(':
+            if depth == 0: break
+            depth -= 1
+        elif depth == 0 and c in '{},;': break
+        s -= 1
+    subject = src[s:end]
+    if '*/' in subject: subject = subject.rsplit('*/', 1)[1]
+    subject = re.sub(r'/\*.*?\*/', '', subject, flags=re.S)
+    subject = re.sub(r'\s+', ' ', subject).strip()
+    if not subject or subject[-1] in '>+~ ': subject += '*'
+    key = (subject, arg)
+    if key not in has_keys:
+        cls = 'nomi-h' + hashlib.md5(('%s|%s' % key).encode()).hexdigest()[:6]
+        has_keys[key] = cls
+        has_map.append([subject, rel_arg(arg), cls])
+    src = src[:k] + '.' + has_keys[key] + src[j:]
 open('../a/nomi.css','w').write(src)
-print(len(src))
+js = open('../a/nomi.js').read()
+js = re.sub(r'/\*HASMAP\*/.*?/\*END HASMAP\*/', lambda m: '/*HASMAP*/' + json.dumps(has_map) + '/*END HASMAP*/', js, flags=re.S)
+open('../a/nomi.js','w').write(js)
+print(len(src), 'has() converted:', len(has_map))

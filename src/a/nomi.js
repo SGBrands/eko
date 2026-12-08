@@ -621,6 +621,19 @@
     tag(document.querySelectorAll('#inline-popup .funnels-header a.middle-button.gray'), 'nomi-iconbtn', function (e) { return !!e.querySelector('.material-icons-outlined'); });
   }
 
+  /* Classes that stand in for :has() (map written by tools/build_a.py). Set once per frame, before paint. */
+  var HASMAP = /*HASMAP*/[["body.cpanel-background .dashboard-content-wrapper", ":scope > .dashboard-upper-navigation", "nomi-h3039d2"], ["body.cpanel-background .anl .anl-tab[data-nomi-sub]", ":scope .anl-delta", "nomi-hbfa172"], ["html body.cpanel-background:not(.nomi-compact) #inline-popup.cpanel-popup", ":scope .funnels-popup", "nomi-he12db5"], ["html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup", ":scope .global-settings-window", "nomi-hbdddd2"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper > :not(.nomi-top) .top-background .text-wrapper >*", ":scope h1.members-title, :scope h2.crm-title-bigger", "nomi-h749b1c"], ["html body.cpanel-background:not(.nomi-compact) .top-background-wrapper .flex.flex-col", ":scope > h2.crm-title-bigger", "nomi-hc98b18"], ["html body.cpanel-background:not(.nomi-compact) td", ":scope > a.edit-coupon", "nomi-h369133"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper :is(.table-header-wrapper, .scrollable-table)", ":scope > table.crm-table", "nomi-h30aaeb"], ["html body.cpanel-background:not(.nomi-compact) .top-background", ":scope > .text-wrapper", "nomi-h0afb8e"], ["html body.cpanel-background:not(.nomi-compact) .top-background.nomi-h0afb8e", ":scope > .filter-wrapper-outer", "nomi-h04a191"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner", ":scope > .nomi-pagehead", "nomi-hcdde7c"], ["html body.cpanel-background:not(.nomi-compact) td", ":scope > a.delete-coupon", "nomi-h2fca23"], ["html body.cpanel-background:not(.nomi-compact) .product-options-list", ":scope > .half-section-global", "nomi-h774ad3"], ["html body.cpanel-background:not(.nomi-compact) .store-settings-wrapper", ":scope > .side-analytics-box", "nomi-h1a781c"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .section-bg", ":scope > .booked-events-wrapper .booked-event-header", "nomi-h3f58f1"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .booked-events-wrapper", ":scope .booked-event-header", "nomi-hf3fc0c"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .booked-event", ":scope > .booked-event-header", "nomi-h683273"], ["html body.cpanel-background:not(.nomi-compact) .store-content-wrapper", ":scope .store-settings-wrapper", "nomi-h9bf32b"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper-inner", ":scope > .admin-circle-wrapper", "nomi-hae7b52"], ["html body.cpanel-background:not(.nomi-compact) .working-area-wrapper", ":scope > .working-area-wrapper-inner > .admin-circle-wrapper", "nomi-hb23f66"], ["html body.cpanel-background:not(.nomi-compact) .red-bg2", ":scope > .circle-floating-controls", "nomi-h3f31e4"], ["html body.cpanel-background:not(.nomi-compact) .red-bg2", ":scope > .circle-page-floating-controls", "nomi-h0f35d1"], ["html body.cpanel-background:not(.nomi-compact).nomi-portal-ed .cpanel-popup.full-height-popup:not(#inline-popup)", ":scope .circle-analytics-head", "nomi-h2ad66d"], ["html body.cpanel-background:not(.nomi-compact).nomi-portal-ed .cpanel-popup.full-height-popup", ":scope .circle-analytics-head", "nomi-h92ca6f"], ["html body.cpanel-background.nomi-portal-ed .cpanel-popup", ":scope .circle-analytics-head", "nomi-hd670ee"]]/*END HASMAP*/;
+  function hasTags() {
+    HASMAP.forEach(function (m) {
+      var subj = m[0], rel = m[1], cls = m[2], els;
+      try { els = document.querySelectorAll(subj); } catch (e) { return; }
+      document.querySelectorAll('.' + cls).forEach(function (e) { if (!e.matches(subj)) e.classList.remove(cls); });
+      els.forEach(function (e) { var on = !!e.querySelector(rel); if (e.classList.contains(cls) !== on) e.classList.toggle(cls, on); });
+    });
+  }
+  var hasFrame = 0;
+  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); }); }
+
   function run() {
     if (!document.body || !window.matchMedia(DESKTOP).matches) return;
     pageTags();
@@ -646,5 +659,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   var timer;
-  new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(run, 150); }).observe(document.documentElement, { childList: true, subtree: true });
+  hasTags();
+  new MutationObserver(function () { queueHasTags(); clearTimeout(timer); timer = setTimeout(run, 150); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
