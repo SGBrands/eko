@@ -234,6 +234,10 @@ html:root:root { --nomi-side: 204px; --nomi-head: 48px; --nomi-radius-btn: 10px;
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > ul { width: 100% !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > h3 { padding-left: 4px !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-left-nav > span { padding-left: 4px !important; font-size: 13px !important; }
+  /* An open option (Text Styling, Color Palette, Buttons…) needs room: 420px, 24px sides (Steph, Dec 8: it looked condensed) */
+  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup:has(.global-settings-window.nav-content-visible):not([style*="width: 0"]):not(#nomi-boost) { width: 420px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-nav-content:not(#nomi-boost) { width: 100% !important; box-sizing: border-box !important; padding: 20px 24px 96px !important; }
+  html body.cpanel-background.nomi-compact #inline-popup .global-settings-window .global-nav-content > a.back:not(#nomi-boost) { margin: 0 0 16px !important; }
   html body.cpanel-background.nomi-compact #inline-popup .global-settings-window h3.global-title { font: 700 18px/1.2 var(--nomi-font-sans) !important; margin-bottom: 6px !important; }
 
   /* ---------- Rule 6: cards and stat tiles. 16px corners, 20-24px inside, 12-16px between ---------- */
@@ -860,8 +864,20 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > 
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .case-study-icon::before { content: "cases"; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .feature-tabs-icon::before { content: "tab"; }
 html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost) { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; font: 500 12px/1.25 var(--nomi-font-sans) !important; letter-spacing: 0 !important; text-align: center !important; text-transform: none !important; color: var(--nomi-ink) !important; white-space: normal !important; }
-html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):not(#nomi-boost-2) { height: 100px !important; gap: 6px !important; }
-html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost):not(#nomi-boost-2) { -webkit-line-clamp: 3 !important; }
+/* Dec 8: tiles looked empty. Shorter tiles, content centered, the icon sits on a soft chip, names are short (renamed in nomi.js) */
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):not(#nomi-boost-2) { height: 84px !important; padding: 10px 6px !important; gap: 8px !important; justify-content: center !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > div:not(#nomi-boost):not(#nomi-boost-2) { width: 36px !important; height: 36px !important; border-radius: 10px !important; background: var(--nomi-chip) !important; transition: background .15s ease !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > div::before { font-size: 20px !important; color: var(--nomi-signal) !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:not(.ui-draggable-dragging):not(#nomi-boost):not(#nomi-boost-2):hover { border-color: var(--nomi-cyan-line) !important; background: #fff !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item:hover > div:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-highlight) !important; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > span:not(#nomi-boost):not(#nomi-boost-2) { -webkit-line-clamp: 2 !important; font-weight: 600 !important; }
+/* clearer icons where eko's pick did not say what the element is */
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .text-icon::before { content: "notes"; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .divider-icon::before { content: "web_asset"; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .separator-icon::before { content: "horizontal_rule"; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .headline-pill-icon::before { content: "label"; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .spacer-icon::before { content: "height"; }
+html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > .toggle-icon::before { content: "view_agenda"; }
 
 /* ===== Dec 7 color pass: back to the mood board =====
    Yellow highlighter for "where you are", cream ground, warm lines, violet only for the main action,
