@@ -17,10 +17,9 @@ html:root:root {
   --nomi-highlight: #d6f4f7; /* cyan: where you are */
   --nomi-hover: #f5f2ed; /* hover on white rows and secondary buttons */
   /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
-     In the app only Bloom (key stat tile) and Lagoon (NOMI-U). Sunrise, Dusk and Soft are for email, website and brand goods. */
+     Four mixes (Sunrise dropped Dec 7). In the app only Lagoon on NOMI-U and brand moments; Bloom, Dusk and Soft are for email, website and brand goods. */
   --nomi-grad-bloom: radial-gradient(60% 70% at 0% 40%, #7c88f5 0%, transparent 70%), radial-gradient(50% 60% at 25% 0%, #eb6672 0%, transparent 70%), linear-gradient(135deg, #e96f86 0%, #f09a62 45%, #ede15b 100%);
   --nomi-grad-lagoon: radial-gradient(55% 65% at 100% 0%, #ede15b 0%, transparent 70%), linear-gradient(135deg, #6fe3ee 0%, #7c88f5 55%, #a577d8 100%);
-  --nomi-grad-sunrise: radial-gradient(50% 60% at 0% 0%, #6fe3ee 0%, transparent 70%), linear-gradient(160deg, #ede15b 0%, #f2a25c 45%, #eb6672 100%);
   --nomi-grad-dusk: radial-gradient(60% 70% at 100% 0%, #eb6672 0%, transparent 70%), radial-gradient(50% 60% at 100% 100%, #7c88f5 0%, transparent 70%), linear-gradient(135deg, #261b2c 0%, #5a2f86 60%, #a577d8 100%);
   --nomi-grad-soft: radial-gradient(60% 70% at 100% 100%, #e7defb 0%, transparent 70%), linear-gradient(160deg, #fdf0c4 0%, #f9d9c4 50%, #f6c9cf 100%);
   --nomi-indie: var(--nomi-grad-bloom);
