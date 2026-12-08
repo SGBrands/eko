@@ -633,7 +633,7 @@
   }
   /* Elements panel names: short, plain, sentence case (Dec 8). Keys are the eko name with only letters and digits, lowercased. */
   var WIDGET_NAMES = {
-    casestudies: 'Case studies', codepro: 'Custom code', sectioncontainer: 'Container', featuretabs: 'Tabs', headlinepill: 'Badge',
+    casestudies: 'Case studies', codepro: 'Custom code', sectioncontainer: 'Section', container: 'Section', featuretabs: 'Tabs', headlinepill: 'Badge',
     iconlist: 'Icon list', iconsection: 'Icon box', separator: 'Divider', socialreviewproof: 'Social proof',
     videoplaylist: 'Playlist', hotspotimage: 'Hotspot image', imageautorotator: 'Slideshow', imagecomparison: 'Before & after', videotestimonials: 'Video reviews',
     quizsurvey: 'Quiz & survey', ordersummary: 'Order summary', pricingcomparison: 'Compare plans', pricing: 'Pricing table', store: 'Products',
