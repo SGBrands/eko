@@ -1,21 +1,21 @@
-/* ===== NOMI palette A+ (Dec 7): plum sidebar, cream ground, yellow highlighter, violet for the main action only, INDIE wash for super accents ===== */
+/* ===== NOMI palette (Dec 7, final pass): plum sidebar, warm white ground, violet = actions, cyan = where you are, sunshine = attention; gradients only for brand moments ===== */
 html:root:root {
   --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
   --nomi-ink-muted: #69586c;    /* secondary text */
   --nomi-ink-faint: #9a8c9c;
-  --nomi-canvas: #fdf6e4;       /* cream page background (mood board) */
+  --nomi-canvas: #fbfaf8; /* warm white page background */
   --nomi-paper: #ffffff;        /* cards, panels, top bar */
   --nomi-cream: #f4efe6;        /* text on the plum sidebar */
-  --nomi-line: #e5dccd;          /* warm hairline */
-  --nomi-line-soft: #f2ebdf;
-  --nomi-tint: #faf6f0;          /* warm fill inside white cards (replaces Simvoly's cool greys) */
-  --nomi-row-on: #fcf1c9;     /* selected list item: light highlighter */
-  --nomi-chip: #f3ecdf;
+  --nomi-line: #e9e5df; /* soft stone hairline */
+  --nomi-line-soft: #f2efea;
+  --nomi-tint: #f7f5f1; /* warm fill inside white cards */
+  --nomi-row-on: #e3f7f9; /* selected list item: soft cyan */
+  --nomi-chip: #f3f0eb;
   --nomi-signal: #8f4bd2;       /* violet: the one primary action */
   --nomi-signal-press: #7a3bbb;
   --nomi-on-signal: #ffffff;
-  --nomi-highlight: #f8e7a6;    /* yellow highlighter: where you are */
-  --nomi-hover: #f7f0e3;        /* hover on white rows and secondary buttons */
+  --nomi-highlight: #d6f4f7; /* cyan: where you are */
+  --nomi-hover: #f5f2ed; /* hover on white rows and secondary buttons */
   /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
      In the app only Bloom (key stat tile) and Lagoon (NOMI-U). Sunrise, Dusk and Soft are for email, website and brand goods. */
   --nomi-grad-bloom: radial-gradient(60% 70% at 0% 40%, #7c88f5 0%, transparent 70%), radial-gradient(50% 60% at 25% 0%, #eb6672 0%, transparent 70%), linear-gradient(135deg, #e96f86 0%, #f09a62 45%, #ede15b 100%);
@@ -27,10 +27,14 @@ html:root:root {
   --nomi-on-ink-muted: #c9bdd2;
   --nomi-ink-hover: #33263d;
   --nomi-ink-border: #4a3a54;
-  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b5a61;
+  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b4a55;
   --nomi-coral: #eb6672;  --nomi-coral-soft: #fde3e5;  --nomi-coral-ink: #8c2530;
   --nomi-periwinkle: #7c88f5; --nomi-periwinkle-soft: #e3e6fd; --nomi-periwinkle-ink: #2e3a99;
   --nomi-violet: #a577d8;
+  /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
+  --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
+  --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
+  --nomi-cyan-line: #9fe3eb;
   --nomi-success: #1f7a4c;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
   --nomi-select: #7c88f5;
@@ -1783,36 +1787,22 @@ html body.cpanel-background #inline-popup .addWidgetsSubCategory .widget-item > 
 html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) { background: var(--nomi-grad-lagoon) !important; border: 0 !important; }
 html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost):hover { background: var(--nomi-grad-lagoon) !important; filter: saturate(1.15) brightness(1.03); }
 html body.cpanel-background #action-bar .nomi-foot a.nomi-foot__cta:not(#nomi-boost) * { color: var(--nomi-ink) !important; font-weight: 700 !important; }
-/* Key stat tile (first tile of funnel and store analytics, portal analytics): the INDIE wash, ink border */
-html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost),
-html body.cpanel-background .anl-tabs .anl-tab.anl-on:not(#nomi-boost),
-html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-indie) !important; border: 1px solid var(--nomi-ink) !important; }
-html body.cpanel-background .anl :is(.anl-tab.anl-on) :is(*):not(.anl-tab-i):not(#nomi-boost) { color: var(--nomi-ink) !important; }
 /* Selected rows and hovers that were lilac */
 html body.cpanel-background:not(.nomi-compact) .advanced-buttons-wrapper a.advanced-circle-button:not(#nomi-boost):not(#nomi-boost-2):hover { background: var(--nomi-hover) !important; }
 
-/* ===== Gradient family across the app (Dec 7): one mix per section, used only for its accent moments ===== */
-html body.cpanel-background { --nomi-grad: var(--nomi-grad-bloom); --nomi-grad-on: var(--nomi-ink); --nomi-grad-on-muted: #3a2f3e; }
-html body.cpanel-background[data-nomi-section="home"],
-html body.cpanel-background[data-nomi-section="email"] { --nomi-grad: var(--nomi-grad-bloom); }
-html body.cpanel-background[data-nomi-section="editor"],
-html body.cpanel-background[data-nomi-section="portals"] { --nomi-grad: var(--nomi-grad-lagoon); }
-html body.cpanel-background[data-nomi-section="store"],
-html body.cpanel-background[data-nomi-section="crm"] { --nomi-grad: var(--nomi-grad-sunrise); }
-html body.cpanel-background[data-nomi-section="appointments"],
-html body.cpanel-background[data-nomi-section="settings"] { --nomi-grad: var(--nomi-grad-dusk); --nomi-grad-on: #fdf6e4; --nomi-grad-on-muted: #eadff0; }
-/* 1. Section menu header: title and description on the section's mix */
-html body.cpanel-background .nomi-menuhead { margin: 0 0 16px; padding: 18px 16px 16px; border: 1px solid var(--nomi-ink); border-radius: 16px; background: var(--nomi-grad); box-sizing: border-box; }
-html body.cpanel-background .nomi-menuhead > h3:not(#nomi-boost) { margin: 0 0 6px !important; color: var(--nomi-grad-on) !important; }
-html body.cpanel-background .nomi-menuhead > :is(span, p):not(#nomi-boost) { margin: 0 !important; color: var(--nomi-grad-on-muted) !important; }
-/* 2. Key stat tile (home, store and funnel analytics; portal analytics): the section's mix */
-html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost):not(#nomi-boost-2),
-html body.cpanel-background .anl-tabs .anl-tab.anl-on:not(#nomi-boost):not(#nomi-boost-2),
-html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child:not(#nomi-boost):not(#nomi-boost-2):not(#nomi-boost-3) { background: var(--nomi-grad) !important; border: 1px solid var(--nomi-ink) !important; }
-html body.cpanel-background .anl .anl-tab.anl-on :not(.anl-tab-i):not(#nomi-boost):not(#nomi-boost-2),
-html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child :is(h2, h3, b, span):not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-grad-on) !important; }
-/* 3. Empty states rest on the Soft mix */
-html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .no-data-box:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-grad-soft) !important; border-color: var(--nomi-ink) !important; }
+/* ===== Accent roles (Dec 7, final pass) =====
+   Violet = actions. Cyan = where you are (menus, selected tabs, rows, the selected stat tile).
+   Sunshine = needs attention (drafts, pending). Tags use all three. Gradients only on NOMI-U and brand moments. */
+/* Selected stat tile = a selected tab: soft cyan */
+html body.cpanel-background .anl .anl-tab.anl-on:not(#nomi-boost),
+html body.cpanel-background .anl-tabs .anl-tab.anl-on:not(#nomi-boost),
+html body.cpanel-background:has(.admin-circle-wrapper) .cpanel-popup:has(.circle-analytics-head) .analytics-box:first-child:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-highlight) !important; border: 1px solid var(--nomi-cyan-line) !important; }
+/* Tags: cyan, violet and sunshine */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper td.nomi-tags .nomi-tag.is-r:not(#nomi-boost) { background: var(--nomi-sun-soft) !important; color: var(--nomi-sun-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper td.nomi-tags .nomi-tag.is-p:not(#nomi-boost) { background: var(--nomi-violet-soft) !important; color: var(--nomi-violet-ink) !important; }
+/* Needs attention: drafts and pending */
+html body.cpanel-background:not(.nomi-compact) span.draft-status:not(#nomi-boost),
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .order-status:is(.pending, .draft):not(#nomi-boost) { background: var(--nomi-sun-soft) !important; color: var(--nomi-sun-ink) !important; border-color: transparent !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {

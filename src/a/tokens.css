@@ -1,21 +1,21 @@
-/* ===== NOMI palette A+ (Dec 7): plum sidebar, cream ground, yellow highlighter, violet for the main action only, INDIE wash for super accents ===== */
+/* ===== NOMI palette (Dec 7, final pass): plum sidebar, warm white ground, violet = actions, cyan = where you are, sunshine = attention; gradients only for brand moments ===== */
 html:root:root {
   --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
   --nomi-ink-muted: #69586c;    /* secondary text */
   --nomi-ink-faint: #9a8c9c;
-  --nomi-canvas: #fdf6e4;       /* cream page background (mood board) */
+  --nomi-canvas: #fbfaf8; /* warm white page background */
   --nomi-paper: #ffffff;        /* cards, panels, top bar */
   --nomi-cream: #f4efe6;        /* text on the plum sidebar */
-  --nomi-line: #e5dccd;          /* warm hairline */
-  --nomi-line-soft: #f2ebdf;
-  --nomi-tint: #faf6f0;          /* warm fill inside white cards (replaces Simvoly's cool greys) */
-  --nomi-row-on: #fcf1c9;     /* selected list item: light highlighter */
-  --nomi-chip: #f3ecdf;
+  --nomi-line: #e9e5df; /* soft stone hairline */
+  --nomi-line-soft: #f2efea;
+  --nomi-tint: #f7f5f1; /* warm fill inside white cards */
+  --nomi-row-on: #e3f7f9; /* selected list item: soft cyan */
+  --nomi-chip: #f3f0eb;
   --nomi-signal: #8f4bd2;       /* violet: the one primary action */
   --nomi-signal-press: #7a3bbb;
   --nomi-on-signal: #ffffff;
-  --nomi-highlight: #f8e7a6;    /* yellow highlighter: where you are */
-  --nomi-hover: #f7f0e3;        /* hover on white rows and secondary buttons */
+  --nomi-highlight: #d6f4f7; /* cyan: where you are */
+  --nomi-hover: #f5f2ed; /* hover on white rows and secondary buttons */
   /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
      In the app only Bloom (key stat tile) and Lagoon (NOMI-U). Sunrise, Dusk and Soft are for email, website and brand goods. */
   --nomi-grad-bloom: radial-gradient(60% 70% at 0% 40%, #7c88f5 0%, transparent 70%), radial-gradient(50% 60% at 25% 0%, #eb6672 0%, transparent 70%), linear-gradient(135deg, #e96f86 0%, #f09a62 45%, #ede15b 100%);
@@ -27,10 +27,14 @@ html:root:root {
   --nomi-on-ink-muted: #c9bdd2;
   --nomi-ink-hover: #33263d;
   --nomi-ink-border: #4a3a54;
-  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b5a61;
+  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b4a55;
   --nomi-coral: #eb6672;  --nomi-coral-soft: #fde3e5;  --nomi-coral-ink: #8c2530;
   --nomi-periwinkle: #7c88f5; --nomi-periwinkle-soft: #e3e6fd; --nomi-periwinkle-ink: #2e3a99;
   --nomi-violet: #a577d8;
+  /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
+  --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
+  --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
+  --nomi-cyan-line: #9fe3eb;
   --nomi-success: #1f7a4c;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
   --nomi-select: #7c88f5;

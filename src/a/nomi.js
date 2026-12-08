@@ -603,7 +603,6 @@
     compact();
     railToggle();
     sectionMark();
-    menuHead();
     group('Build', 'webBtn');
     group('Grow', 'engageBtn');
     switcher();
