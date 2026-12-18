@@ -641,6 +641,8 @@
           var mono = src.classList.contains('nomi-mono'), tags = src.classList.contains('crm-tags-cell');
           var email = /\S+@\S+\.\S+/.test(src.textContent);
           if (c.classList.contains('nomi-c-email') !== email) c.classList.toggle('nomi-c-email', email);
+          var date = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, \d{4}/.test(src.textContent);
+          if (c.classList.contains('nomi-c-date') !== date) c.classList.toggle('nomi-c-date', date);
           /* a person cell (name over email, as in Store orders): initials avatar like the contacts table (Dec 18) */
           if (c.tagName === 'TD' && email && !c.querySelector(':scope > .nomi-avatar')) {
             var nm = c.querySelector(':scope > b');
