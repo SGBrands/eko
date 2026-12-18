@@ -624,6 +624,26 @@
         td.classList.toggle('nomi-thumb-email', !sms);
       }
     });
+    /* List tables (Dec 18): header cells get the same column tags as the first data row, so widths match row by row */
+    document.querySelectorAll('.working-area-wrapper .scrollable-table > table').forEach(function (t) {
+      var rows = t.querySelectorAll('tr'), head = null, body = null;
+      for (var i = 0; i < rows.length && !(head && body); i++) {
+        if (!head && rows[i].querySelector(':scope > th')) head = rows[i];
+        else if (!body && rows[i].querySelector(':scope > td')) body = rows[i];
+      }
+      if (body && body.querySelector(':scope > .nomi-thumbcell')) t.classList.add('nomi-thumbtable');
+      [head, body].forEach(function (r) {
+        if (!r) return;
+        var ref = body ? body.children : [];
+        Array.prototype.forEach.call(r.children, function (c, k) {
+          var src = ref[k];
+          if (!src) return;
+          var mono = src.classList.contains('nomi-mono'), tags = src.classList.contains('crm-tags-cell');
+          if (c.classList.contains('nomi-c-mono') !== mono) c.classList.toggle('nomi-c-mono', mono);
+          if (c.classList.contains('nomi-c-tags') !== tags) c.classList.toggle('nomi-c-tags', tags);
+        });
+      });
+    });
     tag(document.querySelectorAll('a.crm-option'), 'nomi-has-svg', function (e) { return !!e.querySelector('svg'); });
     tag(document.querySelectorAll('#inline-popup .funnels-header a.middle-button.gray'), 'nomi-iconbtn', function (e) { return !!e.querySelector('.material-icons-outlined'); });
   }
