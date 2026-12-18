@@ -639,6 +639,8 @@
           var src = ref[k];
           if (!src) return;
           var mono = src.classList.contains('nomi-mono'), tags = src.classList.contains('crm-tags-cell');
+          var email = /\S+@\S+\.\S+/.test(src.textContent);
+          if (c.classList.contains('nomi-c-email') !== email) c.classList.toggle('nomi-c-email', email);
           if (c.classList.contains('nomi-c-mono') !== mono) c.classList.toggle('nomi-c-mono', mono);
           if (c.classList.contains('nomi-c-tags') !== tags) c.classList.toggle('nomi-c-tags', tags);
         });
