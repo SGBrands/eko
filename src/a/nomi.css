@@ -1,4 +1,4 @@
-/* ===== NOMI palette (Dec 7, final pass): plum sidebar, warm white ground, violet = actions, cyan = where you are, sunshine = attention; gradients only for brand moments ===== */
+/* ===== NOMI palette, final for the Jan 1 2027 launch (reference: the NOMI design system). Dec 7 pass: plum sidebar, warm white ground, violet = actions, cyan = where you are, sunshine = attention; gradients only for brand moments ===== */
 html:root:root {
   --nomi-ink: #261b2c;          /* plum: sidebar, headings, text */
   --nomi-ink-muted: #69586c;    /* secondary text */
@@ -26,7 +26,7 @@ html:root:root {
   --nomi-on-ink-muted: #c9bdd2;
   --nomi-ink-hover: #33263d;
   --nomi-ink-border: #4a3a54;
-  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d9f6f8;   --nomi-cyan-ink: #0b4a55;
+  --nomi-cyan: #6fe3ee;   --nomi-cyan-soft: #d6f4f7;   --nomi-cyan-ink: #0b4a55;
   --nomi-coral: #eb6672;  --nomi-coral-soft: #fde3e5;  --nomi-coral-ink: #8c2530;
   --nomi-periwinkle: #7c88f5; --nomi-periwinkle-soft: #e3e6fd; --nomi-periwinkle-ink: #2e3a99;
   --nomi-violet: #a577d8;
@@ -35,8 +35,8 @@ html:root:root {
   /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
   --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
   --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
-  --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #2fb3c4;
-  --nomi-success: #1f7a4c;
+  --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #1e9aab;
+  --nomi-success: #1f7a4c; --nomi-success-soft: #e1f2e8; --nomi-danger-soft: #f8dcdd;
   --nomi-danger: #9e2b2f;       /* VOUS oxblood */
   --nomi-select: #eb6672;
   --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
@@ -48,9 +48,9 @@ html:root:root {
   --globalButton: var(--nomi-signal);
   --globalBlue: var(--nomi-accent);
   /* Editor levels, one color each (Dec 8): section = cyan, column = violet, element = coral */
-  --sectioncolor: #2fb3c4;
-  --sectionopaccolor: rgba(47, 179, 196, .5);
-  --sectionshadow: inset 0 0 0 2px #2fb3c4;
+  --sectioncolor: #1e9aab;
+  --sectionopaccolor: rgba(30, 154, 171, .5);
+  --sectionshadow: inset 0 0 0 2px #1e9aab;
   --colcolor: #8f4bd2;
   --colopaccolor: rgba(143, 75, 210, .5);
   --columnshadow: 0 0 0 2px #8f4bd2;
@@ -1892,7 +1892,7 @@ html body.cpanel-background.nomi-compact .grid-column > a.column-actions:not(#no
 html body.cpanel-background.nomi-compact .grid-column > a.column-actions:hover:not(#nomi-boost),
 html body.cpanel-background.nomi-compact .grid-column > a.column-settings:hover .style-button:not(#nomi-boost) { background: #7a3cbb !important; }
 /* element name as a coral tab */
-html body.cpanel-background.nomi-compact .working-area .widget.widget:hover::before { background-color: var(--widgetcolor) !important; color: #fff !important; font: 600 11px/20px var(--nomi-font-sans) !important; height: 20px !important; padding: 0 8px !important; top: 0 !important; right: 0 !important; border-radius: 0 0 0 6px !important; text-transform: none !important; }
+html body.cpanel-background.nomi-compact .working-area .widget.widget:hover::before { background-color: var(--widgetcolor) !important; color: var(--nomi-ink) !important; font: 600 11px/20px var(--nomi-font-sans) !important; height: 20px !important; padding: 0 8px !important; top: 0 !important; right: 0 !important; border-radius: 0 0 0 6px !important; text-transform: none !important; }
 
 /* ===== Campaign lists (Dec 18): one icon and color per channel. Email = violet envelope, SMS = cyan chat bubble ===== */
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper td.nomi-thumbcell:is(.nomi-thumb-email, .nomi-thumb-sms) > img.campaign-thumb-img:not(#nomi-boost) { display: none !important; }
