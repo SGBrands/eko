@@ -662,6 +662,11 @@
         });
       });
     });
+    /* Discount actions read "Disable" / "Enable", not all caps */
+    document.querySelectorAll('a.disable-coupon').forEach(function (a) {
+      var t = a.textContent.trim();
+      if (t && t === t.toUpperCase() && /[A-Z]/.test(t)) a.textContent = t.charAt(0) + t.slice(1).toLowerCase();
+    });
     tag(document.querySelectorAll('a.crm-option'), 'nomi-has-svg', function (e) { return !!e.querySelector('svg'); });
     tag(document.querySelectorAll('#inline-popup .funnels-header a.middle-button.gray'), 'nomi-iconbtn', function (e) { return !!e.querySelector('.material-icons-outlined'); });
   }

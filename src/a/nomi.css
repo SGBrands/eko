@@ -1928,6 +1928,10 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.disco
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.discounts-table td.nomi-h2538a6:not(#nomi-boost) { white-space: nowrap !important; text-align: right !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.discounts-table a:is(.disable-coupon, .edit-coupon):not(#nomi-boost) { display: inline-flex !important; align-items: center !important; height: 32px !important; padding: 0 12px !important; margin: 0 0 0 8px !important; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-btn2) !important; border: 1px solid var(--nomi-btn2-line) !important; color: var(--nomi-ink) !important; font: 600 13px/1 var(--nomi-font-sans) !important; text-decoration: none !important; text-transform: capitalize !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper table.discounts-table a:is(.disable-coupon, .edit-coupon):hover:not(#nomi-boost) { background: var(--nomi-btn2-hover) !important; }
+/* Store and portal menu buttons (Preview Store, Edit Website) are secondary: sunshine */
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) :is(a.back-to-builder, a.border-button):not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-btn2) !important; border: 1px solid var(--nomi-btn2-line) !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) :is(a.back-to-builder, a.border-button):hover:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-btn2-hover) !important; }
+html body.cpanel-background:not(.nomi-compact) :is(.store-navigation, .lms-navigation) :is(a.back-to-builder, a.border-button) *:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
