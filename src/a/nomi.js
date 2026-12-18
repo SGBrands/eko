@@ -641,6 +641,18 @@
           var mono = src.classList.contains('nomi-mono'), tags = src.classList.contains('crm-tags-cell');
           var email = /\S+@\S+\.\S+/.test(src.textContent);
           if (c.classList.contains('nomi-c-email') !== email) c.classList.toggle('nomi-c-email', email);
+          /* a person cell (name over email, as in Store orders): initials avatar like the contacts table (Dec 18) */
+          if (c.tagName === 'TD' && email && !c.querySelector(':scope > .nomi-avatar')) {
+            var nm = c.querySelector(':scope > b');
+            if (nm && c.querySelector(':scope > .table-support-text')) {
+              var words = nm.textContent.trim().split(/\s+/).filter(Boolean);
+              var av = document.createElement('span');
+              av.className = 'nomi-avatar';
+              av.textContent = ((words[0] || '?')[0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+              c.insertBefore(av, c.firstChild);
+              c.classList.add('nomi-person');
+            }
+          }
           if (c.classList.contains('nomi-c-mono') !== mono) c.classList.toggle('nomi-c-mono', mono);
           if (c.classList.contains('nomi-c-tags') !== tags) c.classList.toggle('nomi-c-tags', tags);
         });

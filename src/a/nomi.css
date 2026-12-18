@@ -1920,6 +1920,15 @@ html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table tr.flex > :is(th, td).nomi-c-email:not(.flex-1):not(#nomi-boost):not(#nomi-boost-2) { flex: 2 1 0 !important; min-width: 180px !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table tr.flex > td.nomi-c-email:not(#nomi-boost), html body.cpanel-background:not(.nomi-compact) .working-area-wrapper .scrollable-table > table tr.flex > td.nomi-c-email *:not(#nomi-boost) { overflow-wrap: normal !important; word-break: normal !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 
+/* ===== Store tables read like the contacts table (Dec 18): avatar + name, values in mono ===== */
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td.nomi-person:not(#nomi-boost):not(#nomi-boost-2) { display: grid !important; grid-template-columns: 30px minmax(0, 1fr) !important; column-gap: 10px !important; row-gap: 2px !important; align-items: center !important; align-content: center !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td.nomi-person > .nomi-avatar { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--nomi-ink); color: var(--nomi-cream); font: 700 11px/30px var(--nomi-font-sans); text-align: center; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td.nomi-person > b:not(#nomi-boost) { grid-column: 2; font: 600 14px/1.3 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td.nomi-person > .table-support-text:not(#nomi-boost) { grid-column: 2; margin: 0 !important; font: 400 12px/1.3 var(--nomi-font-mono) !important; color: var(--nomi-ink-muted) !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td:not(.nomi-person):not(.checkbox-table):not(#nomi-boost) { font: 400 13px/1.4 var(--nomi-font-mono) !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td:not(.nomi-person) > b:not(#nomi-boost) { display: block !important; font: 400 13px/1.4 var(--nomi-font-mono) !important; color: var(--nomi-ink) !important; white-space: nowrap !important; }
+html body.cpanel-background:not(.nomi-compact) .working-area-wrapper.store-view .scrollable-table > table tr.flex > td:not(.nomi-person) > .table-support-text:not(#nomi-boost) { margin: 2px 0 0 !important; font: 400 12px/1.3 var(--nomi-font-mono) !important; color: var(--nomi-ink-muted) !important; }
+
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
   /* Top bars are white */
