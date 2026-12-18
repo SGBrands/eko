@@ -616,6 +616,13 @@
       var td = img.parentElement, tr = img.closest('tr');
       if (td && td.tagName === 'TD' && !td.classList.contains('nomi-thumbcell')) td.classList.add('nomi-thumbcell');
       if (tr && !tr.classList.contains('nomi-thumbrow')) tr.classList.add('nomi-thumbrow');
+      /* campaign type by its thumbnail: SMS shows eko's sms.png, emails a page preview (Dec 18: icon + color per channel) */
+      if (td && td.tagName === 'TD') {
+        var src = img.getAttribute('src') || '';
+        var sms = /\/messages\/sms/.test(src);
+        td.classList.toggle('nomi-thumb-sms', sms);
+        td.classList.toggle('nomi-thumb-email', !sms);
+      }
     });
     tag(document.querySelectorAll('a.crm-option'), 'nomi-has-svg', function (e) { return !!e.querySelector('svg'); });
     tag(document.querySelectorAll('#inline-popup .funnels-header a.middle-button.gray'), 'nomi-iconbtn', function (e) { return !!e.querySelector('.material-icons-outlined'); });
