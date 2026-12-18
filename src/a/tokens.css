@@ -11,9 +11,9 @@ html:root:root {
   --nomi-tint: #f7f5f1; /* warm fill inside white cards */
   --nomi-row-on: #e3f7f9; /* selected list item: soft cyan */
   --nomi-chip: #f3f0eb;
-  --nomi-signal: #261b2c; /* plum: the main action (Dec 7: violet became a small accent) */
-  --nomi-signal-press: #3e2e48;
-  --nomi-on-signal: #fdf6e4;
+  --nomi-signal: #8f4bd2; /* violet: the main action (Dec 18: back to violet main buttons, white text) */
+  --nomi-signal-press: #7a3cbb;
+  --nomi-on-signal: #ffffff;
   --nomi-highlight: #d6f4f7; /* cyan: where you are */
   --nomi-hover: #f5f2ed; /* hover on white rows and secondary buttons */
   /* NOMI gradient family (Dec 7): each mix blends 3-4 brand colors on a diagonal; one mix per section, never stripes.
@@ -33,11 +33,11 @@ html:root:root {
   --nomi-accent: #8f4bd2;        /* violet, small accent only: text links, workspace tile, AI sparkle, focus */
   --nomi-accent-ink: #6a32a8;
   /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
-  --nomi-sun: #f8e7a6; --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
+  --nomi-sun: #f8e7a6; --nomi-btn2: #f8e7a6; --nomi-btn2-line: #ecd57f; --nomi-btn2-hover: #f3dc86; /* secondary buttons: sunshine (Dec 18) */ --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
   --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
   --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #1e9aab;
   --nomi-success: #1f7a4c; --nomi-success-soft: #e1f2e8; --nomi-danger-soft: #f8dcdd;
-  --nomi-danger: #9e2b2f;       /* VOUS oxblood */
+  --nomi-danger: #c8323f;       /* red (Dec 18: closer to red than the oxblood) */
   --nomi-select: #eb6672;
   --nomi-font-sans: "Archivo", "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --nomi-font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;

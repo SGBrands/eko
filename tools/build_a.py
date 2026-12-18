@@ -141,6 +141,31 @@ for media, sel, body in css_rules(src):
         decls = [d if '!important' in d else d + ' !important' for d in decls]
         rail.append('  ' + ', '.join(keep) + ' { ' + '; '.join(decls) + '; }')
 src += '\n/* ---------- collapsed main menu (generated from the editor icon rail) ---------- */\n@media (min-width: 992px) {\n' + '  html body.cpanel-background.nomi-rail { --nomi-side: 68px; }\n' + '\n'.join(rail) + '\n}\n'
+# Secondary buttons are sunshine (Steph, Dec 18): every text button drawn white with a line border gets the btn2 fill.
+_BTN = re.compile(r'button|-btn|nomi-pill|fh-act|back-to-builder|nomi-lane|crm-option')
+_NOT = re.compile(r'buttons-wrapper|circle-button|input|search|select|textarea|field|icon-only|nomi-search|dropdown|filter-nav')
+def _btn2(m):
+    sel, body = m.group(1), m.group(2)
+    if 'var(--nomi-paper)' not in body:
+        return m.group(0)
+    lead = ''
+    cm = re.match(r'(\s*(?:/\*.*?\*/\s*)*)', sel, flags=re.S)
+    if cm: lead, sel = cm.group(1), sel[cm.end():]
+    if sel.lstrip().startswith('@') or '/*' in sel:
+        return m.group(0)
+    parts = split_sel(sel)
+    yes = [x for x in parts if _BTN.search(x) and not _NOT.search(x)]
+    no = [x for x in parts if x not in yes]
+    if not yes:
+        return m.group(0)
+    hover = all(':hover' in x for x in yes)
+    nb = re.sub(r'background(-color)?:\s*var\(--nomi-paper\)', lambda g: 'background' + (g.group(1) or '') + (': var(--nomi-btn2-hover)' if hover else ': var(--nomi-btn2)'), body)
+    nb = nb.replace('1px solid var(--nomi-line)', '1px solid var(--nomi-btn2-line)').replace('border-color: var(--nomi-ink-muted)', 'border-color: var(--nomi-btn2-line)')
+    out = lead
+    if no:
+        out += ', '.join(no) + ' {' + body + '}\n  '
+    return out + ', '.join(yes) + ' {' + nb + '}'
+src = re.sub(r'([^{}]+)\{([^{}]*)\}', _btn2, src)
 # No :has() in the shipped stylesheet. With any :has() rule present, Chrome re-checks ancestors on every
 # DOM insert, and the editor inserts thousands of nodes while it opens (Dec 8: 45s with, 3s without).
 # Each X:has(arg) becomes X.nomi-h<id>; nomi.js sets that class from the map written below.
