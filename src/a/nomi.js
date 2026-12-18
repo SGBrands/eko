@@ -632,8 +632,8 @@
         else if (!body && rows[i].querySelector(':scope > td')) body = rows[i];
       }
       if (body && body.querySelector(':scope > .nomi-thumbcell')) t.classList.add('nomi-thumbtable');
-      [head, body].forEach(function (r) {
-        if (!r) return;
+      Array.prototype.forEach.call(rows, function (r) {
+        if (!body || !r.classList.contains('flex')) return;
         var ref = body ? body.children : [];
         Array.prototype.forEach.call(r.children, function (c, k) {
           var src = ref[k];
