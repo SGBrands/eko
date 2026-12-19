@@ -12,6 +12,24 @@ Palette A, plum and violet. The account's Custom admin markup (line 3 onward) lo
 Rollback: delete those lines and uncomment the `nomi.min.css` line kept right under them.
 Edit `src/a/` sources, rebuild with `python3 tools/build_a.py` (from the component files) and `tools/minify.py`. Pushes reach the test account within ~10 minutes (browser cache).
 
+## Clean names (added Dec 19, 2026)
+
+| Folder | What it holds |
+| --- | --- |
+| `live/` | What eko will load from Jan 1, 2027: `nomi-base.css` (eko's own styles, cleaned), `nomi-design.css` (the NOMI redesign), `nomi.js` (the NOMI script). |
+| `backups/<date>/` | Frozen copies, never loaded. `2026-09-05/`: `eko-live.css`, `eko-builder.css`, `tcw-builder.css`. `2026-11-28/`: `tcw-panel-settings.md`, `tcw-builder-palette.css`. |
+| `archive/` | Retired experiments, never loaded. `first-recolor/` is the first full recolor (`nomi.css`). |
+| `src/`, `tools/` | Working files. |
+
+**Nothing that loads today was moved or changed.** Live eko still loads `ekobuilder-tcwlook.css`, and the test account still loads `eko.min.css`, `src/a/nomi.min.css` and `src/a/nomi.js`. Those keep their paths. `tools/sync_live.py` copies each build to `live/`, so old and new names always match.
+
+Old names are removed only after launch, once both panels are checked and point at `live/`:
+- `ekobuilder-tcwlook.css` → moves to `backups/2027-01-01/eko-live-before-nomi.css` one week after eko switches.
+- `eko.min.css`, `src/a/nomi.min.css`, `src/a/nomi.js` → removed after the test account points at `live/`.
+- The undated files at the top of `backups/` and the top-level `nomi.css` / `nomi.min.css` → removed after both panels are checked for any link to them.
+
+Build: `python3 tools/build_a.py && python3 tools/minify.py src/a/nomi.css src/a/nomi.min.css && python3 tools/sync_live.py`
+
 ## Files
 
 | File | Status |

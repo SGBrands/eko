@@ -1,0 +1,172 @@
+/* ===== NOMI: Page builder, matching the approved mockup (Builder.dc.html / Page_builder.pdf) =====
+   body.nomi-compact is set by nomi.js on /me/website. Desktop only. */
+@media (min-width: 992px) {
+  /* Icon rail */
+  body.cpanel-background.nomi-compact #action-bar { width: 68px !important; min-width: 68px !important; padding: 14px 12px 16px !important; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper { width: 40px !important; height: 40px !important; margin: 0 auto 18px !important; display: grid !important; place-items: center; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo { max-width: 40px !important; max-height: 40px !important; }
+  body.cpanel-background.nomi-compact #action-bar .main-platform-nav { gap: 6px !important; }
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item:not(.switch-funnel-site) { width: 40px !important; height: 40px !important; border-radius: 10px !important; }
+  body.cpanel-background.nomi-compact #action-bar #dashBtn::after { content: none !important; display: none !important; }
+  body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item[href="/me/settings"] { display: none !important; }
+  body.cpanel-background.nomi-compact .nomi-foot { gap: 6px !important; }
+  body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item, body.cpanel-background.nomi-compact #action-bar .nomi-foot .tools-wrapper > #tools { width: 40px !important; height: 40px !important; border-radius: 10px !important; }
+  body.cpanel-background.nomi-compact .nomi-foot__user { border-top: 0 !important; margin-top: 10px; padding: 0 !important; }
+  /* Old bottom tools: only Save / Publish stay, and they move to the top bar */
+  body.cpanel-background.nomi-compact #action-bar > .flex-none { position: static !important; padding: 0 !important; margin: 0 !important; border: 0 !important; height: 0 !important; overflow: visible !important; }
+  body.cpanel-background.nomi-compact #action-bar > .flex-none > :not(.page-changes-controls) { display: none !important; }
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls { position: fixed !important; top: 9px !important; right: 18px !important; z-index: 60; display: flex !important; flex-direction: row-reverse !important; align-items: center; gap: 8px; height: 40px; margin: 0 !important; }
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls > * { float: none !important; margin: 0 !important; display: flex; align-items: center; gap: 8px; }
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls .none, body.cpanel-background.nomi-compact #action-bar .page-changes-controls .none-soft { display: none !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn { display: inline-flex !important; align-items: center; height: 40px !important; width: auto !important; padding: 0 18px !important; border-radius: 999px !important; border: 1px solid var(--nomi-ink) !important; background: var(--nomi-signal) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; opacity: 1 !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn:hover { background: var(--nomi-signal-press) !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn .material-icons { display: none !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn::after { content: "Publish"; color: var(--nomi-ink); font: 600 14px/1 var(--nomi-font-sans); }
+  body.cpanel-background.nomi-compact #action-bar .save-buttons a { display: inline-flex !important; align-items: center; gap: 6px; height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid var(--nomi-ink) !important; background: transparent !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; }
+  body.cpanel-background.nomi-compact #action-bar .save-buttons a * { color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact #action-bar .save-buttons a.green { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+  body.cpanel-background.nomi-compact #action-bar .save-buttons a.green * { color: var(--nomi-cream) !important; }
+  body.cpanel-background.nomi-compact #action-bar .grid-history-buttons-wrapper a { width: 36px !important; height: 36px !important; border-radius: 10px !important; display: grid !important; place-items: center; background: transparent !important; }
+  body.cpanel-background.nomi-compact #action-bar .grid-history-buttons-wrapper a * { color: var(--nomi-ink) !important; }
+
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item > span,
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item > span::before,
+  body.cpanel-background.nomi-compact #action-bar a.top-bar-nav-item > span::after { display: none !important; font-size: 0 !important; content: none !important; }
+  body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item { font-size: 0 !important; }
+  body.cpanel-background.nomi-compact .nomi-foot a.nomi-foot__item .nomi-ms { font-size: 20px !important; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo-wrapper { overflow: hidden; }
+  body.cpanel-background.nomi-compact #action-bar .top-bar-logo { width: 44px !important; height: 40px !important; max-width: 44px !important; max-height: 40px !important; object-fit: contain; }
+
+  /* Top bar */
+  html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { background: var(--nomi-canvas) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.nomi-hide.nomi-hide, body.cpanel-background.nomi-compact .builder-action-lane > .action-domain-wrapper { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .nomi-lane-domain { order: 3; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::before, body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a::after { display: none !important; content: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { display: block !important; opacity: 1 !important; }
+  body.cpanel-background.nomi-compact .working-area-wrapper { margin-left: 0 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane { height: 58px !important; min-height: 58px !important; padding: 0 140px 0 18px !important; gap: 12px; background: var(--nomi-canvas) !important; border-bottom: 1px solid var(--nomi-line) !important; box-shadow: none !important; box-sizing: border-box; color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .flex-1:first-child { order: 1; gap: 12px; flex: 1 1 auto !important; min-width: 0; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .flex-1.justify-flex-end { order: 2; flex: none !important; gap: 8px; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .action-domain-wrapper { order: 3; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .nomi-lane-preview { order: 4; }
+  body.cpanel-background.nomi-compact .nomi-lane-path { font: 500 13px/18px var(--nomi-font-mono); color: var(--nomi-ink-muted); white-space: nowrap; margin-right: 8px; }
+  body.cpanel-background.nomi-compact .nomi-lane-path b { color: var(--nomi-ink); font-weight: 600; }
+
+  /* Device switch */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons { width: auto !important; margin: 0 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons ul { display: flex !important; gap: 2px; padding: 3px !important; margin: 0 !important; border-radius: 999px; background: #ebe6dc !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li { margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; float: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a { display: grid !important; place-items: center; width: 32px !important; height: 32px !important; padding: 0 !important; border-radius: 50% !important; background: transparent !important; position: static !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { position: static !important; width: 20px !important; height: 20px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg, body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg * { fill: var(--nomi-ink-muted) !important; filter: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active { background: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active svg, body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a.active svg * { fill: var(--nomi-cream) !important; }
+
+  /* Builder / Code */
+  body.cpanel-background.nomi-compact #editorModeToggle { display: flex !important; gap: 2px; height: auto !important; padding: 3px !important; margin: 0 !important; border-radius: 999px !important; background: #ebe6dc !important; border: 0 !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn { display: inline-flex !important; align-items: center; gap: 6px; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; background: transparent !important; color: var(--nomi-ink-muted) !important; font: 500 14px/1 var(--nomi-font-sans) !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn * { color: inherit !important; font-size: 14px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn .material-icons-outlined { font-size: 16px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn.active { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+
+  /* Live address pill */
+  body.cpanel-background.nomi-compact .nomi-lane-url { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 999px; background: #ebe6dc; color: var(--nomi-ink) !important; font: 500 13px/1 var(--nomi-font-mono); text-decoration: none !important; white-space: nowrap; margin-left: auto; margin-right: auto; overflow: hidden; text-overflow: ellipsis; min-width: 120px; flex: 0 1 auto; }
+  body.cpanel-background.nomi-compact .nomi-lane-url .nomi-ms { font-size: 16px; color: var(--nomi-success); }
+
+  /* SEO, Domain settings, Preview as outline pills */
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn,
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview, body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain { white-space: nowrap !important; flex: none !important; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px; height: 40px !important; width: auto !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; border: 1px solid var(--nomi-line) !important; background: var(--nomi-paper) !important; color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans) !important; box-shadow: none !important; cursor: pointer; text-decoration: none !important; position: static !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview { border-color: var(--nomi-ink) !important; background: transparent !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn:hover,
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain:hover,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview:hover, body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain:hover { border-color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn span { font: 600 14px/1 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn svg { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn::before { content: "travel_explore"; font-family: "Material Icons Outlined"; font-size: 18px; font-weight: 400; font-feature-settings: "liga"; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain { font-size: 0 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain > * { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain::before { content: "language"; font-family: "Material Icons Outlined"; font-size: 18px; font-weight: 400; font-feature-settings: "liga"; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.connect-domain::after { content: "Domain settings"; font: 600 14px/1 var(--nomi-font-sans); position: static !important; display: inline !important; background: none !important; color: var(--nomi-ink) !important; width: auto !important; height: auto !important; transform: none !important; opacity: 1 !important; padding: 0 !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .action-domain, body.cpanel-background.nomi-compact .builder-action-lane .action-domain-wrapper { background: transparent !important; border: 0 !important; padding: 0 !important; height: auto !important; }
+
+  /* Floating tool palette */
+  body.cpanel-background.nomi-compact .builder-navigation { z-index: 40 !important; left: 87px !important; top: 82px !important; bottom: auto !important; height: auto !important; width: 52px !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+  body.cpanel-background.nomi-compact .builder-navigation .cpanel-left-wrapper, body.cpanel-background.nomi-compact .builder-navigation .subnav-controls, body.cpanel-background.nomi-compact #websiteNav { position: static !important; width: 52px !important; height: auto !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper { position: static !important; display: flex !important; flex-direction: column; align-items: center; gap: 4px; width: 52px !important; height: auto !important; padding: 6px 0 !important; border-radius: 14px; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .06) !important; top: auto !important; transform: none !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a { position: static !important; display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: 0 !important; padding: 0 !important; border-radius: 10px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a:hover { background: #efece7 !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.active, body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.selected { background: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a svg, body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a svg * { fill: var(--nomi-ink) !important; }
+  body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.active svg, body.cpanel-background.nomi-compact #websiteNav .buttons-wrapper > a.active svg * { fill: var(--nomi-cream) !important; }
+  body.cpanel-background.nomi-compact .clipboard-wrapper { left: 88px !important; top: auto !important; bottom: 24px !important; }
+
+  /* Canvas: the page sits as a white sheet on the cream background */
+  body.cpanel-background.nomi-compact .working-area-wrapper, body.cpanel-background.nomi-compact .working-area-wrapper-inner { background: var(--nomi-canvas) !important; }
+  body.cpanel-background.nomi-compact .working-area-wrapper-inner > .working-area { padding: 24px 18px 24px 90px !important; background: var(--nomi-canvas) !important; box-sizing: border-box; }
+  body.cpanel-background.nomi-compact .working-area > #website { border-radius: 16px; border: 1px solid var(--nomi-line); background-color: #fff; }
+  body.cpanel-background.nomi-compact .fixed-header-wrapper { left: 158px !important; right: 18px !important; width: auto !important; }
+}
+
+/* ===== Compact builder top bar (Nov 28): eko-sized controls, nothing overlaps ===== */
+@media (min-width: 992px) {
+  html body.cpanel-background.nomi-compact .working-area-wrapper .builder-action-lane { height: 48px !important; min-height: 48px !important; padding: 0 112px 0 14px !important; gap: 8px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .flex-1:first-child { gap: 8px !important; overflow: hidden; }
+  body.cpanel-background.nomi-compact .builder-action-lane > .flex-1.justify-flex-end { gap: 6px !important; }
+  /* Path: small, and cut with … when the site name is long */
+  body.cpanel-background.nomi-compact .nomi-lane-path { font-size: 12px !important; line-height: 16px !important; margin-right: 4px !important; flex: 0 1 auto !important; min-width: 0 !important; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Device switch and Builder/Code */
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons { flex: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons ul { padding: 2px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a { width: 28px !important; height: 28px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .viewport-buttons li a svg { width: 17px !important; height: 17px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle { flex: none !important; padding: 2px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn { height: 28px !important; padding: 0 10px !important; gap: 4px !important; font-size: 13px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn * { font-size: 13px !important; }
+  body.cpanel-background.nomi-compact #editorModeToggle a.editor-mode-btn .material-icons-outlined { font-size: 15px !important; }
+  /* Live address: shrinks first */
+  body.cpanel-background.nomi-compact .nomi-lane-url { height: 28px !important; padding: 0 10px !important; gap: 6px !important; font-size: 12px !important; margin: 0 0 0 4px !important; flex: 0 1 auto !important; min-width: 0 !important; max-width: 220px; }
+  body.cpanel-background.nomi-compact .nomi-lane-url .nomi-ms { font-size: 14px !important; }
+  /* SEO, Domain settings, Preview: 32px pills */
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview { height: 32px !important; padding: 0 12px !important; gap: 6px !important; font-size: 13px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn span { font-size: 13px !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn::before,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain .nomi-ms,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview .nomi-ms { font-size: 16px !important; }
+  /* Save / Publish: same height, centered in the 48px bar */
+  body.cpanel-background.nomi-compact #action-bar .page-changes-controls { top: 8px !important; right: 14px !important; height: 32px !important; gap: 6px !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn,
+  body.cpanel-background.nomi-compact #action-bar .save-buttons a { height: 32px !important; padding: 0 14px !important; font-size: 13px !important; }
+  body.cpanel-background.nomi-compact #action-bar a.publish-btn::after { font-size: 13px !important; }
+  body.cpanel-background.nomi-compact #action-bar .grid-history-buttons-wrapper a { width: 30px !important; height: 30px !important; }
+  /* Tool palette and page start right under the shorter bar */
+  body.cpanel-background.nomi-compact .builder-navigation { top: 72px !important; }
+  body.cpanel-background.nomi-compact .working-area-wrapper-inner > .working-area { padding-top: 24px !important; }
+}
+/* Narrower screens: the address pill goes first, then labels become icons (names stay as tooltips) */
+@media (min-width: 992px) and (max-width: 1360px) {
+  body.cpanel-background.nomi-compact .nomi-lane-url { display: none !important; }
+}
+@media (min-width: 992px) and (max-width: 1200px) {
+  body.cpanel-background.nomi-compact .builder-action-lane a.seo-audit-lane-btn span { display: none !important; }
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-domain,
+  body.cpanel-background.nomi-compact .builder-action-lane .nomi-lane-preview { font-size: 0 !important; padding: 0 9px !important; gap: 0 !important; }
+  body.cpanel-background.nomi-compact .nomi-lane-path { max-width: 160px; }
+}
+
+/* ===== Builder tool palette and clipboard (Nov 28) ===== */
+@media (min-width: 992px) {
+  /* Two palette buttons had no icon (eko hides the icon text and draws icons with ::before) */
+  body.cpanel-background.nomi-compact #globalStyling i::before,
+  body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { font-family: "Material Icons Outlined"; font-size: 24px; line-height: 52px; display: block; font-feature-settings: "liga"; }
+  body.cpanel-background.nomi-compact #globalStyling i::before { content: "palette"; }
+  body.cpanel-background.nomi-compact #themeSettingsBtnSmall i::before { content: "tune"; }
+  /* Clipboard bubble: opens beside the palette so the whole panel is on screen */
+  html body.cpanel-background.nomi-compact .clipboard-wrapper.open { top: 72px !important; bottom: auto !important; left: 150px !important; }
+}
+@media (min-width: 992px) {
+  /* Pages, Add element and Global styling panels open beside the palette, below the top bar, instead of covering the sidebar */
+  html body.cpanel-background.nomi-compact #inline-popup.cpanel-popup { left: 150px !important; top: 56px !important; bottom: 8px !important; height: auto !important; max-height: calc(100vh - 64px) !important; border-radius: 14px !important; border: 1px solid var(--nomi-line) !important; box-shadow: 0 12px 32px rgba(38, 27, 44, .12) !important; overflow: hidden !important; }
+}
