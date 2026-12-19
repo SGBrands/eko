@@ -33,7 +33,7 @@ html:root:root {
   --nomi-accent: #8f4bd2;        /* violet, small accent only: text links, workspace tile, AI sparkle, focus */
   --nomi-accent-ink: #6a32a8;
   /* Accent roles (Dec 7): violet = actions, cyan = where you are, sunshine = needs attention; tags use all three */
-  --nomi-sun: #f8e7a6; --nomi-btn2: #f8e7a6; --nomi-btn2-line: #ecd57f; --nomi-btn2-hover: #f3dc86; /* secondary buttons: sunshine (Dec 18) */ --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
+  --nomi-sun: #f8e7a6; --nomi-btn2: #ffffff; --nomi-btn2-line: #e9e5df; --nomi-btn2-hover: #fbf0c4; /* secondary buttons: white, soft sunshine on hover (Dec 19) */ --nomi-sun-soft: #fbf0c4; --nomi-sun-ink: #5a4a08;
   --nomi-violet-soft: #f1eafc; --nomi-violet-ink: #4b2a6e;
   --nomi-cyan-line: #9fe3eb; --nomi-cyan-strong: #1e9aab;
   --nomi-success: #1f7a4c; --nomi-success-soft: #e1f2e8; --nomi-danger-soft: #f8dcdd;

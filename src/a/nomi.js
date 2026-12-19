@@ -704,7 +704,15 @@
     });
   }
   var hasFrame = 0;
-  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); }); }
+  // Email "From scratch > HTML": wrap long lines in the code editor so nothing hides past the edge (Dec 19)
+  function htmlEmailEditor() {
+    var el = document.querySelector('.email-html-editor .CodeMirror');
+    if (!el || !el.CodeMirror || el.dataset.nomiWrap) return;
+    el.dataset.nomiWrap = '1';
+    el.CodeMirror.setOption('lineWrapping', true);
+    el.CodeMirror.refresh();
+  }
+  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); }); }
   /* Some panels switch views with a class change, which the page observer does not see: re-tag after clicks */
   document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); setTimeout(queueHasTags, 400); }, true);
 
