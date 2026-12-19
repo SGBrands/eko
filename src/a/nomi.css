@@ -1985,6 +1985,9 @@ html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box *:n
 html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(.gray-text, small, label):not(#nomi-boost) { opacity: .85; }
 html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(a, .middle-button):not(#nomi-boost) { background: var(--nomi-btn2) !important; border: 1px solid transparent !important; color: var(--nomi-ink) !important; }
 html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(a, .middle-button):hover:not(#nomi-boost) { background: var(--nomi-sun-soft) !important; }
+/* Growth stays green (and a drop red) on the gradient (Dec 19) */
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .increase:not(#nomi-boost):not(#nomi-boost-2), html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .increase *:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-success) !important; }
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .decrease:not(#nomi-boost):not(#nomi-boost-2), html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .decrease *:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-danger) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
