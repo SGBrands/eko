@@ -705,11 +705,24 @@
   }
   var hasFrame = 0;
   // Email "From scratch > HTML": wrap long lines in the code editor so nothing hides past the edge (Dec 19)
+  // The preview frame gets eko's grey page; show the email on white with room around it (preview only, the email itself is untouched)
+  function htmlEmailPreview() {
+    var f = document.querySelector('.email-html-editor #rawEmailTarget iframe');
+    var d; try { d = f && f.contentDocument; } catch (e) { return; }
+    if (!d || !d.head || d.getElementById('nomi-preview-page')) return;
+    var st = d.createElement('style'); st.id = 'nomi-preview-page';
+    st.textContent = 'html,body{background:#ffffff !important}body{padding:24px !important;box-sizing:border-box}';
+    d.head.appendChild(st);
+  }
   function htmlEmailEditor() {
     var el = document.querySelector('.email-html-editor .CodeMirror');
+    htmlEmailPreview();
     if (!el || !el.CodeMirror || el.dataset.nomiWrap) return;
     el.dataset.nomiWrap = '1';
     el.CodeMirror.setOption('lineWrapping', true);
+    el.CodeMirror.on('change', function () { setTimeout(htmlEmailPreview, 60); setTimeout(htmlEmailPreview, 400); });
+    var f = document.querySelector('.email-html-editor #rawEmailTarget iframe');
+    if (f) f.addEventListener('load', htmlEmailPreview);
     el.CodeMirror.refresh();
   }
   function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); }); }
