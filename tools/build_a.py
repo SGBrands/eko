@@ -78,7 +78,7 @@ src += '''
   body.cpanel-background .nomi-sw__tile { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
 }
 '''
-src='\n'.join(l for l in src.split('\n') if 'nomi-welcome' not in l)
+# (Dec 19) The welcome band is back on Home in the Lagoon gradient, so its rules are kept.
 # One sidebar width and header height, set in components-system.css
 src = src.replace('248px', 'var(--nomi-side)').replace('calc(100vh - 58px)', 'calc(100vh - var(--nomi-head))')
 # Buttons are semi-round everywhere (Steph, Nov 28): pills become 10px; items inside a segmented control 8px

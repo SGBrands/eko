@@ -46,3 +46,11 @@ body.cpanel-background .anl-side .anl-kvr { box-shadow: none !important; border-
 body.cpanel-background .anl-side .anl-kvr:last-child { border-bottom: 0 !important; }
 body.cpanel-background .dashboard-header a.rename-icon svg { background: transparent !important; border: 1px solid #3a3734 !important; border-radius: 10px !important; padding: 6px !important; }
 body.cpanel-background .dashboard-header a.rename-icon svg, body.cpanel-background .dashboard-header a.rename-icon svg * { fill: var(--nomi-cream) !important; }
+/* Welcome band on Home (Dec 19): a brand moment in the Lagoon gradient, ink text */
+body.cpanel-background .dashboard-new-content > .nomi-hello { position: relative; display: flex; align-items: center; min-height: 112px; margin: 0 0 20px; padding: 24px 28px; border-radius: 16px; background: var(--nomi-grad-lagoon); color: var(--nomi-ink); overflow: hidden; box-sizing: border-box; }
+body.cpanel-background .dashboard-new-content > .nomi-hello::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(253,246,228,.55), transparent); pointer-events: none; }
+body.cpanel-background .dashboard-new-content > .nomi-hello h2 { margin: 0 0 6px !important; font: 800 28px/1.15 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; letter-spacing: -0.01em; }
+body.cpanel-background .dashboard-new-content > .nomi-hello p { margin: 0 !important; font: 500 15px/1.5 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; max-width: 60ch; }
+/* The selected stat tile keeps its cyan, with a thin Lagoon line along the bottom */
+body.cpanel-background .anl-tabs .anl-tab.anl-on { position: relative !important; overflow: hidden !important; }
+body.cpanel-background .anl-tabs .anl-tab.anl-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--nomi-grad-lagoon); }

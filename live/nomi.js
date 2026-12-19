@@ -730,7 +730,19 @@
     if (f) f.addEventListener('load', htmlEmailPreview);
     el.CodeMirror.refresh();
   }
-  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); }); }
+  // Dashboard welcome band: the NOMI Lagoon gradient above the stats (Dec 19)
+  function welcomeBand() {
+    var anl = document.querySelector('.dashboard-new-content > .anl');
+    if (!anl || (anl.previousElementSibling && anl.previousElementSibling.classList.contains('nomi-hello'))) return;
+    var h = new Date().getHours();
+    var hello = h < 12 ? 'Good morning' : (h < 18 ? 'Good afternoon' : 'Good evening');
+    var band = document.createElement('div');
+    band.className = 'nomi-hello';
+    band.innerHTML = '<div class="nomi-hello-text"><h2></h2><p>Here is how your business is doing. Pick a number below to see more.</p></div>';
+    band.querySelector('h2').textContent = hello;
+    anl.parentNode.insertBefore(band, anl);
+  }
+  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); welcomeBand(); }); }
   /* Some panels switch views with a class change, which the page observer does not see: re-tag after clicks */
   document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); setTimeout(queueHasTags, 400); }, true);
 

@@ -257,6 +257,14 @@ body.cpanel-background .anl-side .anl-kvr { box-shadow: none !important; border-
 body.cpanel-background .anl-side .anl-kvr:last-child { border-bottom: 0 !important; }
 body.cpanel-background .dashboard-header a.rename-icon svg { background: transparent !important; border: 1px solid var(--nomi-ink-border) !important; border-radius: 10px !important; padding: 6px !important; }
 body.cpanel-background .dashboard-header a.rename-icon svg, body.cpanel-background .dashboard-header a.rename-icon svg * { fill: var(--nomi-cream) !important; }
+/* Welcome band on Home (Dec 19): a brand moment in the Lagoon gradient, ink text */
+body.cpanel-background .dashboard-new-content > .nomi-hello { position: relative; display: flex; align-items: center; min-height: 112px; margin: 0 0 20px; padding: 24px 28px; border-radius: 16px; background: var(--nomi-grad-lagoon); color: var(--nomi-ink); overflow: hidden; box-sizing: border-box; }
+body.cpanel-background .dashboard-new-content > .nomi-hello::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(253,246,228,.55), transparent); pointer-events: none; }
+body.cpanel-background .dashboard-new-content > .nomi-hello h2 { margin: 0 0 6px !important; font: 800 28px/1.15 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; letter-spacing: -0.01em; }
+body.cpanel-background .dashboard-new-content > .nomi-hello p { margin: 0 !important; font: 500 15px/1.5 var(--nomi-font-sans) !important; color: var(--nomi-ink) !important; max-width: 60ch; }
+/* The selected stat tile keeps its cyan, with a thin Lagoon line along the bottom */
+body.cpanel-background .anl-tabs .anl-tab.anl-on { position: relative !important; overflow: hidden !important; }
+body.cpanel-background .anl-tabs .anl-tab.anl-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--nomi-grad-lagoon); }
 
 /* ---------- components-contacts.css ---------- */
 
@@ -389,6 +397,13 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .new-dashboard-wrapper > .dashboard-content-outer { width: 100% !important; margin-left: 0 !important; }
 
   /* Welcome band (added by nomi.js on the dashboard) */
+  body.cpanel-background .nomi-welcome { margin: 0 0 24px; border-radius: 28px; padding: 32px 40px; color: var(--nomi-on-signal); text-align: left; background: radial-gradient(at 0% 0%, var(--nomi-cyan) 0px, transparent 55%), radial-gradient(at 100% 0%, var(--nomi-signal) 0px, transparent 55%), radial-gradient(at 100% 100%, var(--nomi-coral) 0px, transparent 60%), radial-gradient(at 0% 100%, var(--nomi-periwinkle) 0px, transparent 60%), var(--nomi-violet); }
+  body.cpanel-background .nomi-welcome__path { display: flex; justify-content: space-between; font: 600 13px/18px var(--nomi-font-mono); padding-bottom: 12px; border-bottom: 1.5px solid var(--nomi-ink); margin-bottom: 22px; }
+  body.cpanel-background .nomi-welcome h2 { margin: 0; font-family: var(--globalFont) !important; font-weight: 800 !important; font-size: 42px !important; line-height: 44px !important; letter-spacing: -1.2px !important; color: var(--nomi-ink) !important; }
+  body.cpanel-background .nomi-welcome p { margin: 10px 0 20px; font: 400 15px/24px var(--nomi-font-mono); color: var(--nomi-ink); }
+  body.cpanel-background .nomi-welcome__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  body.cpanel-background .nomi-welcome a { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: var(--nomi-radius-btn); border: 1px solid var(--nomi-ink); color: var(--nomi-ink) !important; font-weight: 600; text-decoration: none !important; background: transparent; }
+  body.cpanel-background .nomi-welcome a.is-primary { background: var(--nomi-signal); color: var(--nomi-on-signal) !important; }
 
   /* Builder: the sidebar collapses to an icon strip (body.nomi-compact is set by nomi.js on /me/website) */
   body.cpanel-background.nomi-compact #action-bar { width: 72px !important; min-width: 72px !important; padding: 16px 10px !important; }
@@ -514,6 +529,14 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .dashboard-new-content { margin-top: 0 !important; display: flex; flex-direction: column; gap: 24px; }
   body.cpanel-background .dashboard-new-content > * { margin-bottom: 0 !important; }
 
+  body.cpanel-background .nomi-welcome { margin: 0 !important; padding: 36px 40px !important; }
+  body.cpanel-background .nomi-welcome__path { margin-bottom: 24px !important; }
+  body.cpanel-background .nomi-welcome h2 { font-size: 44px !important; line-height: 46px !important; }
+  body.cpanel-background .nomi-welcome p { margin: 12px 0 24px !important; max-width: 56ch; }
+  body.cpanel-background .nomi-welcome .nomi-welcome__actions a, body.cpanel-background .nomi-welcome .nomi-welcome__actions button { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: var(--nomi-radius-btn); border: 1px solid var(--nomi-ink); color: var(--nomi-ink) !important; font: 600 14px/1 var(--nomi-font-sans); text-decoration: none !important; background: transparent; cursor: pointer; }
+  body.cpanel-background .nomi-welcome .nomi-welcome__actions .is-primary { background: var(--nomi-signal); color: var(--nomi-on-signal) !important; }
+  body.cpanel-background .nomi-welcome .nomi-welcome__actions a:hover, body.cpanel-background .nomi-welcome .nomi-welcome__actions button:hover { background: var(--nomi-ink); color: var(--nomi-cream) !important; }
+  body.cpanel-background .nomi-welcome .nomi-welcome__actions .is-primary:hover { background: var(--nomi-signal-press); color: var(--nomi-on-signal) !important; }
 
   /* Title row: Dashboard + segmented tabs + filters */
   body.cpanel-background .dashboard-new-content .header-row { display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -620,6 +643,7 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background .crm-table-outer td.nomi-tags { white-space: normal !important; }
 }
 /* Below desktop the NOMI additions stay hidden */
+@media (max-width: 991px) { .nomi-top, .nomi-foot, .nomi-sw, .nomi-welcome { display: none !important; } }
 @media (min-width: 992px) {
   /* On Admins, Billing and Account the Dashboard tabs stay at the top of the page (on Overview they sit next to the title) */
   body.cpanel-background .dashboard-content-wrapper > ul.dashboard-upper-navigation { display: flex !important; width: max-content !important; max-width: none !important; margin: 0 0 24px !important; padding: 3px !important; gap: 2px; border-radius: var(--nomi-radius-btn) !important; background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; float: none !important; }
@@ -1834,6 +1858,7 @@ html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create
 html body.cpanel-background:not(.nomi-compact) .booking-buttons-wrapper a.create-booking-btn:not(#nomi-boost):hover { background: var(--nomi-signal-press) !important; color: var(--nomi-on-signal) !important; }
 /* Main buttons are plum (Dec 7); violet is a small accent */
 html body.cpanel-background .nomi-sw__tile:not(#nomi-boost) { background: var(--nomi-accent) !important; color: #fff !important; }
+html body.cpanel-background :is(.nomi-pill.is-primary, .nomi-welcome .is-primary):hover { color: var(--nomi-on-signal) !important; }
 html body.cpanel-background:not(.nomi-compact) .working-area-wrapper a.blue-text:not(.middle-button):not(#nomi-boost) { color: var(--nomi-accent-ink) !important; }
 html body.cpanel-background :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--nomi-accent) !important; outline-offset: 2px; }
 
