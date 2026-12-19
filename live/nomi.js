@@ -717,6 +717,11 @@
   function htmlEmailEditor() {
     var el = document.querySelector('.email-html-editor .CodeMirror');
     htmlEmailPreview();
+    // eko rewrites the preview frame after it loads, so keep checking while this editor is open
+    if (el && !window.__nomiPreviewTimer) window.__nomiPreviewTimer = setInterval(function () {
+      if (!document.querySelector('.email-html-editor')) { clearInterval(window.__nomiPreviewTimer); window.__nomiPreviewTimer = 0; return; }
+      htmlEmailPreview();
+    }, 500);
     if (!el || !el.CodeMirror || el.dataset.nomiWrap) return;
     el.dataset.nomiWrap = '1';
     el.CodeMirror.setOption('lineWrapping', true);
