@@ -1044,3 +1044,9 @@ html body.cpanel-background:not(.nomi-compact) .sched-cal .sched-cell.other-mont
 html body.cpanel-background:not(.nomi-compact) .sched-cal .sched-cell-num:not(#nomi-boost) { border-radius: 999px; }
 /* Today in violet, like the main action */
 html body.cpanel-background:not(.nomi-compact) .sched-cal .sched-cell.is-today .sched-cell-num:not(#nomi-boost) { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+/* Email dashboard Statistics: a brand moment in the Lagoon gradient, ink text, white button (Dec 19) */
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box:not(#nomi-boost) { background: var(--nomi-grad-lagoon) !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important; overflow: hidden !important; box-sizing: border-box !important; }
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box *:not(#nomi-boost):not(.middle-button):not(a) { color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(.gray-text, small, label):not(#nomi-boost) { opacity: .85; }
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(a, .middle-button):not(#nomi-boost) { background: var(--nomi-paper) !important; border: 1px solid transparent !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is(a, .middle-button):hover:not(#nomi-boost) { background: var(--nomi-sun-soft) !important; }

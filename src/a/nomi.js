@@ -753,7 +753,16 @@
     var go = function () { if (!i.naturalWidth) return; i.dataset.nomiShape = '1'; if (i.naturalWidth / i.naturalHeight < 1.4) i.classList.add('nomi-logo-sq'); };
     if (i.complete) go(); else i.addEventListener('load', go, { once: true });
   }
-  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); welcomeBand(); logoShape(); }); }
+  // Email dashboard: the Statistics box ends where the last campaign row ends (Dec 19)
+  function statsBox() {
+    var box = document.querySelector('.mkt-dash .side-analytics-box');
+    var t = document.querySelector('.mkt-dash table.nomi-thumbtable, .mkt-dash .scrollable-table > table');
+    if (!box || !t) return;
+    var h = Math.round(t.getBoundingClientRect().bottom - box.getBoundingClientRect().top);
+    if (h > 200 && box.style.height !== h + 'px') { box.style.height = h + 'px'; box.style.alignSelf = 'flex-start'; }
+  }
+  window.addEventListener('resize', function () { statsBox(); });
+  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); welcomeBand(); logoShape(); statsBox(); }); }
   /* Some panels switch views with a class change, which the page observer does not see: re-tag after clicks */
   document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); setTimeout(queueHasTags, 400); }, true);
 
