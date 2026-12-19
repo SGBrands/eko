@@ -640,6 +640,9 @@
           var src = ref[k];
           if (!src) return;
           var mono = src.classList.contains('nomi-mono'), tags = src.classList.contains('crm-tags-cell');
+          /* the campaign icon column, wherever it sits (first on the email dashboard, second in campaign lists) */
+          var thumb = src.classList.contains('nomi-thumbcell');
+          if (c.classList.contains('nomi-c-thumb') !== thumb) c.classList.toggle('nomi-c-thumb', thumb);
           var email = /\S+@\S+\.\S+/.test(src.textContent);
           if (c.classList.contains('nomi-c-email') !== email) c.classList.toggle('nomi-c-email', email);
           var num = /^[#\d.,]{1,6}$/.test(src.textContent.trim());
