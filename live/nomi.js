@@ -758,7 +758,9 @@
     var box = document.querySelector('.mkt-dash .side-analytics-box');
     var t = document.querySelector('.mkt-dash table.nomi-thumbtable, .mkt-dash .scrollable-table > table');
     if (!box || !t) return;
-    var h = Math.round(t.getBoundingClientRect().bottom - box.getBoundingClientRect().top);
+    var rows = t.querySelectorAll('tr');
+    var last = rows.length ? rows[rows.length - 1] : t;
+    var h = Math.round(last.getBoundingClientRect().bottom - box.getBoundingClientRect().top);
     if (h > 200 && box.style.height !== h + 'px') { box.style.height = h + 'px'; box.style.alignSelf = 'flex-start'; }
   }
   window.addEventListener('resize', function () { statsBox(); });
