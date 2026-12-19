@@ -60,7 +60,9 @@
   body.cpanel-background #action-bar #dashBtn::before { content: "space_dashboard"; font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; }
   body.cpanel-background #action-bar #dashBtn.active::before { color: var(--nomi-ink); }
   /* Logo: the account's own logo, drawn in white on the black sidebar */
-  body.cpanel-background #action-bar .top-bar-logo { filter: brightness(0) invert(1) !important; }
+  /* Logo in cream on plum. Works for transparent logos (TCW) and logos on a white square (eko, Dec 19): invert, then screen drops the black */
+  body.cpanel-background #action-bar .top-bar-logo { filter: grayscale(1) invert(1) contrast(1.2) !important; mix-blend-mode: screen !important; }
+  body.cpanel-background #action-bar .logo-navs-wrapper { background-color: inherit !important; }
   body.cpanel-background #action-bar .switch-funnel-site > div:not(.switch-icon) { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--nomi-cream) !important; width: auto !important; height: auto !important; line-height: 18px !important; white-space: normal !important; overflow: visible !important; text-align: left !important; }
   body.cpanel-background #action-bar > :last-child a, body.cpanel-background #action-bar > :last-child div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
   /* The sidebar holds the project switcher, so the dashboard's project column is not needed on desktop */

@@ -74,11 +74,12 @@
   /* Sidebar footer button to the member area (TCW Tribe on the test account, NOMI-U on eko) */
   function nomiU(f) {
     if (f.querySelector('.nomi-foot__cta')) return;
+    // eko has no Tribe menu item: NOMI-U lives at useeko.com/nomi-u (Dec 19)
     var tribe = document.getElementById('tcwTribeMenu');
-    if (!tribe || !tribe.href) return;
     var a = el('a', 'nomi-foot__cta');
-    a.href = tribe.href;
-    if (tribe.target) { a.target = tribe.target; a.rel = 'noopener'; }
+    a.href = (tribe && tribe.href) ? tribe.href : 'https://useeko.com/nomi-u';
+    a.target = (tribe && tribe.target) ? tribe.target : '_blank';
+    a.rel = 'noopener';
     a.title = 'Access NOMI-U';
     a.appendChild(icon('school'));
     a.appendChild(el('span', 'nomi-foot__cta-label', 'Access NOMI-U \u2192'));
@@ -742,7 +743,14 @@
     band.querySelector('h2').textContent = hello;
     anl.parentNode.insertBefore(band, anl);
   }
-  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); welcomeBand(); }); }
+  // Square logo files get cropped to their middle band (eko's logo is a square)
+  function logoShape() {
+    var i = document.querySelector('#action-bar img.top-bar-logo');
+    if (!i || i.dataset.nomiShape) return;
+    var go = function () { if (!i.naturalWidth) return; i.dataset.nomiShape = '1'; if (i.naturalWidth / i.naturalHeight < 1.4) i.classList.add('nomi-logo-sq'); };
+    if (i.complete) go(); else i.addEventListener('load', go, { once: true });
+  }
+  function queueHasTags() { if (!hasFrame) hasFrame = requestAnimationFrame(function () { hasFrame = 0; hasTags(); widgetNames(); htmlEmailEditor(); welcomeBand(); logoShape(); }); }
   /* Some panels switch views with a class change, which the page observer does not see: re-tag after clicks */
   document.addEventListener('click', function () { queueHasTags(); setTimeout(queueHasTags, 80); setTimeout(queueHasTags, 400); }, true);
 

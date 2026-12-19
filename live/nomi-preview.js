@@ -25,5 +25,19 @@
     css('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
     var s = document.createElement('script'); s.src = base + 'nomi.js' + v; s.defer = true; head.appendChild(s);
     document.documentElement.className += ' nomi-preview';
+    // eko's panel differs from the test account in three settings that change on Jan 1 (backups/2026-12-19/tcw-panel-settings.md).
+    // In preview only, show them as they will be: Archivo font, black brand color, white Add Widget panel.
+    function panelAsJan1() {
+      var st = document.querySelectorAll('style');
+      for (var k = 0; k < st.length; k++) {
+        var t = st[k].textContent;
+        if (!t || t.indexOf('--platform-color-primary') < 0 && t.indexOf('--globalFont') < 0 && t.indexOf('addWidgetsWindow') < 0) continue;
+        var n = t.replace(/#424245/gi, '#000000').replace(/rgb\(66, ?66, ?69\)/g, 'rgb(0, 0, 0)').replace(/"DM Sans"/g, 'Archivo').replace(/#f8f8f8/gi, '#ffffff').replace(/rgb\(248, ?248, ?248\)/g, 'rgb(255, 255, 255)');
+        if (n !== t) st[k].textContent = n;
+      }
+    }
+    panelAsJan1();
+    document.addEventListener('DOMContentLoaded', panelAsJan1);
+    window.addEventListener('load', panelAsJan1);
   } catch (e) {}
 })();

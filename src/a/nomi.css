@@ -386,7 +386,9 @@ body.cpanel-background .filter-nav a.small-button.with-icon.blue * { color: var(
   body.cpanel-background #action-bar #dashBtn::before { content: "space_dashboard"; font-family: "Material Icons Outlined"; font-size: 20px; line-height: 1; color: var(--nomi-on-ink-muted); font-feature-settings: "liga"; }
   body.cpanel-background #action-bar #dashBtn.active::before { color: var(--nomi-ink); }
   /* Logo: the account's own logo, drawn in white on the black sidebar */
-  body.cpanel-background #action-bar .top-bar-logo { filter: brightness(0) invert(1) !important; }
+  /* Logo in cream on plum. Works for transparent logos (TCW) and logos on a white square (eko, Dec 19): invert, then screen drops the black */
+  body.cpanel-background #action-bar .top-bar-logo { filter: grayscale(1) invert(1) contrast(1.2) !important; mix-blend-mode: screen !important; }
+  body.cpanel-background #action-bar .logo-navs-wrapper { background-color: inherit !important; }
   body.cpanel-background #action-bar .switch-funnel-site > div:not(.switch-icon) { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--nomi-cream) !important; width: auto !important; height: auto !important; line-height: 18px !important; white-space: normal !important; overflow: visible !important; text-align: left !important; }
   body.cpanel-background #action-bar > :last-child a, body.cpanel-background #action-bar > :last-child div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
   /* The sidebar holds the project switcher, so the dashboard's project column is not needed on desktop */
@@ -1963,6 +1965,11 @@ html body.cpanel-background .email-html-editor #rawEmailTarget:not(#nomi-boost) 
 html body.cpanel-background .email-html-editor #rawEmailTarget iframe:not(#nomi-boost) { width: 100% !important; height: 100% !important; border: 0 !important; background: var(--nomi-paper) !important; }
 html body.cpanel-background .email-html-editor > .col10:not(.preview-area):not(#nomi-boost) { display: flex !important; flex-direction: column !important; background: #1f1a22 !important; }
 html body.cpanel-background .email-html-editor > .col10:not(.preview-area) > .CodeMirror:not(#nomi-boost) { flex: 1 1 auto !important; height: 100% !important; width: 100% !important; font: 13px/1.6 "Spline Sans Mono", ui-monospace, monospace !important; }
+/* Square logo files (eko's is a white square with the wordmark in the middle): crop to the wordmark (Dec 19) */
+html body.cpanel-background:not(.nomi-compact) #action-bar img.top-bar-logo.nomi-logo-sq:not(#nomi-boost) { width: 72px !important; height: 28px !important; max-height: 28px !important; object-fit: cover !important; }
+/* Contacts tags: long tags end with an ellipsis inside the column; dates get room for "September 20, 2021" (Dec 19) */
+html body.cpanel-background .scrollable-table > table .nomi-c-tags .nomi-tag:not(#nomi-boost) { display: inline-block !important; max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; vertical-align: middle !important; box-sizing: border-box !important; }
+html body.cpanel-background .scrollable-table > table :is(td, th).nomi-c-date:not(#nomi-boost) { flex: 1.3 1 0 !important; min-width: 184px !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
