@@ -32,12 +32,27 @@
       for (var k = 0; k < st.length; k++) {
         var t = st[k].textContent;
         if (!t || t.indexOf('--platform-color-primary') < 0 && t.indexOf('--globalFont') < 0 && t.indexOf('addWidgetsWindow') < 0) continue;
-        var n = t.replace(/#424245/gi, '#000000').replace(/rgb\(66, ?66, ?69\)/g, 'rgb(0, 0, 0)').replace(/"DM Sans"/g, 'Archivo').replace(/#f8f8f8/gi, '#ffffff').replace(/rgb\(248, ?248, ?248\)/g, 'rgb(255, 255, 255)');
+        var n = t.replace(/#424245/gi, '#000000').replace(/rgb\(66, ?66, ?69\)/g, 'rgb(0, 0, 0)').replace(/["']DM Sans["']/g, 'Archivo').replace(/#f8f8f8/gi, '#ffffff').replace(/rgb\(248, ?248, ?248\)/g, 'rgb(255, 255, 255)');
         if (n !== t) st[k].textContent = n;
       }
     }
-    panelAsJan1();
-    document.addEventListener('DOMContentLoaded', panelAsJan1);
-    window.addEventListener('load', panelAsJan1);
+    // eko's markup also loads an Adobe Fonts kit with its own Archivo (400/700). The test account does not,
+    // and that kit would replace the regular and bold weights of NOMI's Archivo. Switch it off, as on Jan 1.
+    function noTypekit() {
+      var tk = document.querySelectorAll('link[href*="use.typekit.net"]');
+      for (var j = 0; j < tk.length; j++) tk[j].disabled = true;
+    }
+    var fix = document.createElement('style');
+    fix.textContent = 'html:root:root{--globalFont:Archivo,sans-serif !important}';
+    head.appendChild(fix);
+    function both() { panelAsJan1(); noTypekit(); }
+    both();
+    document.addEventListener('DOMContentLoaded', both);
+    window.addEventListener('load', both);
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(both);
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 15000);
+    }
   } catch (e) {}
 })();

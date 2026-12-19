@@ -13,7 +13,9 @@ with
 <script src="https://sgbrands.github.io/eko/live/nomi.js?v=VERSION" defer></script>
 <!--<link href="https://sgbrands.github.io/eko/ekobuilder-tcwlook.css" rel="stylesheet" />-->
 ```
-VERSION = the short commit id of the release. Then the three panel changes listed in `tcw-panel-settings.md`.
+VERSION = the short commit id of the release. Also comment out eko's Adobe Fonts line (`use.typekit.net/xte8chx.css`): it loads a second Archivo that overrides NOMI's regular and bold weights. The test account never loaded it.
+
+Then the three panel changes listed in `tcw-panel-settings.md`.
 
 ## Hidden preview (Dec 19 to Jan 1)
 Right under the `ekobuilder-tcwlook.css` line, eko's markup has:
