@@ -14,3 +14,10 @@ with
 <!--<link href="https://sgbrands.github.io/eko/ekobuilder-tcwlook.css" rel="stylesheet" />-->
 ```
 VERSION = the short commit id of the release. Then the three panel changes listed in `tcw-panel-settings.md`.
+
+## Hidden preview (Dec 19 to Jan 1)
+Right under the `ekobuilder-tcwlook.css` line, eko's markup has:
+```
+<script src="https://sgbrands.github.io/eko/live/nomi-preview.js"></script>
+```
+It does nothing unless a browser turned preview on (`#nomi-preview-on`). On Jan 1, delete this line together with the tcwlook line and add the live/ lines above.
