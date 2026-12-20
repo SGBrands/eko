@@ -1112,3 +1112,5 @@ html body.cpanel-background .anl .anl-none:not(#nomi-boost) { color: var(--nomi-
 html body.cpanel-background .working-area-wrapper :is(.getting-started-layout, .email-dashboard-wrapper, .mkt-dash) :is(h1, h2, h3, h4):not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background .working-area-wrapper .getting-started-layout h4 > span:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; background: var(--nomi-chip) !important; }
 html body.cpanel-background .working-area-wrapper .profile-tags-wrapper .filter-option span:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .anl .anlt:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .anl small:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
