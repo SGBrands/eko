@@ -1993,9 +1993,9 @@ html body.cpanel-background .automation-flow-wrapper .automation-action:not(#nom
 html body.cpanel-background .automation-flow-wrapper .automation-action:hover:not(#nomi-boost) { border-color: var(--nomi-ink-muted) !important; }
 html body.cpanel-background .automation-flow-wrapper .automation-action :is(h5, h6):not(#nomi-boost) { font-family: var(--nomi-font-sans) !important; font-weight: 600 !important; color: var(--nomi-ink) !important; }
 html body.cpanel-background .automation-flow-wrapper .automation-action .automation-content :is(p, span, div):not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
-/* The trigger: where the journey starts, in the Lagoon gradient with ink text */
-html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-grad-lagoon) !important; border: 0 !important; }
-html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation :is(h5, h6, p, span, div):not(.material-icons-outlined):not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-ink) !important; }
+/* The trigger: where the journey starts, a plum card with cream text (Dec 19: no gradient here) */
+html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-ink) !important; border: 0 !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation :is(h5, h6, p, span, div):not(.material-icons-outlined):not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-cream, #fdf6e4) !important; }
 html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation h6:not(#nomi-boost) { font-weight: 700 !important; }
 /* Icon chips: white ring, soft tint, colored icon */
 html body.cpanel-background .automation-flow-wrapper .automation-icon:not(#nomi-boost) { background: var(--nomi-violet-soft, #ece3fa) !important; border: 3px solid var(--nomi-paper) !important; box-shadow: 0 0 0 1px var(--nomi-line) !important; }
