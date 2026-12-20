@@ -2049,6 +2049,9 @@ html body.cpanel-background .working-area-wrapper .getting-started-layout h4 > s
 html body.cpanel-background .working-area-wrapper .profile-tags-wrapper .filter-option span:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background .anl .anlt:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background .anl small:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* Popups: titles in ink, field borders in the warm line color */
+html body.cpanel-background :is(.cpanel-popup, #inline-popup) .ptSans:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background :is(.cpanel-popup, #inline-popup) input.transition-border:not(:focus):not(#nomi-boost) { border-color: var(--nomi-line) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
