@@ -2042,6 +2042,11 @@ html body.cpanel-background .working-area-wrapper .contact-image:not(#nomi-boost
 html body.cpanel-background .working-area-wrapper .fingerprint-icon:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 /* Editor: the section label in violet */
 html body.cpanel-background p.header-label:not(#nomi-boost) { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+html body.cpanel-background .anl :is(.anl-none, span):not([class*="anl-tab-v"]):not([class*="delta"]):not([class*="up"]):not([class*="down"]):not(#nomi-boost) { color: inherit; }
+html body.cpanel-background .anl .anl-none:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+html body.cpanel-background .working-area-wrapper :is(.getting-started-layout, .email-dashboard-wrapper, .mkt-dash) :is(h1, h2, h3, h4):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .working-area-wrapper .getting-started-layout h4 > span:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; background: var(--nomi-chip) !important; }
+html body.cpanel-background .working-area-wrapper .profile-tags-wrapper .filter-option span:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
