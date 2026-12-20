@@ -1988,6 +1988,34 @@ html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box :is
 /* Growth stays green (and a drop red) on the gradient (Dec 19) */
 html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .increase:not(#nomi-boost):not(#nomi-boost-2), html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .increase *:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-success) !important; }
 html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .decrease:not(#nomi-boost):not(#nomi-boost-2), html body.cpanel-background:not(.nomi-compact) .mkt-dash .side-analytics-box .decrease *:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-danger) !important; }
+/* ---------- Automation flow (Dec 19): NOMI cards, the Lagoon trigger, soft icon chips, white plus buttons ---------- */
+html body.cpanel-background .automation-flow-wrapper .automation-action:not(#nomi-boost) { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(38,27,44,.04), 0 6px 16px rgba(38,27,44,.05) !important; transition: border-color .15s ease !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action:hover:not(#nomi-boost) { border-color: var(--nomi-ink-muted) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action :is(h5, h6):not(#nomi-boost) { font-family: var(--nomi-font-sans) !important; font-weight: 600 !important; color: var(--nomi-ink) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action .automation-content :is(p, span, div):not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* The trigger: where the journey starts, in the Lagoon gradient with ink text */
+html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-grad-lagoon) !important; border: 0 !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation :is(h5, h6, p, span, div):not(.material-icons-outlined):not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-action.start-automation h6:not(#nomi-boost) { font-weight: 700 !important; }
+/* Icon chips: white ring, soft tint, colored icon */
+html body.cpanel-background .automation-flow-wrapper .automation-icon:not(#nomi-boost) { background: var(--nomi-violet-soft, #ece3fa) !important; border: 3px solid var(--nomi-paper) !important; box-shadow: 0 0 0 1px var(--nomi-line) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon .material-icons-outlined:not(#nomi-boost), html body.cpanel-background .automation-flow-wrapper .automation-icon .material-icons:not(#nomi-boost) { color: var(--nomi-accent-ink, #6a32a8) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon.automation-start:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-paper) !important; box-shadow: 0 2px 8px rgba(38,27,44,.12) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon.automation-start .material-icons-outlined:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-signal) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon.automation-rule:not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-cyan-soft) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon.automation-rule .material-icons-outlined:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-cyan-ink, #0b4a55) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon:is([class*="condition"], [class*="split"], [class*="goal"]):not(#nomi-boost):not(#nomi-boost-2) { background: var(--nomi-sun-soft) !important; }
+html body.cpanel-background .automation-flow-wrapper .automation-icon:is([class*="condition"], [class*="split"], [class*="goal"]) .material-icons-outlined:not(#nomi-boost):not(#nomi-boost-2) { color: var(--nomi-sun-ink) !important; }
+/* Connector lines and plus buttons */
+html body.cpanel-background .automation-flow-wrapper .automation-row::before, html body.cpanel-background .automation-flow-wrapper .automation-row::after { background: #d8cfc4 !important; }
+html body.cpanel-background .automation-flow-wrapper a.automation-step-add:not(#nomi-boost) { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; color: var(--nomi-signal) !important; box-shadow: 0 1px 3px rgba(38,27,44,.08) !important; transition: background .15s ease, color .15s ease !important; }
+html body.cpanel-background .automation-flow-wrapper a.automation-step-add::before, html body.cpanel-background .automation-flow-wrapper a.automation-step-add::after { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+html body.cpanel-background .automation-flow-wrapper a.automation-step-add:hover::before, html body.cpanel-background .automation-flow-wrapper a.automation-step-add:hover::after { background: var(--nomi-on-signal) !important; }
+html body.cpanel-background .automation-flow-wrapper a.automation-step-add:hover:not(#nomi-boost) { background: var(--nomi-signal) !important; border-color: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
+/* Notes and delete buttons beside a step */
+html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add):not(#nomi-boost) { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; }
+html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add) *:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add):hover:not(#nomi-boost) { background: var(--nomi-hover) !important; }
 
 /* ---------- palette A finishing ---------- */
 @media (min-width: 992px) {
