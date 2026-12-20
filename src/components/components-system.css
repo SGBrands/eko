@@ -1117,3 +1117,17 @@ html body.cpanel-background .anl small:not(#nomi-boost) { color: var(--nomi-ink-
 /* Popups: titles in ink, field borders in the warm line color */
 html body.cpanel-background :is(.cpanel-popup, #inline-popup) .ptSans:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background :is(.cpanel-popup, #inline-popup) input.transition-border:not(:focus):not(#nomi-boost) { border-color: var(--nomi-line) !important; }
+/* Analytics widgets (Home, Store, Subscriptions) take their colors and display font from --anl-* variables: map them to the brand (Dec 19) */
+html body.cpanel-background .anl:not(#nomi-boost) {
+  --anl-ink: var(--nomi-ink) !important; --anl-ink-2: var(--nomi-ink) !important; --anl-mix: var(--nomi-ink) !important;
+  --anl-muted: var(--nomi-ink-muted) !important; --anl-faint: var(--nomi-ink-faint) !important;
+  --anl-line: var(--nomi-line) !important; --anl-line-2: #d8cfc4 !important;
+  --anl-surface: var(--nomi-paper) !important; --anl-panel: var(--nomi-tint) !important;
+  --anl-accent: var(--nomi-signal) !important; --anl-accent-strong: var(--nomi-signal-press) !important; --anl-accent-ink: var(--nomi-accent-ink) !important;
+  --anl-accent-soft: #e2d2f6 !important; --anl-accent-tint: var(--nomi-violet-soft) !important;
+  --anl-glow: color-mix(in srgb, #8f4bd2 40%, transparent) !important; --anl-wash: color-mix(in srgb, #8f4bd2 12%, transparent) !important;
+  --anl-pass: var(--nomi-success) !important; --anl-pass-ink: var(--nomi-success) !important;
+  --anl-fail: var(--nomi-danger) !important; --anl-fail-ink: var(--nomi-danger) !important;
+  --anl-warn: #d9b23a !important; --anl-warn-ink: var(--nomi-sun-ink) !important;
+  --anl-display: var(--nomi-font-sans) !important;
+}
