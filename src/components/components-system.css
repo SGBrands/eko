@@ -1081,3 +1081,29 @@ html body.cpanel-background .automation-flow-wrapper a.automation-step-add:hover
 html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add):not(#nomi-boost) { background: var(--nomi-paper) !important; border: 1px solid var(--nomi-line) !important; }
 html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add) *:not(#nomi-boost) { color: var(--nomi-ink) !important; }
 html body.cpanel-background .automation-flow-wrapper a.rounded-effect:not(.automation-step-add):hover:not(#nomi-boost) { background: var(--nomi-hover) !important; }
+/* ---------- Brand sweep (Dec 19): leftovers from Simvoly's default greys, navies and status colors ---------- */
+/* Text that inherits eko's #444 or a cool grey becomes plum ink; helper text becomes ink-muted */
+html body.cpanel-background:not(#nomi-boost) { color: var(--nomi-ink); }
+html body.cpanel-background :is(.working-area-wrapper, .cpanel-popup, #inline-popup) :is(.no-messages-wrapper, h3.t-center, .system-email-box-title, .list-circle-name, h3.mb-5):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .working-area-wrapper :is(td, th):not([class*="nomi-c-"]):not(.nomi-muted):not(#nomi-boost) { color: var(--nomi-ink); }
+html body.cpanel-background .working-area-wrapper .contact-details b:not(#nomi-boost), html body.cpanel-background .working-area-wrapper .contact-info b:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background :is(.working-area-wrapper, .cpanel-popup, #inline-popup) :is(.paragraph-text, .email-section-description, .gray-text, .light-text):not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* Links in list tables (contact names, settings lists) */
+html body.cpanel-background .working-area-wrapper .scrollable-table td a:not(.middle-button):not(#nomi-boost) { color: inherit !important; }
+html body.cpanel-background .working-area-wrapper .scrollable-table td.flex-1 a:not(.middle-button):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .working-area-wrapper :is(.scrollable-table, .crm-settings-wrapper) .material-icons-outlined:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* Analytics (Home, Store dashboard, Subscriptions): plum figures, muted labels and axes */
+html body.cpanel-background .anl:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .anl :is(.anlt-n, .anl-stat-v, .anl-link):not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background .anl :is(.anl-tab-d, .anlc-xl span, .anlc-yl span):not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* Store and portal menus: title in ink, icons muted */
+html body.cpanel-background :is(.store-navigation, .lms-navigation) h3:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+html body.cpanel-background :is(.store-navigation, .lms-navigation) .material-icons-outlined:not(#nomi-boost) { color: var(--nomi-ink-muted) !important; }
+/* Automation status: draft/stopped in sunshine like the Draft tag, running in success green */
+html body.cpanel-background .working-area-wrapper .circle-automation-icon.red-border:not(#nomi-boost) { background: var(--nomi-sun-soft) !important; border-color: #ecd57f !important; color: var(--nomi-sun-ink) !important; }
+html body.cpanel-background .working-area-wrapper .circle-automation-icon.green-border:not(#nomi-boost) { background: var(--nomi-success-soft) !important; border-color: var(--nomi-success) !important; color: var(--nomi-success) !important; }
+/* Contact page avatar: plum with cream initials, like the contacts table */
+html body.cpanel-background .working-area-wrapper .contact-image:not(#nomi-boost) { background: var(--nomi-ink) !important; color: var(--nomi-cream) !important; }
+html body.cpanel-background .working-area-wrapper .fingerprint-icon:not(#nomi-boost) { color: var(--nomi-ink) !important; }
+/* Editor: the section label in violet */
+html body.cpanel-background p.header-label:not(#nomi-boost) { background: var(--nomi-signal) !important; color: var(--nomi-on-signal) !important; }
